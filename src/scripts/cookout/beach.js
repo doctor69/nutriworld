@@ -2,7 +2,8 @@
 // parallax when the camera moves. Our umbrella and the cook station are in the middle.
 import { TAU, at, box, clamp, hop, lerp, line, oval, shape } from './draw.js';
 import { dishes, items } from './food.js';
-import { drawStep, flames, steam } from './cook.js';
+import { flames, steam } from './cook.js';
+import { drawSight } from './landmarks.js';
 
 export const WORLD = { w: 2400, h: 1000 };
 export const STATION = { x: 1230, y: 838 };
@@ -116,14 +117,7 @@ function speedboat(c, T) {
   }, { r: -0.05 });
 }
 
-function sea(c, T) {
-  // Island behind the waterline
-  shape(c, 'M1780 440C1830 392 1890 372 1950 384C2010 360 2090 392 2140 440Z', '#7DBE8A'); shape(c, 'M1760 440C1860 424 2060 424 2160 440Z', '#F0D9A0');
-  [[1880, 1], [1925, 0.8], [2050, 0.9]].forEach(([x, s], i) => palm(c, x, 392, 0.24 * s, T, i));
-  shape(c, 'M120 440C170 404 250 398 330 440Z', '#8FB9C9');
-  // Lighthouse
-  shape(c, 'M212 412L218 330H242L248 412Z', '#fff'); shape(c, 'M216 356H244L245 374H215Z', '#EF476F'); box(c, 216, 318, 28, 14, 3, '#FFC93C'); shape(c, 'M212 318L230 302L248 318Z', '#EF476F');
-
+function openWater(c, T) {
   const g = c.createLinearGradient(0, HORIZON, 0, 720);
   g.addColorStop(0, '#1F8FC4'); g.addColorStop(0.45, '#2FB6D3'); g.addColorStop(1, '#8FE3DF');
   c.fillStyle = g; c.fillRect(-1200, HORIZON, 4800, 2400);
@@ -136,6 +130,17 @@ function sea(c, T) {
     for (let x = -300 + drift + (row % 2) * gap * 0.5; x < 2700; x += gap) { const yy = y + wave(T, 1.5, x * 0.01 + row) * 3; c.moveTo(x - len, yy); c.quadraticCurveTo(x, yy - 5 - row, x + len, yy); }
     c.strokeStyle = '#ffffff70'; c.lineWidth = 1.6 + row * 0.35; c.lineCap = 'round'; c.stroke();
   }
+}
+
+function sea(c, T) {
+  // Island behind the waterline
+  shape(c, 'M1780 440C1830 392 1890 372 1950 384C2010 360 2090 392 2140 440Z', '#7DBE8A'); shape(c, 'M1760 440C1860 424 2060 424 2160 440Z', '#F0D9A0');
+  [[1880, 1], [1925, 0.8], [2050, 0.9]].forEach(([x, s], i) => palm(c, x, 392, 0.24 * s, T, i));
+  shape(c, 'M120 440C170 404 250 398 330 440Z', '#8FB9C9');
+  // Lighthouse
+  shape(c, 'M212 412L218 330H242L248 412Z', '#fff'); shape(c, 'M216 356H244L245 374H215Z', '#EF476F'); box(c, 216, 318, 28, 14, 3, '#FFC93C'); shape(c, 'M212 318L230 302L248 318Z', '#EF476F');
+
+  openWater(c, T);
   sailboat(c, 520 + wave(T, 0.05) * 60, 470, 0.62, T, 1, ['#FFFDF6', '#FFE3A6', '#FF8C42']);
   sailboat(c, 1130 + wave(T, 0.06, 2) * 70, 482, 0.78, T, 2, ['#ffffff', '#FFD5DC', '#EF476F']);
   yacht(c, 1500 + wave(T, 0.05, 1) * 80, 500, 0.72, T);
@@ -331,8 +336,36 @@ function cookout(c, T, spots, show, hot) {
   at(c, 850, 965, () => { ['spinach', 'redPepper', 'cauliflower', 'avocado', 'lemon', 'mushroom'].forEach((n, i) => at(c, -36 + i * 15, -44 - (i % 2) * 9 + wave(T, 2, i) * 1.5, k => items[n](k), { r: (i - 3) * 0.2 })); shape(c, 'M-56-40H56L44 0H-44Z', '#C98F50'); shape(c, 'M-52-27H52M-48-13H48', null, '#9C6A38', 4); });
 }
 
+/** A beach in another country: its famous sight across the water, and just our umbrella and the cook in front. */
+function abroad(c, T, place, show) {
+  const { x, y } = STATION, [a, b = '#ffffff'] = place.colors;
+  // The sight stands on its own shore, reflected in the shallows
+  oval(c, x + 6, 640, 330, 20, '#8CC47E'); oval(c, x + 6, 646, 350, 18, '#F0D9A0');
+  at(c, x + 6, 640, () => drawSight(c, place.sight), { sx: 1.32 });
+  shore(c, T);
+  palm(c, x - 330, 900, 1.05, T, 1); palm(c, x + 372, 905, 1.1, T, 3); palm(c, x - 520, 760, 0.8, T, 2); palm(c, x + 560, 770, 0.85, T, 5);
+  for (const [px, py, s, i] of [[x - 430, 800, 0.6, 1], [x + 470, 800, 0.6, 2]]) { towel(c, px + 40, py, 78, i % 2 ? a : b, '#ffffff99'); umbrella(c, px - 20, py, s, T, a, b, { r: -0.1 }); }
+  // Bunting in the country's colours
+  for (const side of [-1, 1]) {
+    const x0 = x + side * 172, x1 = x + side * 560;
+    [x0, x1].forEach(q => line(c, [[q, 912], [q, 660]], 7, '#B07B45'));
+    const pt = k => [lerp(x0, x1, k), 664 + 150 * k * (1 - k) + wave(T, 1.4, k * 6) * 2];
+    line(c, Array.from({ length: 15 }, (_, i) => pt(i / 14)), 2.5, '#6D5B4A');
+    for (let i = 0; i < 11; i++) { const [q, r] = pt((i + 0.5) / 11); at(c, q, r, () => shape(c, 'M-13 0H13L0 28Z', place.colors[i % place.colors.length]), { r: wave(T, 2.6, i) * 0.16 }); }
+  }
+  shadow(c, x - 150, 926, 90);
+  umbrella(c, x - 190, 922, 0.82, T, a, b, { r: -0.06 });
+  at(c, x + 118, 926, () => {
+    const f = Math.max(0, wave(T, 2.8));
+    person(c, { skin: 1, top: '#ffffff', bottom: '#22303C', hat: 'chef', arms: [[-0.5, -1.4 - f * 0.25], [2.3, 2.9 + wave(T, 5) * 0.25]] });
+    shape(c, 'M-15-148H15L20-88H-20Z', a);
+  }, { sx: 1.02 });
+  station(c, T, true);
+  at(c, x, y + 4, () => show(c), { sx: 0.9 });
+}
+
 /** Paint the whole view. cam: world point x,y at screen point fx,fy, `s` pixels per unit, `base` its wide scale. */
-export function drawBeach(c, w, h, cam, T, { spots, show, hot }) {
+export function drawBeach(c, w, h, cam, T, { spots, show, hot, place }) {
   const zoom = cam.s / cam.base;
   const layer = (depth, draw) => {
     const s = cam.base * zoom ** depth;
@@ -343,6 +376,11 @@ export function drawBeach(c, w, h, cam, T, { spots, show, hot }) {
     c.restore();
   };
   layer(0.55, () => sky(c, T));
+  if (place && show) {
+    // The sea is drawn at full depth here, so its horizon stays behind the sight
+    layer(1, () => { openWater(c, T); abroad(c, T, place, show); });
+    return;
+  }
   layer(0.8, () => sea(c, T));
   layer(1, () => { shore(c, T); backBeach(c, T); cookout(c, T, spots, show, hot); if (show) at(c, STATION.x, STATION.y + 4, () => show(c), { sx: 0.86 }); });
 }

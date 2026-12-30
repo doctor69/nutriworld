@@ -1,5 +1,9 @@
 ---
+import { ViewTransitions } from 'astro:transitions';
 import '../styles/global.css';
+import '../styles/beach.css';
+import { beachViews } from '../data/beachViews.js';
+import { planRecipes } from '../data/mealPlan.js';
 
 export interface Props {
   title: string;
@@ -8,17 +12,23 @@ export interface Props {
 
 const { title, description = 'Discover the power of whole foods. Learn about micronutrients, explore diet plans, and find delicious recipes from around the world.' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const pages = [['Home', '', 'home'], ['Micronutrients', 'nutrients', 'nutrients'], ['Diet Plans', 'diet-plans', 'diet-plans'], ['Meal Plan', 'meal-plan', 'meal-plan'], ['Recipes', 'recipes', 'recipes'], ['Food Synergies', 'synergies', 'synergies']] as const;
+const here = Astro.url.pathname.replace(/\/$/, '').split('/').pop();
+const isHere = (path: string) => (path ? here === path : !pages.some(([, p]) => p && p === here));
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" transition:animate="none">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
   <title>{title} | NutriWorld</title>
   <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  <noscript><style is:inline>.food-stage { display: none !important; }</style></noscript>
+  <ViewTransitions />
 </head>
 <body>
+  <canvas id="beach" aria-hidden="true" transition:persist="beach" data-dishes={planRecipes.map(r => r.id).join(' ')} data-recipes={`${base}recipes`}></canvas>
   <header class="site-header">
     <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
       <a href={base} class="logo">
@@ -26,12 +36,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         <span>NutriWorld</span>
       </a>
       <nav class="main-nav" id="main-nav">
-        <a href={base}>Home</a>
-        <a href={`${base}nutrients`}>Micronutrients</a>
-        <a href={`${base}diet-plans`}>Diet Plans</a>
-        <a href={`${base}meal-plan`}>Meal Plan</a>
-        <a href={`${base}recipes`}>Recipes</a>
-        <a href={`${base}synergies`}>Food Synergies</a>
+        {pages.map(([name, path, view]) => <a href={`${base}${path}`} data-peek={beachViews[view]} aria-current={isHere(path) ? 'page' : undefined}>{name}</a>)}
       </nav>
       <button class="mobile-menu-btn" aria-label="Menu" onclick="document.getElementById('main-nav').classList.toggle('open')">☰</button>
     </div>
@@ -43,19 +48,18 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
   <footer class="site-footer">
     <div class="container text-center">
-      <div style="font-size:1.3rem;font-weight:800;color:var(--primary-light);margin-bottom:0.75rem;">🌿 NutriWorld</div>
-      <p style="color:#9BA8AB;font-size:0.9rem;max-width:500px;margin:0 auto 1.5rem;">Food first, supplements second. This site is for educational purposes only. Always consult a healthcare professional for medical advice.</p>
-      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:1.5rem;margin-bottom:1.5rem;">
-        <a href={base} style="color:#9BA8AB;font-size:0.9rem;transition:color 0.2s;" onmouseover="this.style.color='#A8E6CF'" onmouseout="this.style.color='#9BA8AB'">Home</a>
-        <a href={`${base}nutrients`} style="color:#9BA8AB;font-size:0.9rem;transition:color 0.2s;" onmouseover="this.style.color='#A8E6CF'" onmouseout="this.style.color='#9BA8AB'">Micronutrients</a>
-        <a href={`${base}diet-plans`} style="color:#9BA8AB;font-size:0.9rem;transition:color 0.2s;" onmouseover="this.style.color='#A8E6CF'" onmouseout="this.style.color='#9BA8AB'">Diet Plans</a>
-        <a href={`${base}meal-plan`} style="color:#9BA8AB;font-size:0.9rem;transition:color 0.2s;" onmouseover="this.style.color='#A8E6CF'" onmouseout="this.style.color='#9BA8AB'">Meal Plan</a>
-        <a href={`${base}recipes`} style="color:#9BA8AB;font-size:0.9rem;transition:color 0.2s;" onmouseover="this.style.color='#A8E6CF'" onmouseout="this.style.color='#9BA8AB'">Recipes</a>
-        <a href={`${base}synergies`} style="color:#9BA8AB;font-size:0.9rem;transition:color 0.2s;" onmouseover="this.style.color='#A8E6CF'" onmouseout="this.style.color='#9BA8AB'">Food Synergies</a>
+      <div class="footer-logo">🌿 NutriWorld</div>
+      <p>Food first, supplements second. This site is for educational purposes only. Always consult a healthcare professional for medical advice.</p>
+      <div class="footer-links">
+        {pages.map(([name, path, view]) => <a href={`${base}${path}`} data-peek={beachViews[view]}>{name}</a>)}
       </div>
-      <p style="color:#636E72;font-size:0.8rem;">Made with 💚 for better health through real food — by <a href="https://leadtrade.app/doctor" target="_blank" rel="noopener" style="color:var(--primary-light);text-decoration:underline;text-underline-offset:2px;">doctor69</a></p>
+      <p class="footer-credit">Made with 💚 for better health through real food, by <a href="https://leadtrade.app/doctor" target="_blank" rel="noopener">doctor69</a></p>
     </div>
   </footer>
+  <script>
+    import '../scripts/cookout/main.js';
+    import '../scripts/site.js';
+  </script>
 </body>
 </html>
 
@@ -64,9 +68,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(253, 252, 247, 0.96);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+    background: #FFFDF6;
     padding: 1rem 0;
   }
   .logo {
@@ -75,7 +77,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     gap: 0.5rem;
     font-size: 1.35rem;
     font-weight: 800;
-    color: var(--primary-dark);
+    color: var(--navy);
     text-decoration: none;
   }
   .main-nav {
@@ -91,10 +93,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     color: var(--text-muted);
     transition: all 0.2s;
   }
-  .main-nav a:hover {
-    background: var(--bg-section);
-    color: var(--text);
-  }
+  .main-nav a:hover { background: var(--bg-section); color: var(--text); }
+  .main-nav a[aria-current] { background: var(--sun); color: var(--navy); font-weight: 700; }
   .mobile-menu-btn {
     display: none;
     background: none;
@@ -105,11 +105,14 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     cursor: pointer;
     color: var(--text);
   }
-  .site-footer {
-    background: #2C3333;
-    padding: 4rem 0 2.5rem;
-    margin-top: 4rem;
-  }
+  .site-footer { position: relative; background: var(--navy); color: #C9DAE4; padding: 3.5rem 0 2.5rem; }
+  .footer-logo { font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 0.75rem; }
+  .site-footer p { color: #C9DAE4; font-size: 0.9rem; max-width: 500px; margin: 0 auto 1.5rem; }
+  .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: 1.5rem; }
+  .footer-links a { font-size: 0.9rem; padding: 0.3rem 0; }
+  .footer-links a:hover { color: var(--sun); }
+  .site-footer .footer-credit { font-size: 0.8rem; margin-bottom: 0; }
+  .footer-credit a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
 
   @media (max-width: 900px) {
     .mobile-menu-btn { display: block; }
@@ -119,7 +122,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       top: 100%;
       left: 0;
       right: 0;
-      background: var(--bg);
+      background: #FFFDF6;
       padding: 1rem 1.5rem;
       flex-direction: column;
       align-items: stretch;

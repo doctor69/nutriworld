@@ -50,6 +50,15 @@ const vessels = {
     },
     front(c) { box(c, -76, -94, 152, 78, 8, '#ffffff18'); box(c, -60, -10, 120, 6, 3, '#4E5963'); },
   },
+  blender: {
+    mid: -62, rx: 24, ry: 5, wide: 33,
+    back(c) { box(c, -38, -34, 76, 34, 9, '#39414B'); oval(c, 0, -16, 9, 9, '#FFC93C'); shape(c, 'M-44-140H44L32-34H-32Z', '#D6EEF6'); },
+    front(c, p, T) {
+      shape(c, 'M40-128C66-128 62-62 35-66', null, '#D6EEF6', 7);
+      const q = p > 0.46 ? Math.sin(T * 22) * 3 : 0;
+      shape(c, 'M-34-118L-28-52', null, '#ffffffaa', 5); box(c, -42 + q * 0.3, -152 + q * 0.3, 84, 13, 5, '#39414B');
+    },
+  },
   cups: {
     mid: -50, rx: 0, ry: 0, wide: 0,
     back() {},
@@ -238,7 +247,7 @@ export function drawStep(c, step, p, T) {
 
   // Tools
   const tool = step.tool ?? { stir: 'spoon', whisk: 'whisk', swirl: 'spoon', chop: 'knife', press: 'spatula', flip: 'spatula', toss: 'spatula', grate: 'grater', fold: 'spatula' }[act];
-  if (tool && acting) {
+  if (tool && tools[tool] && acting) {
     const a = T * (act === 'whisk' ? 11 : 3.2), top = v.mid - 4;
     if (act === 'chop') at(c, Math.sin(u * 9) * 44, top - Math.abs(Math.sin(T * 9)) * 26, tools.knife);
     else if (act === 'press') at(c, 0, top - 14 - (0.5 - 0.5 * Math.sin(u * TAU * 2 - 1.5)) * 34, tools.spatula, { sx: 1.5 });

@@ -1,0 +1,23 @@
+---
+// The step-by-step cooking view. `recipes` come from src/data/allRecipes.js.
+const { recipes } = Astro.props;
+const data = recipes.map(({ id, name, color, ingredients, steps, nutrition, servingNote, tip, look, play, cuisineFlag }) =>
+  ({ id, name, color, ingredients, steps, nutrition, servingNote, tip, look, play, flag: cuisineFlag }));
+---
+<script type="application/json" id="recipe-data" is:inline set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+<dialog id="cook" aria-labelledby="cook-title">
+  <div class="cook-top">
+    <div>
+      <h2 id="cook-title"></h2>
+      <p class="cook-place" id="cook-place"></p>
+    </div>
+    <button type="button" class="cook-close" id="cook-close">Back to recipes</button>
+  </div>
+  <div class="cook-dots" id="cook-dots"></div>
+  <div class="cook-text" id="cook-text" aria-live="polite"></div>
+  <div class="cook-nav">
+    <button type="button" id="cook-prev">Back</button>
+    <button type="button" data-motion>Pause</button>
+    <button type="button" id="cook-next" autofocus>Start cooking</button>
+  </div>
+</dialog>

@@ -14,202 +14,165 @@
     "difficulty": "Easy",
     "time": "25 min",
     "servings": 2,
-    "description": "Umami-rich miso-glazed salmon with brown rice, edamame, avocado, and pickled cucumber. A nutrient powerhouse in a bowl.",
+    "description": "Umami-rich miso-glazed salmon over cauliflower rice, with edamame, avocado and quick-pickled cucumber.",
     "keyBenefits": [
-      "Rich in Omega-3s",
+      "Rich in omega-3s",
       "Complete protein",
-      "Gut-healthy probiotics (miso)",
-      "Iodine from seaweed garnish"
+      "Low in carbs",
+      "Iodine from the nori"
     ],
     "ingredients": [
       "2 salmon fillets (150g each)",
-      "2 tbsp white miso paste",
+      "1½ tbsp white miso paste",
       "1 tbsp rice vinegar",
-      "1 tbsp honey or maple syrup",
+      "2 tsp monk fruit sweetener",
       "1 tsp sesame oil",
-      "1 cup brown rice (cooked)",
-      "1 cup edamame (shelled)",
+      "300g cauliflower rice",
+      "½ cup edamame (shelled)",
       "1 avocado, sliced",
       "½ cucumber, thinly sliced",
       "1 tbsp rice vinegar (for cucumber)",
-      "Nori strips, sesame seeds to garnish",
+      "Nori strips and sesame seeds to garnish",
       "1 tbsp soy sauce"
     ],
     "steps": [
-      "Mix miso, rice vinegar, honey, and sesame oil for glaze.",
-      "Marinate salmon 15 min, then bake at 200°C for 12-15 min or pan-sear.",
-      "Pickle cucumber: toss with rice vinegar, salt, pinch of sugar for 10 min.",
-      "Assemble bowl: rice base, salmon, edamame, avocado, pickled cucumber.",
-      "Garnish with nori strips, sesame seeds, soy sauce."
+      "Mix the miso, rice vinegar, monk fruit and sesame oil for the glaze.",
+      "Coat the salmon and marinate 15 min, then bake at 200°C for 12-15 min.",
+      "Pickle the cucumber: toss with rice vinegar and a pinch of salt for 10 min.",
+      "Stir-fry the cauliflower rice in a dry pan for 4 min, until the water has cooked off.",
+      "Assemble the bowls: cauliflower rice, salmon, edamame, avocado and cucumber. Finish with nori, sesame seeds and soy sauce."
     ],
     "macros": {
-      "calories": 580,
-      "protein": "42g",
-      "carbs": "48g",
-      "fat": "22g",
-      "fiber": "8g"
+      "calories": 600,
+      "protein": "43g",
+      "carbs": "24g",
+      "fat": "38g",
+      "fiber": "11g"
     },
     "keyMicronutrients": [
       {
         "name": "Omega-3 (DHA+EPA)",
-        "amount": "2200mg",
+        "amount": "from the salmon",
         "emoji": "🐟",
         "highlight": true
       },
       {
         "name": "Vitamin D",
-        "amount": "18mcg (90% RDA)",
+        "amount": "from the salmon",
         "emoji": "☀️",
         "highlight": true
       },
       {
-        "name": "B12",
-        "amount": "3.2mcg (133% RDA)",
-        "emoji": "⚡",
-        "highlight": true
-      },
-      {
-        "name": "Selenium",
-        "amount": "45mcg (82% RDA)",
-        "emoji": "🌰"
-      },
-      {
-        "name": "Potassium",
-        "amount": "1250mg (36% RDA)",
-        "emoji": "🫀"
+        "name": "Iodine",
+        "amount": "from the nori",
+        "emoji": "🌊"
       },
       {
         "name": "Folate",
-        "amount": "180mcg (45% RDA)",
+        "amount": "from the edamame and avocado",
         "emoji": "🧬"
       },
       {
-        "name": "Vitamin E",
-        "amount": "4mg (27% RDA)",
-        "emoji": "🛡️"
-      },
-      {
-        "name": "Iodine (from nori)",
-        "amount": "~40mcg",
-        "emoji": "🦋"
-      },
-      {
-        "name": "Probiotics (from miso)",
-        "amount": "Live cultures",
-        "emoji": "🦠"
+        "name": "Vitamin C",
+        "amount": "from the cauliflower",
+        "emoji": "🍊"
       }
     ],
-    "tip": "White miso is fermented and contains probiotics — add to the bowl after cooking rather than into the marinade to preserve live cultures.",
-    "funFact": "Japan has the highest concentration of centenarians in the world — Okinawa's traditional diet relies heavily on this kind of balanced bowl eating."
+    "tip": "Let the water cook off the cauliflower rice before you assemble the bowl. Wet cauliflower thins the glaze and turns the bowl soggy.",
+    "funFact": "Japan has the highest concentration of centenarians in the world — Okinawa's traditional diet relies heavily on this kind of balanced bowl eating.",
+    "ketoSwap": "Cauliflower rice replaces brown rice, and monk fruit replaces honey."
   },
   {
     "id": "dal-makhani",
-    "name": "Dal Makhani with Turmeric Rice",
+    "name": "Dal Makhani with Black Soybeans",
     "cuisine": "Indian 🇮🇳",
     "cuisineFlag": "🇮🇳",
     "emoji": "🍛",
     "category": "stew",
     "dietTags": [
-      "plant-based",
       "balanced-omnivore",
-      "longevity"
+      "vegetarian"
     ],
     "difficulty": "Medium",
-    "time": "50 min",
+    "time": "40 min",
     "servings": 4,
-    "description": "Creamy black lentil curry slow-cooked with tomatoes, ginger, and warming spices. An iron and folate powerhouse enjoyed across India — vegan-friendly and deeply satisfying.",
+    "description": "The creamy, slow-spiced Punjabi classic, made with black soybeans. They look and cook much like black lentils but have far fewer net carbs.",
     "keyBenefits": [
-      "Exceptional iron source",
-      "High plant protein",
-      "Anti-inflammatory spices",
-      "Gut-friendly legumes"
+      "High in plant protein",
+      "Plenty of fiber",
+      "Warm spices",
+      "Low in carbs"
     ],
     "ingredients": [
-      "1 cup black lentils (urad dal), soaked overnight",
-      "¼ cup kidney beans (rajma), soaked",
-      "2 tbsp oil or ghee",
-      "1 large onion, finely chopped",
+      "2 cans (400g each) black soybeans, drained",
+      "2 tbsp butter or ghee",
+      "1 small onion, finely chopped",
       "4 garlic cloves, minced",
       "1 inch ginger, grated",
       "2 ripe tomatoes, pureed",
+      "4 tbsp heavy cream",
       "1 tsp cumin seeds",
       "1 tsp coriander powder",
       "½ tsp garam masala",
-      "¼ tsp turmeric",
+      "¾ tsp turmeric",
       "Salt and chili to taste",
-      "2 cups basmati rice",
-      "½ tsp turmeric (for rice)",
+      "500g cauliflower rice",
       "Fresh coriander to garnish"
     ],
     "steps": [
-      "Pressure cook soaked lentils and beans for 20 min until very soft.",
-      "In a heavy pan, bloom cumin seeds in oil, then add onion and cook until golden.",
-      "Add garlic and ginger, cook 2 min, then add tomato puree and all spices.",
-      "Combine cooked lentils with the masala, simmer 20 min until thick and creamy.",
-      "Cook basmati rice with turmeric and a pinch of salt.",
-      "Serve dal over turmeric rice, garnish with fresh coriander."
+      "Melt the butter in a heavy pan and bloom the cumin seeds, then cook the onion until golden, about 8 min.",
+      "Add the garlic and ginger and cook 2 min, then add the tomato puree, coriander, garam masala and half the turmeric.",
+      "Add the black soybeans and a cup of water. Mash about a third of them and simmer 20 min until thick.",
+      "Stir in the heavy cream and cook 2 min more.",
+      "Fry the cauliflower rice in a hot pan with the rest of the turmeric and a pinch of salt for 5 min.",
+      "Serve the dal over the turmeric cauliflower rice with fresh coriander."
     ],
     "macros": {
-      "calories": 450,
-      "protein": "18g",
-      "carbs": "65g",
-      "fat": "12g",
-      "fiber": "13g"
+      "calories": 270,
+      "protein": "14g",
+      "carbs": "21g",
+      "fat": "17g",
+      "fiber": "11g"
     },
     "keyMicronutrients": [
       {
-        "name": "Iron",
-        "amount": "8mg (44% RDA)",
-        "emoji": "⚙️",
+        "name": "Fiber",
+        "amount": "from the black soybeans",
+        "emoji": "🌿",
         "highlight": true
       },
       {
-        "name": "Folate",
-        "amount": "350mcg (88% RDA)",
-        "emoji": "🧬",
+        "name": "Iron",
+        "amount": "from the black soybeans",
+        "emoji": "🔴",
         "highlight": true
       },
       {
         "name": "Magnesium",
-        "amount": "80mg (19% RDA)",
-        "emoji": "⚡"
-      },
-      {
-        "name": "Zinc",
-        "amount": "3.5mg (32% RDA)",
-        "emoji": "🔬"
-      },
-      {
-        "name": "Vitamin B6",
-        "amount": "0.4mg (24% RDA)",
-        "emoji": "🧠"
-      },
-      {
-        "name": "Potassium",
-        "amount": "850mg (24% RDA)",
-        "emoji": "🫀"
+        "amount": "from the black soybeans",
+        "emoji": "😴"
       },
       {
         "name": "Curcumin (turmeric)",
-        "amount": "Active anti-inflammatory",
-        "emoji": "🟡",
-        "highlight": true
+        "amount": "better absorbed with black pepper",
+        "emoji": "🟡"
       },
       {
-        "name": "Fiber",
-        "amount": "13g (46% RDA)",
-        "emoji": "🌿"
+        "name": "Vitamin C",
+        "amount": "from the cauliflower and tomato",
+        "emoji": "🍊"
       }
     ],
-    "tip": "Pair with a squeeze of lemon juice — Vitamin C dramatically boosts iron absorption from plant sources by up to 3x.",
-    "funFact": "Black lentils have been a staple in South Asian cooking for over 4,000 years. India's average life expectancy in rural areas with high legume consumption rivals western nations."
+    "tip": "Buy canned black soybeans, not black beans. The cans look alike, but black beans have many times the net carbs.",
+    "funFact": "Dal makhani took its modern form in Delhi restaurants in the 20th century. \"Makhani\" means \"with butter\".",
+    "ketoSwap": "Canned black soybeans replace black lentils and kidney beans, and cauliflower rice replaces basmati."
   },
   {
     "id": "black-bean-burrito-bowl",
-    "name": "Black Bean & Roasted Veggie Burrito Bowl",
+    "name": "Black Soybean & Roasted Veggie Burrito Bowl",
     "cuisine": "Mexican 🇲🇽",
     "cuisineFlag": "🇲🇽",
-    "emoji": "🌮",
+    "emoji": "🥗",
     "category": "bowl",
     "dietTags": [
       "plant-based",
@@ -219,95 +182,79 @@
     "difficulty": "Easy",
     "time": "35 min",
     "servings": 3,
-    "description": "Vibrant black beans, tri-color quinoa, roasted sweet potato and peppers with creamy avocado and fresh salsa. A fully plant-based bowl that delivers an extraordinary 18g of fiber.",
+    "description": "Smoky roasted peppers and zucchini with black soybeans, avocado and fresh salsa over lime cauliflower rice.",
     "keyBenefits": [
-      "18g fiber per serving!",
-      "Complete amino acid profile (quinoa)",
-      "Vitamin C boosts iron absorption",
-      "Naturally vegan & gluten-free"
+      "High in fiber",
+      "Healthy fats from avocado",
+      "Plenty of vitamin C",
+      "Low in carbs"
     ],
     "ingredients": [
-      "1 can (400g) black beans, drained",
-      "1 cup quinoa",
-      "1 large sweet potato, cubed",
-      "2 bell peppers (mixed colors), sliced",
+      "1 can (400g) black soybeans, drained",
+      "400g cauliflower rice",
+      "1 zucchini, cubed",
+      "1 bell pepper, sliced",
       "1 ripe avocado",
-      "1 cup cherry tomatoes, halved",
-      "½ red onion, diced",
+      "½ cup cherry tomatoes, halved",
+      "¼ red onion, diced",
       "1 lime, juiced",
       "2 tbsp olive oil",
       "1 tsp cumin",
       "1 tsp smoked paprika",
       "½ tsp garlic powder",
       "Fresh cilantro, salt, pepper",
-      "Salsa or hot sauce to serve"
+      "Hot sauce to serve"
     ],
     "steps": [
-      "Toss sweet potato and peppers in olive oil, cumin, paprika, garlic powder. Roast at 220°C for 25 min.",
-      "Cook quinoa in vegetable broth (1:2 ratio) for 15 min. Fluff with fork.",
-      "Warm black beans with a pinch of cumin, salt, and a splash of lime juice.",
-      "Make quick salsa: cherry tomatoes, red onion, cilantro, lime juice, salt.",
-      "Assemble bowl: quinoa base, beans, roasted veggies, sliced avocado, salsa.",
-      "Finish with lime squeeze and fresh cilantro."
+      "Toss the zucchini and pepper in olive oil, cumin, paprika and garlic powder. Roast at 220°C for 20 min.",
+      "Fry the cauliflower rice in a hot pan for 5 min, then add a squeeze of lime.",
+      "Warm the black soybeans in a pan with a pinch of cumin and salt for 3 min.",
+      "Mix a quick salsa: cherry tomatoes, red onion, cilantro, lime juice and salt.",
+      "Assemble the bowls: cauliflower rice, black soybeans, roasted peppers and zucchini, avocado and salsa."
     ],
     "macros": {
-      "calories": 520,
-      "protein": "18g",
-      "carbs": "72g",
-      "fat": "16g",
-      "fiber": "18g"
+      "calories": 310,
+      "protein": "12g",
+      "carbs": "25g",
+      "fat": "21g",
+      "fiber": "13g"
     },
     "keyMicronutrients": [
       {
+        "name": "Vitamin C",
+        "amount": "from the pepper, cauliflower and lime",
+        "emoji": "🍊",
+        "highlight": true
+      },
+      {
         "name": "Fiber",
-        "amount": "18g (64% RDA)",
+        "amount": "from the soybeans and avocado",
         "emoji": "🌿",
         "highlight": true
       },
       {
-        "name": "Iron",
-        "amount": "5.5mg (31% RDA)",
-        "emoji": "⚙️",
-        "highlight": true
-      },
-      {
-        "name": "Vitamin C",
-        "amount": "95mg (106% RDA)",
-        "emoji": "🍋",
-        "highlight": true
-      },
-      {
         "name": "Folate",
-        "amount": "290mcg (73% RDA)",
+        "amount": "from the avocado and soybeans",
         "emoji": "🧬"
       },
       {
-        "name": "Vitamin A",
-        "amount": "650mcg (72% RDA)",
-        "emoji": "🥕"
-      },
-      {
-        "name": "Magnesium",
-        "amount": "120mg (29% RDA)",
-        "emoji": "⚡"
-      },
-      {
         "name": "Potassium",
-        "amount": "1400mg (40% RDA)",
+        "amount": "from the avocado and zucchini",
         "emoji": "🫀"
       },
       {
-        "name": "Complete Protein (quinoa)",
-        "amount": "All 9 essential amino acids",
-        "emoji": "🏆"
+        "name": "Magnesium",
+        "amount": "from the black soybeans",
+        "emoji": "😴"
       }
     ],
-    "tip": "The Vitamin C from lime and bell peppers in this bowl actively boosts iron absorption from the beans and quinoa — this pairing is nutritionally perfect.",
-    "funFact": "Quinoa was called \"the mother of all grains\" by the Incas. It is one of the only plant foods containing all 9 essential amino acids, making it a true complete protein."
+    "tip": "The vitamin C in the lime and pepper helps you absorb the iron in the soybeans, so squeeze the lime on at the table.",
+    "funFact": "Black soybeans have been grown in East Asia for thousands of years. They are the same species as the yellow soybeans used for tofu.",
+    "ketoSwap": "Black soybeans replace black beans, cauliflower rice replaces quinoa, and zucchini replaces sweet potato."
   },
   {
     "id": "greek-horiatiki",
-    "name": "Greek Horiatiki with White Beans",
+    "name": "Greek Horiatiki",
     "cuisine": "Greek 🇬🇷",
     "cuisineFlag": "🇬🇷",
     "emoji": "🥗",
@@ -318,22 +265,22 @@
       "anti-inflammatory"
     ],
     "difficulty": "Easy",
-    "time": "15 min",
+    "time": "10 min",
     "servings": 2,
-    "description": "The upgraded classic Greek salad — gigante white beans added for protein, tossed with olives, creamy feta, cherry tomatoes, cucumber, red onion, and a generous drizzle of extra-virgin olive oil.",
+    "description": "The classic Greek village salad: tomatoes, cucumber, olives and big cubes of feta in olive oil and oregano.",
     "keyBenefits": [
-      "Heart-healthy polyphenols",
-      "Bone-building calcium from feta",
-      "Anti-inflammatory EVOO",
-      "Lycopene from tomatoes"
+      "Healthy fats from olive oil",
+      "Calcium from the feta",
+      "Ready in 10 minutes",
+      "Low in carbs"
     ],
     "ingredients": [
-      "1 can (400g) gigante or cannellini beans, drained",
       "200g cherry tomatoes, halved",
       "1 large cucumber, chunked",
-      "½ red onion, thinly sliced",
-      "100g kalamata olives",
-      "150g good-quality feta, cubed",
+      "½ green bell pepper, sliced",
+      "¼ red onion, thinly sliced",
+      "80g kalamata olives",
+      "200g good-quality feta, cubed",
       "3 tbsp extra-virgin olive oil",
       "1 tbsp red wine vinegar",
       "1 tsp dried oregano",
@@ -341,67 +288,50 @@
       "Fresh mint or parsley (optional)"
     ],
     "steps": [
-      "Combine beans, cherry tomatoes, cucumber, and red onion in a large bowl.",
-      "Add kalamata olives and toss gently.",
-      "Whisk together EVOO, red wine vinegar, oregano, salt, and pepper.",
-      "Pour dressing over salad and toss to coat.",
-      "Top with feta cubes — do not crumble, keep chunky for texture.",
-      "Rest 5 min before serving for flavors to meld."
+      "Combine the tomatoes, cucumber, green pepper and red onion in a large bowl.",
+      "Add the olives and toss gently.",
+      "Whisk the olive oil, vinegar, oregano, salt and pepper, then pour over and toss to coat.",
+      "Top with the feta in big cubes. Rest 5 min, then serve."
     ],
     "macros": {
-      "calories": 380,
-      "protein": "16g",
-      "carbs": "35g",
-      "fat": "20g",
-      "fiber": "10g"
+      "calories": 550,
+      "protein": "17g",
+      "carbs": "17g",
+      "fat": "47g",
+      "fiber": "4g"
     },
     "keyMicronutrients": [
       {
         "name": "Calcium",
-        "amount": "280mg (28% RDA)",
-        "emoji": "🦴",
+        "amount": "from the feta",
+        "emoji": "🦷",
         "highlight": true
       },
       {
-        "name": "Polyphenols (EVOO+olives)",
-        "amount": "Highly bioactive",
+        "name": "Polyphenols",
+        "amount": "from the olive oil and olives",
         "emoji": "🫒",
         "highlight": true
       },
       {
-        "name": "Lycopene (tomatoes)",
-        "amount": "Cancer-protective",
-        "emoji": "🍅",
-        "highlight": true
+        "name": "Lycopene",
+        "amount": "from the tomatoes",
+        "emoji": "🍅"
       },
       {
         "name": "Vitamin C",
-        "amount": "45mg (50% RDA)",
-        "emoji": "🍋"
+        "amount": "from the pepper and tomatoes",
+        "emoji": "🍊"
       },
       {
-        "name": "Vitamin E",
-        "amount": "5mg (33% RDA)",
-        "emoji": "🛡️"
-      },
-      {
-        "name": "Quercetin (onion+tomatoes)",
-        "amount": "Anti-inflammatory flavonoid",
-        "emoji": "🧅"
-      },
-      {
-        "name": "Iron",
-        "amount": "4mg (22% RDA)",
-        "emoji": "⚙️"
-      },
-      {
-        "name": "Folate",
-        "amount": "180mcg (45% RDA)",
-        "emoji": "🧬"
+        "name": "B12",
+        "amount": "from the feta",
+        "emoji": "⚡"
       }
     ],
     "tip": "Use the best olive oil you can afford — EVOO polyphenol content varies massively by quality. Cold-pressed, early harvest EVOO has up to 40x more polyphenols than refined olive oil.",
-    "funFact": "The island of Ikaria, Greece is a Blue Zone — residents eat a traditional diet very similar to this salad daily and regularly live past 90 with minimal chronic disease."
+    "funFact": "The island of Ikaria, Greece is a Blue Zone — residents eat a traditional diet very similar to this salad daily and regularly live past 90 with minimal chronic disease.",
+    "ketoSwap": "The white beans are gone, as in the traditional village salad, with a little more feta."
   },
   {
     "id": "misir-wot",
@@ -505,7 +435,7 @@
   },
   {
     "id": "kimchi-bibimbap",
-    "name": "Kimchi Bibimbap",
+    "name": "Kimchi Bibimbap with Cauliflower Rice",
     "cuisine": "Korean 🇰🇷",
     "cuisineFlag": "🇰🇷",
     "emoji": "🍚",
@@ -516,195 +446,163 @@
       "mediterranean"
     ],
     "difficulty": "Medium",
-    "time": "45 min",
+    "time": "35 min",
     "servings": 2,
-    "description": "Korea's iconic mixed rice bowl — brown rice topped with individually sautéed vegetables, a perfectly soft egg, tangy probiotic-rich kimchi, and fiery gochujang sauce. A nutritional masterpiece of color and variety.",
+    "description": "Colorful sautéed vegetables, kimchi and a runny egg over cauliflower rice, with a lighter gochujang sauce.",
     "keyBenefits": [
       "Probiotics from kimchi",
-      "Rich in Vitamin K & A",
-      "Diverse plant foods in one bowl",
-      "Gut microbiome diversity"
+      "Many vegetables in one bowl",
+      "Choline from the eggs",
+      "Low in carbs"
     ],
     "ingredients": [
-      "1½ cups brown rice (cooked)",
-      "200g fresh spinach",
-      "1 cup bean sprouts",
-      "2 medium carrots, julienned",
-      "1 zucchini, julienned",
-      "150g shiitake mushrooms, sliced",
-      "2 eggs",
-      "150g kimchi (store-bought or homemade)",
-      "2 tbsp gochujang",
-      "1 tbsp sesame oil",
+      "200g cauliflower rice",
+      "150g fresh spinach",
+      "½ cup bean sprouts",
+      "1 small carrot, julienned",
+      "1 small zucchini, julienned",
+      "80g shiitake mushrooms, sliced",
+      "4 eggs",
+      "100g kimchi (some brands use fish sauce)",
+      "2 tsp gochujang",
+      "1½ tbsp sesame oil",
       "1 tbsp soy sauce",
       "1 tsp rice vinegar",
-      "1 tsp honey",
-      "Sesame seeds, nori strips to garnish"
+      "Sesame seeds and nori strips to garnish"
     ],
     "steps": [
-      "Make gochujang sauce: mix gochujang, sesame oil, soy sauce, vinegar, honey.",
-      "Sauté each vegetable separately with a little sesame oil and soy sauce: spinach (1 min), bean sprouts (2 min), carrots (3 min), zucchini (3 min), mushrooms (4 min).",
-      "Fry eggs sunny-side up until whites are set but yolks still runny.",
-      "Arrange rice in bowls. Place each vegetable in separate sections around the bowl.",
-      "Add kimchi, top with the fried egg.",
-      "Drizzle gochujang sauce, sprinkle sesame seeds. Mix everything together before eating!"
+      "Mix the gochujang, half the sesame oil, the soy sauce and the vinegar for the sauce.",
+      "Sauté each vegetable on its own in a little sesame oil: spinach 1 min, bean sprouts 2 min, carrot and zucchini 3 min, mushrooms 4 min.",
+      "Fry the cauliflower rice in the same pan for 4 min until dry.",
+      "Fry the eggs sunny-side up until the whites are set.",
+      "Fill the bowls with cauliflower rice, then the spinach, sprouts, carrot, mushrooms and kimchi. Top with the eggs, sauce, sesame seeds and nori."
     ],
     "macros": {
-      "calories": 490,
-      "protein": "20g",
-      "carbs": "75g",
-      "fat": "12g",
-      "fiber": "11g"
+      "calories": 360,
+      "protein": "21g",
+      "carbs": "22g",
+      "fat": "22g",
+      "fiber": "8g"
     },
     "keyMicronutrients": [
       {
         "name": "Vitamin K1",
-        "amount": "200mcg (167% RDA)",
+        "amount": "from the spinach",
         "emoji": "🩸",
         "highlight": true
       },
       {
+        "name": "Choline",
+        "amount": "from the eggs",
+        "emoji": "🧠",
+        "highlight": true
+      },
+      {
         "name": "Vitamin A",
-        "amount": "580mcg (64% RDA)",
-        "emoji": "🥕",
-        "highlight": true
+        "amount": "from the spinach and carrot",
+        "emoji": "👁️"
       },
       {
-        "name": "Probiotics (kimchi)",
-        "amount": "Diverse live cultures",
-        "emoji": "🦠",
-        "highlight": true
-      },
-      {
-        "name": "Iron",
-        "amount": "5mg (28% RDA)",
-        "emoji": "⚙️"
+        "name": "Probiotics",
+        "amount": "from unheated kimchi",
+        "emoji": "🦠"
       },
       {
         "name": "Folate",
-        "amount": "220mcg (55% RDA)",
+        "amount": "from the spinach",
         "emoji": "🧬"
-      },
-      {
-        "name": "Manganese",
-        "amount": "2.8mg (122% RDA)",
-        "emoji": "🔩"
-      },
-      {
-        "name": "Zinc",
-        "amount": "3.2mg (29% RDA)",
-        "emoji": "🔬"
-      },
-      {
-        "name": "Choline (from egg)",
-        "amount": "150mg (27% RDA)",
-        "emoji": "🧠"
       }
     ],
     "tip": "The secret to authentic bibimbap is to sauté each vegetable separately — this preserves individual flavors and textures, and ensures each ingredient is seasoned optimally.",
-    "funFact": "South Korea has one of the highest life expectancies in Asia. The daily consumption of fermented kimchi — containing over 200 species of beneficial bacteria — is considered a major contributor."
+    "funFact": "South Korea has one of the highest life expectancies in Asia. The daily consumption of fermented kimchi — containing over 200 species of beneficial bacteria — is considered a major contributor.",
+    "vegetarian": true,
+    "ketoSwap": "Cauliflower rice replaces brown rice, with one small carrot and less gochujang."
   },
   {
     "id": "moroccan-chickpea-tagine",
-    "name": "Moroccan Chickpea & Butternut Tagine",
+    "name": "Moroccan Cauliflower & Halloumi Tagine",
     "cuisine": "Moroccan 🇲🇦",
     "cuisineFlag": "🇲🇦",
     "emoji": "🫕",
     "category": "stew",
     "dietTags": [
-      "plant-based",
       "anti-inflammatory",
-      "longevity"
+      "mediterranean",
+      "vegetarian"
     ],
     "difficulty": "Medium",
-    "time": "55 min",
+    "time": "45 min",
     "servings": 4,
-    "description": "A fragrant North African tagine of chickpeas and roasted butternut squash, with preserved lemon, olives, and the complex ras el hanout spice blend, served over fluffy couscous.",
+    "description": "Golden halloumi, cauliflower and eggplant simmered in a fragrant tomato sauce with preserved lemon, olives and ras el hanout.",
     "keyBenefits": [
-      "Extraordinary Vitamin A source",
-      "Complex anti-inflammatory spices",
-      "High fiber from chickpeas",
-      "Preserved lemon is probiotic-rich"
+      "Protein and calcium from halloumi",
+      "Warm spices",
+      "Plenty of vegetables",
+      "Low in carbs"
     ],
     "ingredients": [
-      "2 cans (800g) chickpeas, drained",
-      "1 medium butternut squash, cubed",
-      "1 can (400g) diced tomatoes",
+      "400g halloumi, cubed",
+      "1 small cauliflower (500g), in florets",
+      "1 small eggplant, cubed",
+      "½ can (200g) diced tomatoes",
       "1 preserved lemon, flesh discarded, rind chopped",
       "½ cup green olives, pitted",
-      "1 large onion, diced",
+      "1 small onion, diced",
       "4 garlic cloves, minced",
       "2 tbsp ras el hanout spice",
       "1 tsp cumin",
       "½ tsp cinnamon",
       "2 tbsp olive oil",
-      "500ml vegetable broth",
-      "2 cups couscous",
-      "Fresh coriander, toasted almonds to serve"
+      "250ml vegetable broth",
+      "Fresh coriander and toasted almonds to serve"
     ],
     "steps": [
-      "Preheat oven to 200°C. Toss butternut squash with 1 tbsp oil and roast 20 min.",
-      "In tagine or heavy pot, sauté onion in oil 8 min until soft. Add garlic and all spices, stir 1 min.",
-      "Add tomatoes and broth, bring to simmer.",
-      "Add chickpeas, roasted squash, preserved lemon, and olives.",
-      "Simmer 25 min until sauce thickens and flavors meld.",
-      "Pour boiling water over couscous (equal parts), cover 5 min, fluff with fork.",
-      "Serve tagine over couscous with fresh coriander and toasted almonds."
+      "Fry the halloumi cubes in a little olive oil until golden, about 4 min. Set aside.",
+      "In a tagine or heavy pan, sauté the onion in the rest of the oil for 6 min. Add the garlic, ras el hanout, cumin and cinnamon and stir 1 min.",
+      "Add the tomatoes and broth and bring to a simmer.",
+      "Add the cauliflower, eggplant, preserved lemon and olives. Cover and simmer 20 min until tender.",
+      "Stir the halloumi back in for 2 min.",
+      "Serve with fresh coriander and toasted almonds."
     ],
     "macros": {
-      "calories": 460,
-      "protein": "16g",
-      "carbs": "78g",
-      "fat": "8g",
-      "fiber": "14g"
+      "calories": 520,
+      "protein": "28g",
+      "carbs": "23g",
+      "fat": "39g",
+      "fiber": "8g"
     },
     "keyMicronutrients": [
       {
-        "name": "Vitamin A (from squash)",
-        "amount": "820mcg (91% RDA)",
-        "emoji": "🥕",
+        "name": "Calcium",
+        "amount": "from the halloumi",
+        "emoji": "🦷",
         "highlight": true
-      },
-      {
-        "name": "Iron",
-        "amount": "6mg (33% RDA)",
-        "emoji": "⚙️",
-        "highlight": true
-      },
-      {
-        "name": "Fiber",
-        "amount": "14g (50% RDA)",
-        "emoji": "🌿",
-        "highlight": true
-      },
-      {
-        "name": "Folate",
-        "amount": "280mcg (70% RDA)",
-        "emoji": "🧬"
       },
       {
         "name": "Vitamin C",
-        "amount": "55mg (61% RDA)",
-        "emoji": "🍋"
+        "amount": "from the cauliflower",
+        "emoji": "🍊",
+        "highlight": true
       },
       {
-        "name": "Zinc",
-        "amount": "3mg (27% RDA)",
-        "emoji": "🔬"
+        "name": "Polyphenols",
+        "amount": "from the olives and spices",
+        "emoji": "🫒"
       },
       {
-        "name": "Copper",
-        "amount": "0.6mg (67% RDA)",
-        "emoji": "🔶"
+        "name": "Fiber",
+        "amount": "from the eggplant and cauliflower",
+        "emoji": "🌿"
       },
       {
-        "name": "Ras el hanout polyphenols",
-        "amount": "Highly anti-inflammatory",
-        "emoji": "🌶️"
+        "name": "Lycopene",
+        "amount": "from the cooked tomatoes",
+        "emoji": "🍅"
       }
     ],
-    "tip": "Ras el hanout translates to \"top of the shop\" — it contains up to 30 spices including rose petals, cardamom, and mace. Each spice carries its own anti-inflammatory compounds.",
-    "funFact": "Morocco's traditional tagine cooking method (slow, low heat, with lid trapping steam) preserves water-soluble vitamins like Vitamin C and B vitamins far better than boiling."
+    "tip": "Fry the halloumi first and add it back at the end, so the edges stay golden. It is salty, so taste before you add any salt.",
+    "funFact": "Morocco's traditional tagine cooking method (slow, low heat, with lid trapping steam) preserves water-soluble vitamins like Vitamin C and B vitamins far better than boiling.",
+    "ketoSwap": "Cauliflower, eggplant and halloumi replace chickpeas, butternut and couscous."
   },
   {
     "id": "thai-som-tam",
@@ -721,89 +619,73 @@
     "difficulty": "Easy",
     "time": "20 min",
     "servings": 2,
-    "description": "Thailand's beloved street food — crisp shredded green papaya with tiger prawns, cherry tomatoes, peanuts, fresh chili, fish sauce, and a generous squeeze of lime. Light, vibrant, and nutritionally exceptional.",
+    "description": "Crunchy green papaya and cabbage with prawns, peanuts, chili and a sharp lime dressing.",
     "keyBenefits": [
-      "Vitamin C at 133% RDA",
-      "Iodine from prawns",
-      "Zinc for immunity",
-      "Papain enzyme aids digestion"
+      "Lean protein from prawns",
+      "Plenty of vitamin C",
+      "No cooking needed",
+      "Low in carbs"
     ],
     "ingredients": [
-      "1 medium green papaya, peeled and shredded (350g)",
-      "200g tiger prawns, cooked and peeled",
-      "150g cherry tomatoes, halved",
+      "150g green papaya, peeled and shredded",
+      "150g white cabbage, finely shredded",
+      "300g tiger prawns, cooked and peeled",
+      "80g cherry tomatoes, halved",
       "3 tbsp roasted peanuts, roughly crushed",
       "2 long green beans, cut in thirds",
       "2-3 Thai bird chilies (adjust to taste)",
       "2 garlic cloves",
       "2 tbsp fish sauce",
       "2 tbsp lime juice",
-      "1 tbsp palm sugar or honey",
-      "Dried shrimp (optional, traditional)",
+      "2 tsp monk fruit sweetener",
       "Fresh lime wedges to serve"
     ],
     "steps": [
-      "Pound garlic and chilies in a mortar until crushed (or finely chop).",
-      "Make dressing: combine fish sauce, lime juice, and palm sugar until dissolved.",
-      "Add green beans to mortar, bruise lightly.",
-      "Combine shredded papaya, cherry tomatoes, and prawns in a large bowl.",
-      "Add garlic-chili mixture and dressing, toss vigorously.",
-      "Top with crushed peanuts. Serve immediately with lime wedges."
+      "Pound the garlic and chilies in a mortar until crushed, or chop finely.",
+      "Mix the dressing: fish sauce, lime juice and monk fruit, stirred until dissolved.",
+      "Add the green beans to the mortar and bruise lightly.",
+      "Combine the papaya, cabbage, tomatoes and prawns in a large bowl. Add the garlic, chilies and dressing and toss well.",
+      "Top with crushed peanuts and serve right away with lime wedges."
     ],
     "macros": {
-      "calories": 290,
-      "protein": "24g",
-      "carbs": "32g",
+      "calories": 300,
+      "protein": "42g",
+      "carbs": "19g",
       "fat": "8g",
       "fiber": "5g"
     },
     "keyMicronutrients": [
       {
         "name": "Vitamin C",
-        "amount": "120mg (133% RDA)",
-        "emoji": "🍋",
-        "highlight": true
-      },
-      {
-        "name": "Iodine (from prawns)",
-        "amount": "95mcg (63% RDA)",
-        "emoji": "🦋",
-        "highlight": true
-      },
-      {
-        "name": "Zinc (from prawns)",
-        "amount": "3.5mg (32% RDA)",
-        "emoji": "🔬",
+        "amount": "from the papaya, cabbage and lime",
+        "emoji": "🍊",
         "highlight": true
       },
       {
         "name": "Selenium",
-        "amount": "35mcg (64% RDA)",
-        "emoji": "🌰"
+        "amount": "from the prawns",
+        "emoji": "🌰",
+        "highlight": true
       },
       {
-        "name": "Vitamin A",
-        "amount": "380mcg (42% RDA)",
-        "emoji": "🥕"
+        "name": "Iodine",
+        "amount": "from the prawns",
+        "emoji": "🦋"
       },
       {
-        "name": "Papain enzyme",
-        "amount": "Digestive support",
-        "emoji": "🌿"
+        "name": "Zinc",
+        "amount": "from the prawns and peanuts",
+        "emoji": "🦪"
       },
       {
-        "name": "Astaxanthin (prawns)",
-        "amount": "Powerful antioxidant",
-        "emoji": "🦐"
-      },
-      {
-        "name": "Potassium",
-        "amount": "780mg (22% RDA)",
-        "emoji": "🫀"
+        "name": "Capsaicin",
+        "amount": "from the chilies",
+        "emoji": "🌶️"
       }
     ],
     "tip": "Green unripe papaya is entirely different nutritionally from ripe papaya — it contains papain, an enzyme that aids protein digestion and has anti-inflammatory properties.",
-    "funFact": "Thailand has one of the lowest rates of obesity in Asia. Som Tam is eaten daily by millions of Thais and is cited as a key reason for their lean physique — high in nutrients, low in calories."
+    "funFact": "Thailand has one of the lowest rates of obesity in Asia. Som Tam is eaten daily by millions of Thais and is cited as a key reason for their lean physique — high in nutrients, low in calories.",
+    "ketoSwap": "Shredded cabbage replaces half the papaya, and monk fruit replaces palm sugar."
   },
   {
     "id": "peruvian-quinoa-soup",
@@ -908,7 +790,7 @@
   },
   {
     "id": "sardinian-minestrone",
-    "name": "Sardinian Minestrone with Farro",
+    "name": "Sardinian Minestrone with Kale & Parmesan",
     "cuisine": "Italian 🇮🇹",
     "cuisineFlag": "🇮🇹",
     "emoji": "🍵",
@@ -916,100 +798,84 @@
     "dietTags": [
       "mediterranean",
       "longevity",
-      "plant-based"
+      "vegetarian"
     ],
     "difficulty": "Easy",
-    "time": "50 min",
+    "time": "40 min",
     "servings": 6,
-    "description": "A Blue Zones masterpiece — Sardinia's vegetable-laden minestrone with ancient farro grain, cannellini beans, dark kale, tomatoes, and a generous finish of grassy extra-virgin olive oil. Linked to extraordinary longevity.",
+    "description": "A thick vegetable soup from Sardinia with kale, cabbage and zucchini, finished with olive oil and plenty of parmesan.",
     "keyBenefits": [
-      "Blue Zones longevity recipe",
-      "Exceptional fiber (16g)",
-      "Ancient farro grain for gut health",
-      "EVOO polyphenols"
+      "Plenty of leafy greens",
+      "Calcium from parmesan",
+      "Healthy fats from olive oil",
+      "Low in carbs"
     ],
     "ingredients": [
-      "1 cup farro, rinsed",
-      "1 can (400g) cannellini beans, drained",
-      "1 can (400g) diced tomatoes",
+      "300g savoy cabbage, shredded",
       "200g kale or cavolo nero, chopped",
-      "2 carrots, diced",
+      "2 zucchini, diced",
+      "1 small carrot, diced",
       "3 celery stalks, diced",
-      "1 large onion, diced",
+      "1 small onion, diced",
       "4 garlic cloves, minced",
-      "1 zucchini, diced",
+      "½ can (200g) diced tomatoes",
       "1 sprig fresh rosemary",
-      "3 tbsp extra-virgin olive oil",
+      "5 tbsp extra-virgin olive oil",
       "1.5L vegetable broth",
-      "Parmesan rind (optional, for umami)",
+      "150g parmesan, grated",
       "Salt, pepper, fresh basil to serve"
     ],
     "steps": [
-      "Heat 2 tbsp EVOO in large pot. Sauté onion, carrot, celery 8 min until soft.",
-      "Add garlic and rosemary, stir 1 min. Add tomatoes and cook 5 min.",
-      "Add broth, farro, and parmesan rind if using. Simmer 20 min.",
-      "Add cannellini beans, kale, and zucchini. Simmer 15 more min.",
-      "Remove rosemary sprig. Season generously with salt and pepper.",
-      "Ladle into bowls, finish with a generous drizzle of fresh EVOO and fresh basil."
+      "Heat 2 tbsp of the olive oil in a large pot. Sauté the onion, carrot and celery 8 min until soft.",
+      "Add the garlic and rosemary, stir 1 min, then add the tomatoes and cook 5 min.",
+      "Add the broth and cabbage and simmer 12 min.",
+      "Add the kale and zucchini and simmer 8 min more.",
+      "Take out the rosemary and season with salt and pepper.",
+      "Ladle into bowls and top with parmesan, basil and the rest of the olive oil."
     ],
     "macros": {
-      "calories": 390,
-      "protein": "18g",
-      "carbs": "62g",
-      "fat": "9g",
-      "fiber": "16g"
+      "calories": 280,
+      "protein": "13g",
+      "carbs": "16g",
+      "fat": "19g",
+      "fiber": "5g"
     },
     "keyMicronutrients": [
       {
-        "name": "Fiber",
-        "amount": "16g (57% RDA)",
-        "emoji": "🌿",
-        "highlight": true
-      },
-      {
-        "name": "Vitamin K1 (from kale)",
-        "amount": "180mcg (150% RDA)",
+        "name": "Vitamin K1",
+        "amount": "from the kale and cabbage",
         "emoji": "🩸",
         "highlight": true
       },
       {
-        "name": "Polyphenols (EVOO+tomatoes)",
-        "amount": "Longevity-linked compounds",
-        "emoji": "🫒",
+        "name": "Calcium",
+        "amount": "from the parmesan and kale",
+        "emoji": "🦷",
         "highlight": true
       },
       {
-        "name": "Iron",
-        "amount": "5mg (28% RDA)",
-        "emoji": "⚙️"
-      },
-      {
-        "name": "Folate",
-        "amount": "320mcg (80% RDA)",
-        "emoji": "🧬"
-      },
-      {
         "name": "Vitamin C",
-        "amount": "40mg (44% RDA)",
-        "emoji": "🍋"
+        "amount": "from the cabbage and kale",
+        "emoji": "🍊"
       },
       {
-        "name": "Magnesium (farro)",
-        "amount": "75mg (18% RDA)",
-        "emoji": "⚡"
+        "name": "Vitamin A",
+        "amount": "from the kale and carrot",
+        "emoji": "👁️"
       },
       {
-        "name": "Lycopene (cooked tomatoes)",
-        "amount": "Highly bioavailable",
-        "emoji": "🍅"
+        "name": "Polyphenols",
+        "amount": "from the olive oil",
+        "emoji": "🫒"
       }
     ],
-    "tip": "Cooked tomatoes release far more lycopene than raw — the heat breaks cell walls and oil increases absorption. This minestrone's EVOO + cooked tomatoes is a perfect lycopene-boosting combination.",
-    "funFact": "Sardinia's Nuoro province has the highest concentration of male centenarians on Earth. Researchers found their minestrone soup — eaten almost daily — was a key dietary pattern differentiator."
+    "tip": "Drop a parmesan rind into the pot with the broth, and take it out before serving. It gives the soup a deep, savory flavor. Vegetarians should look for a hard cheese made without animal rennet.",
+    "funFact": "Minestrone has no fixed recipe. In Sardinia it changes with whatever the garden has that week.",
+    "ketoSwap": "Cabbage, zucchini and parmesan replace farro and white beans."
   },
   {
     "id": "natto-avocado-toast",
-    "name": "Natto & Avocado Toast on Rye",
+    "name": "Natto & Avocado Toast",
     "cuisine": "Japanese 🇯🇵",
     "cuisineFlag": "🇯🇵",
     "emoji": "🍞",
@@ -1022,88 +888,70 @@
     "difficulty": "Easy",
     "time": "10 min",
     "servings": 1,
-    "description": "The world's richest source of Vitamin K2 on whole rye bread — fermented natto with creamy avocado, pickled ginger, sesame, and nori flakes. An extraordinary nutritional breakfast with a unique flavor profile.",
+    "description": "Creamy avocado and savory fermented natto on crisp low-carb toast. Natto is one of the richest food sources of vitamin K2.",
     "keyBenefits": [
-      "World's richest K2 source (440mcg!)",
-      "Fermented natto = powerful probiotic",
-      "Heart and bone protective",
-      "High plant protein"
+      "One of the richest K2 sources",
+      "Fermented soy protein",
+      "High in fiber",
+      "Low in carbs"
     ],
     "ingredients": [
-      "2 slices whole rye bread",
-      "80g natto (fermented soybeans)",
-      "1 ripe avocado",
-      "1 tbsp pickled ginger, chopped",
+      "2 slices low-carb bread",
+      "60g natto (fermented soybeans)",
+      "½ ripe avocado",
       "1 tsp soy sauce",
       "1 tsp rice vinegar",
       "1 tsp sesame oil",
-      "1 tbsp sesame seeds (black and white)",
+      "2 tsp sesame seeds (black and white)",
       "Nori flakes or crushed nori",
       "½ tsp wasabi (optional)",
       "Fresh spring onion, sliced"
     ],
     "steps": [
-      "Toast rye bread until golden and crisp.",
-      "Mash avocado with a squeeze of lemon, pinch of salt.",
-      "Stir natto with its included sauce (or soy sauce + rice vinegar + sesame oil). Pull and stir vigorously until stringy.",
-      "Spread avocado on toast.",
-      "Top with natto.",
-      "Garnish with pickled ginger, sesame seeds, nori flakes, spring onion, and wasabi if desired."
+      "Toast the bread until golden and crisp, about 3 min.",
+      "Mash the avocado with a squeeze of lemon and a pinch of salt.",
+      "Stir the natto with the soy sauce, vinegar and sesame oil until stringy.",
+      "Spread the avocado on the toast and top with the natto, sesame seeds, nori, spring onion and wasabi."
     ],
     "macros": {
       "calories": 420,
-      "protein": "22g",
-      "carbs": "42g",
-      "fat": "18g",
-      "fiber": "12g"
+      "protein": "25g",
+      "carbs": "34g",
+      "fat": "28g",
+      "fiber": "25g"
     },
     "keyMicronutrients": [
       {
-        "name": "Vitamin K2 (MK-7)",
-        "amount": "440mcg (367% RDA)",
+        "name": "Vitamin K2",
+        "amount": "from the natto",
         "emoji": "🦴",
         "highlight": true
       },
       {
-        "name": "Probiotics (natto)",
-        "amount": "Bacillus subtilis natto",
-        "emoji": "🦠",
-        "highlight": true
-      },
-      {
-        "name": "Nattokinase enzyme",
-        "amount": "Blood-clot dissolving",
-        "emoji": "💉",
+        "name": "Fiber",
+        "amount": "from the bread and avocado",
+        "emoji": "🌿",
         "highlight": true
       },
       {
         "name": "Iron",
-        "amount": "4.5mg (25% RDA)",
-        "emoji": "⚙️"
-      },
-      {
-        "name": "Magnesium",
-        "amount": "90mg (21% RDA)",
-        "emoji": "⚡"
+        "amount": "from the natto",
+        "emoji": "🔴"
       },
       {
         "name": "Folate",
-        "amount": "220mcg (55% RDA)",
+        "amount": "from the avocado",
         "emoji": "🧬"
       },
       {
-        "name": "Fiber (rye)",
-        "amount": "12g (43% RDA)",
-        "emoji": "🌿"
-      },
-      {
-        "name": "Vitamin B2",
-        "amount": "0.5mg (38% RDA)",
-        "emoji": "🔆"
+        "name": "Probiotics",
+        "amount": "from unheated natto",
+        "emoji": "🦠"
       }
     ],
-    "tip": "Natto has a distinctive sticky, stringy texture and pungent smell — it's an acquired taste. Start with a small amount mixed into avocado toast to ease into it. The K2 content is unmatched by any other food.",
-    "funFact": "Natto contains more Vitamin K2 (MK-7) than any other food on Earth — a single serving delivers over 3x the daily requirement. K2 is critical for directing calcium into bones rather than arteries."
+    "tip": "Carbs vary a lot between low-carb breads, so check the label. These numbers use about 1 g net carbs a slice. If you take warfarin, ask your doctor before eating natto, because vitamin K affects it.",
+    "funFact": "Natto contains more Vitamin K2 (MK-7) than any other food on Earth — a single serving delivers over 3x the daily requirement. K2 is critical for directing calcium into bones rather than arteries.",
+    "ketoSwap": "Low-carb bread replaces rye, with half an avocado."
   },
   {
     "id": "acai-smoothie-bowl",
@@ -1120,87 +968,70 @@
     "difficulty": "Easy",
     "time": "10 min",
     "servings": 1,
-    "description": "A stunning purple breakfast bowl with frozen açaí base, topped with granola, two Brazil nuts (the world's richest selenium source), mixed berries, coconut flakes, and honey. A daily antioxidant feast.",
+    "description": "Thick, cold açaí blended with avocado and coconut milk, topped with strawberries, coconut and Brazil nuts.",
     "keyBenefits": [
-      "Selenium at 247% RDA from 2 Brazil nuts!",
-      "Anthocyanins = potent antioxidants",
-      "ALA Omega-3 from açaí",
-      "Natural energy from complex carbs"
+      "A full day of selenium",
+      "Healthy fats",
+      "Antioxidants from açaí",
+      "Low in carbs"
     ],
     "ingredients": [
       "100g frozen açaí pulp (unsweetened)",
-      "1 ripe banana (½ frozen for thickness)",
-      "80ml coconut milk or almond milk",
+      "½ ripe avocado, frozen",
+      "80ml coconut milk",
+      "2 tsp monk fruit sweetener",
       "2 Brazil nuts",
-      "½ cup mixed berries (blueberries, strawberries)",
-      "3 tbsp granola",
-      "2 tbsp unsweetened coconut flakes",
-      "1 tbsp honey or agave",
-      "1 tbsp chia seeds (optional)",
+      "4 strawberries, sliced",
+      "1 tbsp unsweetened coconut flakes",
+      "2 tbsp hemp hearts",
+      "2 tsp chia seeds",
       "Fresh mint to garnish"
     ],
     "steps": [
-      "Blend frozen açaí, banana, and coconut milk until thick and smooth. Add minimal liquid — you want a spoonable consistency, not drinkable.",
-      "Pour into a wide, chilled bowl.",
-      "Arrange toppings in rows: granola, mixed berries, coconut flakes.",
-      "Place 2 Brazil nuts on top (these are essential — only 2 nuts deliver your full daily selenium!).",
-      "Drizzle with honey.",
-      "Garnish with chia seeds and fresh mint. Eat immediately."
+      "Blend the açaí, avocado, coconut milk and monk fruit until thick and smooth. Keep it spoonable.",
+      "Pour into a chilled bowl.",
+      "Arrange the strawberries, coconut flakes and hemp hearts in rows.",
+      "Finish with the 2 Brazil nuts, chia seeds and mint. Eat right away."
     ],
     "macros": {
-      "calories": 520,
-      "protein": "12g",
-      "carbs": "65g",
-      "fat": "22g",
-      "fiber": "12g"
+      "calories": 610,
+      "protein": "14g",
+      "carbs": "24g",
+      "fat": "55g",
+      "fiber": "14g"
     },
     "keyMicronutrients": [
       {
-        "name": "Selenium (2 Brazil nuts)",
-        "amount": "136mcg (247% RDA)",
+        "name": "Selenium",
+        "amount": "from the 2 Brazil nuts",
         "emoji": "🌰",
         "highlight": true
       },
       {
-        "name": "Anthocyanins (açaí+berries)",
-        "amount": "Highest ORAC of any food",
-        "emoji": "🫐",
-        "highlight": true
-      },
-      {
-        "name": "ALA Omega-3 (açaí)",
-        "amount": "890mg",
-        "emoji": "🐟",
-        "highlight": true
-      },
-      {
-        "name": "Manganese",
-        "amount": "3.5mg (152% RDA)",
-        "emoji": "🔩"
-      },
-      {
         "name": "Fiber",
-        "amount": "12g (43% RDA)",
-        "emoji": "🌿"
-      },
-      {
-        "name": "Vitamin C",
-        "amount": "45mg (50% RDA)",
-        "emoji": "🍋"
+        "amount": "from the avocado and chia",
+        "emoji": "🌿",
+        "highlight": true
       },
       {
         "name": "Magnesium",
-        "amount": "90mg (21% RDA)",
-        "emoji": "⚡"
+        "amount": "from the hemp hearts",
+        "emoji": "😴"
       },
       {
-        "name": "Potassium",
-        "amount": "750mg (21% RDA)",
-        "emoji": "🫀"
+        "name": "Anthocyanins",
+        "amount": "from the açaí",
+        "emoji": "🫐"
+      },
+      {
+        "name": "Vitamin C",
+        "amount": "from the strawberries",
+        "emoji": "🍊"
       }
     ],
-    "tip": "Never eat more than 3-4 Brazil nuts per day — selenium toxicity (selenosis) occurs above 400mcg daily. Two Brazil nuts is the perfect daily dose: enough for full selenium needs without overdoing it.",
-    "funFact": "Açaí berries have the highest antioxidant capacity (ORAC score) of any food ever tested — over 10x that of blueberries. Amazonian tribes have relied on them as a dietary staple for centuries."
+    "tip": "Stop at 2 Brazil nuts. They hold so much selenium that a handful every day can be too much. Check that the açaí packet says unsweetened, because many have added sugar.",
+    "funFact": "Açaí berries have the highest antioxidant capacity (ORAC score) of any food ever tested — over 10x that of blueberries. Amazonian tribes have relied on them as a dietary staple for centuries.",
+    "ketoSwap": "Avocado replaces banana for creaminess, and nuts and seeds replace granola and honey."
   },
   {
     "id": "nigerian-egusi-soup",
@@ -1216,7 +1047,7 @@
     "difficulty": "Medium",
     "time": "60 min",
     "servings": 4,
-    "description": "West Africa's signature soup made with ground melon seeds (egusi), rich in protein and fat, slow-cooked with palm oil, leafy greens, and aromatic spices. Served with pounded yam or fufu.",
+    "description": "West Africa's signature soup of ground melon seeds, cooked with palm oil, leafy greens and spices. Served with cauliflower mash.",
     "keyBenefits": [
       "Egusi seeds: exceptional zinc & magnesium",
       "Palm oil rich in Vitamin E & carotenoids",
@@ -1227,79 +1058,63 @@
       "200g ground egusi (melon seeds)",
       "300g beef or fish (or both)",
       "200g fresh spinach or bitter leaf",
-      "3 tbsp red palm oil",
-      "1 large onion, blended",
+      "2 tbsp red palm oil",
+      "1 small onion, blended",
       "2 scotch bonnet peppers, blended",
-      "1 can (400g) crushed tomatoes",
+      "½ can (200g) crushed tomatoes",
       "2 stock cubes",
       "1 tsp ground crayfish",
       "Salt and seasoning to taste",
-      "Pounded yam or eba to serve"
+      "400g cauliflower, steamed and mashed, to serve"
     ],
     "steps": [
-      "Season and cook beef/fish until tender. Reserve the stock.",
-      "Heat palm oil in pot. Fry blended onion and pepper 10 min until oil floats.",
-      "Add crushed tomatoes, cook 10 more min until thick.",
-      "Mix egusi with a little water to form a paste. Add in lumps to the pot.",
-      "Stir and cook egusi 15 min until fully cooked and incorporated into sauce.",
-      "Add meat/fish, stock, crayfish, and stock cubes. Simmer 10 min.",
-      "Add spinach, stir gently, cook 3 min. Adjust seasoning. Serve with pounded yam."
+      "Season the beef or fish and simmer in water until tender. Keep the stock.",
+      "Heat the palm oil in a pot. Fry the blended onion and pepper 10 min until the oil floats.",
+      "Add the crushed tomatoes and cook 10 min more until thick.",
+      "Mix the egusi with a little water to form a paste, then add it in lumps to the pot.",
+      "Stir and cook the egusi 15 min until it is part of the sauce.",
+      "Add the beef or fish, stock, crayfish and stock cubes. Simmer 10 min.",
+      "Add the spinach, stir gently and cook 3 min. Serve with cauliflower mash."
     ],
     "macros": {
-      "calories": 520,
-      "protein": "32g",
-      "carbs": "22g",
-      "fat": "34g",
+      "calories": 530,
+      "protein": "34g",
+      "carbs": "20g",
+      "fat": "38g",
       "fiber": "6g"
     },
     "keyMicronutrients": [
       {
-        "name": "Zinc (egusi seeds)",
-        "amount": "7mg (64% RDA)",
+        "name": "Zinc",
+        "amount": "from the egusi and beef",
         "emoji": "🦪",
         "highlight": true
       },
       {
-        "name": "Magnesium (egusi)",
-        "amount": "130mg (31% RDA)",
+        "name": "Magnesium",
+        "amount": "from the egusi",
         "emoji": "😴",
         "highlight": true
       },
       {
-        "name": "Vitamin E (palm oil)",
-        "amount": "8mg (53% RDA)",
-        "emoji": "🛡️",
-        "highlight": true
+        "name": "Vitamin E",
+        "amount": "from the red palm oil",
+        "emoji": "🛡️"
+      },
+      {
+        "name": "Vitamin A",
+        "amount": "from the palm oil and spinach",
+        "emoji": "👁️"
       },
       {
         "name": "Iron",
-        "amount": "6.5mg (36% RDA)",
+        "amount": "from the beef and spinach",
         "emoji": "🔴"
-      },
-      {
-        "name": "Vitamin A (palm carotenoids)",
-        "amount": "950mcg (106% RDA)",
-        "emoji": "👁️",
-        "highlight": true
-      },
-      {
-        "name": "Phosphorus",
-        "amount": "380mg (54% RDA)",
-        "emoji": "🔋"
-      },
-      {
-        "name": "B1 Thiamine",
-        "amount": "0.4mg (33% RDA)",
-        "emoji": "⚡"
-      },
-      {
-        "name": "Folate",
-        "amount": "180mcg (45% RDA)",
-        "emoji": "🧬"
       }
     ],
     "tip": "Red palm oil (unrefined) is one of nature's richest sources of tocotrienols — a superior form of Vitamin E — and carotenoids. Never substitute with refined palm oil, which has stripped nutrients.",
-    "funFact": "Egusi seeds are from the white-seeded melon (Citrullus lanatus), cultivated across West and Central Africa for 4,000+ years. A 100g serving of egusi provides more protein than most cuts of beef."
+    "funFact": "Egusi seeds are from the white-seeded melon (Citrullus lanatus), cultivated across West and Central Africa for 4,000+ years. A 100g serving of egusi provides more protein than most cuts of beef.",
+    "ketoSwap": "Half the tomatoes, and cauliflower mash replaces pounded yam."
   },
   {
     "id": "lebanese-fattoush",
@@ -1316,92 +1131,74 @@
     "difficulty": "Easy",
     "time": "20 min",
     "servings": 2,
-    "description": "Lebanon's vibrant bread salad — crispy toasted pita with romaine, tomatoes, cucumber, radishes, and fresh herbs in a sumac-lemon dressing, topped with creamy labneh (strained yogurt). A probiotic-rich Mediterranean masterpiece.",
+    "description": "A crunchy Lebanese salad of romaine, tomato, cucumber, radish and herbs in a sumac-lemon dressing, with crisp low-carb tortilla pieces and creamy labneh.",
     "keyBenefits": [
-      "Sumac is rich in anti-inflammatory anthocyanins",
-      "Labneh provides probiotics + calcium",
-      "Diverse phytonutrients in one bowl",
-      "Vitamin C at 100%+ RDA"
+      "Probiotics and calcium from labneh",
+      "Herb-forward",
+      "Healthy fats from olive oil",
+      "Low in carbs"
     ],
     "ingredients": [
-      "2 whole wheat pita breads, torn into pieces",
+      "1 small low-carb tortilla, torn into pieces",
       "1 head romaine lettuce, chopped",
-      "2 ripe tomatoes, diced",
-      "1 cucumber, half-moon slices",
+      "1 ripe tomato, diced",
+      "½ cucumber, half-moon slices",
       "6 radishes, thinly sliced",
-      "4 spring onions, sliced",
-      "1 cup fresh mint + flat-leaf parsley",
+      "2 spring onions, sliced",
+      "½ cup fresh mint and flat-leaf parsley",
       "200g labneh (strained yogurt)",
       "3 tbsp extra-virgin olive oil",
-      "2 tbsp lemon juice",
+      "1 tbsp lemon juice",
       "1 tsp sumac",
       "½ tsp dried mint",
-      "Salt and pepper",
-      "Olive oil for crisping pita"
+      "Salt and pepper"
     ],
     "steps": [
-      "Toast pita pieces in oven at 180°C with a drizzle of olive oil until golden and crisp, 8-10 min.",
-      "Make sumac dressing: whisk EVOO, lemon juice, sumac, dried mint, salt, and pepper.",
-      "Combine romaine, tomatoes, cucumber, radishes, and spring onions.",
-      "Add fresh mint and parsley — Lebanese fattoush is herb-forward, be generous.",
-      "Toss with dressing. Add crispy pita pieces just before serving (keeps them crunchy).",
-      "Top with dollops of labneh and a drizzle of EVOO. Finish with extra sumac."
+      "Toss the tortilla pieces in a little olive oil and bake at 180°C for 6-8 min until crisp.",
+      "Whisk the olive oil, lemon juice, sumac, dried mint, salt and pepper for the dressing.",
+      "Combine the romaine, tomato, cucumber, radishes and spring onions in a bowl.",
+      "Add the mint and parsley, pour over the dressing and toss.",
+      "Serve topped with labneh, the crisp tortilla pieces and extra sumac."
     ],
     "macros": {
-      "calories": 360,
+      "calories": 430,
       "protein": "14g",
-      "carbs": "38g",
-      "fat": "18g",
-      "fiber": "7g"
+      "carbs": "26g",
+      "fat": "34g",
+      "fiber": "12g"
     },
     "keyMicronutrients": [
       {
-        "name": "Vitamin C",
-        "amount": "92mg (102% RDA)",
-        "emoji": "🍊",
+        "name": "Vitamin K1",
+        "amount": "from the romaine and parsley",
+        "emoji": "🩸",
         "highlight": true
       },
       {
-        "name": "Sumac anthocyanins",
-        "amount": "Anti-inflammatory polyphenols",
-        "emoji": "🍇",
-        "highlight": true
-      },
-      {
-        "name": "Calcium (labneh)",
-        "amount": "320mg (32% RDA)",
+        "name": "Calcium",
+        "amount": "from the labneh",
         "emoji": "🦷",
         "highlight": true
       },
       {
-        "name": "Probiotics (labneh)",
-        "amount": "Live cultures",
-        "emoji": "🦠",
-        "highlight": true
-      },
-      {
-        "name": "Vitamin K1",
-        "amount": "160mcg (133% RDA)",
-        "emoji": "🩸"
-      },
-      {
-        "name": "Folate",
-        "amount": "210mcg (53% RDA)",
-        "emoji": "🧬"
-      },
-      {
         "name": "Vitamin A",
-        "amount": "450mcg (50% RDA)",
+        "amount": "from the romaine",
         "emoji": "👁️"
       },
       {
-        "name": "Polyphenols (EVOO)",
-        "amount": "Heart-protective",
-        "emoji": "🫒"
+        "name": "Folate",
+        "amount": "from the romaine",
+        "emoji": "🧬"
+      },
+      {
+        "name": "Probiotics",
+        "amount": "from the labneh",
+        "emoji": "🦠"
       }
     ],
-    "tip": "Add pita only at the moment of serving — soggy pita destroys the texture contrast that makes fattoush special. Prepare everything else in advance and add pita at the table.",
-    "funFact": "Fattoush was born from frugality — Lebanese cooks used stale leftover bread rather than wasting it. Sumac, the key spice, has been used medicinally in the Middle East for 2,000 years for its astringent, antioxidant properties."
+    "tip": "Add the crisp tortilla pieces only as you serve. They go soft quickly in the dressing.",
+    "funFact": "Fattoush was born from frugality — Lebanese cooks used stale leftover bread rather than wasting it. Sumac, the key spice, has been used medicinally in the Middle East for 2,000 years for its astringent, antioxidant properties.",
+    "ketoSwap": "Crisped low-carb tortillas replace the pita."
   },
   {
     "id": "egyptian-koshari",
@@ -1538,7 +1335,7 @@
       "2 tbsp white wine vinegar",
       "4 tbsp neutral oil",
       "Fresh dill, salt, white pepper",
-      "Rye crispbread and lemon to serve"
+      "Cucumber slices and lemon to serve"
     ],
     "steps": [
       "Mix salt, sugar, and crushed peppercorns.",
@@ -1547,7 +1344,7 @@
       "Refrigerate 48 hours, flipping every 12 hours and pouring off liquid.",
       "Unwrap, scrape off dill and seasoning. Pat dry.",
       "Make sauce: whisk mustard, honey, vinegar. Slowly drizzle in oil while whisking. Fold in fresh dill.",
-      "Slice salmon very thin at an angle. Serve with sauce, rye crispbread, and lemon."
+      "Slice salmon very thin at an angle. Serve with sauce, cucumber slices, and lemon."
     ],
     "macros": {
       "calories": 320,
@@ -1620,7 +1417,7 @@
     "difficulty": "Medium",
     "time": "90 min",
     "servings": 4,
-    "description": "Punjab's slow-cooked mustard and spinach purée with ginger, garlic, and ghee tadka — one of the most mineral-rich dishes in South Asian cuisine. Traditionally eaten with makki di roti (cornbread) in winter.",
+    "description": "Punjab's slow-cooked mustard and spinach purée with ginger, garlic, and ghee tadka — one of the most mineral-rich dishes in South Asian cuisine. Traditionally eaten in winter with makki di roti (cornbread), which this version leaves out to stay keto.",
     "keyBenefits": [
       "Mustard greens: most Vitamin K1 per gram",
       "Ghee aids fat-soluble vitamin absorption",
@@ -1640,7 +1437,7 @@
       "1 dry red chili",
       "1 tbsp makki flour (cornmeal) to thicken",
       "Salt to taste",
-      "Makki di roti or whole wheat flatbread, fresh butter to serve"
+      "Fresh butter to serve"
     ],
     "steps": [
       "Wash and roughly chop all greens. Boil in minimal water with ginger, garlic, and green chilies for 45-60 min until very soft.",
@@ -1648,7 +1445,7 @@
       "Add makki flour, stir in and cook 10 more min until thickened.",
       "Season with salt.",
       "Make tadka: heat ghee until smoking, add cumin seeds and dry red chili. Sizzle 30 sec.",
-      "Pour tadka over saag. Serve with roti and a small cube of white butter."
+      "Pour tadka over saag. Serve with a small cube of white butter."
     ],
     "macros": {
       "calories": 220,
@@ -1738,7 +1535,7 @@
       "2 tbsp sherry vinegar (or red wine vinegar)",
       "1 tsp salt",
       "100ml cold water",
-      "Toasted bread, diced cucumber, tomato for garnish"
+      "Diced cucumber, tomato for garnish"
     ],
     "steps": [
       "Roughly chop all vegetables.",
@@ -1806,7 +1603,7 @@
   },
   {
     "id": "vietnamese-pho",
-    "name": "Vietnamese Beef Pho",
+    "name": "Vietnamese Beef Pho with Shirataki",
     "cuisine": "Vietnamese 🇻🇳",
     "cuisineFlag": "🇻🇳",
     "emoji": "🍜",
@@ -1818,17 +1615,17 @@
     "difficulty": "Medium",
     "time": "60 min",
     "servings": 4,
-    "description": "Vietnam's iconic clear broth soup — slow-simmered with charred ginger, star anise, cinnamon, and cloves, served with rice noodles, tender beef slices, and an aromatic herb plate.",
+    "description": "Vietnam's clear, fragrant broth with charred ginger, star anise and cinnamon, served with shirataki noodles, tender beef and fresh herbs.",
     "keyBenefits": [
-      "Collagen-rich bone broth",
-      "Anti-inflammatory spices",
-      "Complete protein",
-      "Gut-healing gelatin"
+      "High in protein",
+      "Warm spices",
+      "Light but filling",
+      "Low in carbs"
     ],
     "ingredients": [
-      "1kg beef bones (knuckle/marrow)",
-      "300g beef sirloin, thinly sliced",
-      "200g flat rice noodles (banh pho)",
+      "1kg beef bones (knuckle or marrow)",
+      "500g beef sirloin, thinly sliced",
+      "4 packs (200g each) shirataki noodles",
       "1 large onion, halved",
       "1 large piece ginger (8cm)",
       "3 star anise",
@@ -1836,74 +1633,58 @@
       "4 cloves",
       "1 tsp black peppercorns",
       "2 tbsp fish sauce",
-      "1 tsp rock sugar",
-      "Bean sprouts, Thai basil, lime, chili to serve",
+      "1 cup bean sprouts",
+      "Thai basil, lime and chili to serve",
       "Spring onions and coriander to garnish"
     ],
     "steps": [
-      "Char onion and ginger halves directly over gas flame or under broiler until blackened. This is essential for the authentic smoky-sweet flavor.",
-      "Blanch beef bones in boiling water 5 min, drain, and rinse well to remove impurities.",
-      "Toast star anise, cinnamon, and cloves in dry pan 1 min until fragrant.",
-      "Simmer bones in 3L water with charred onion, ginger, and toasted spices for 45 min. Skim frequently.",
-      "Season broth with fish sauce and rock sugar. Strain through fine sieve.",
-      "Cook noodles per package instructions. Divide into bowls.",
-      "Layer raw beef slices over noodles — hot broth will cook them. Pour boiling broth over.",
-      "Serve with bean sprouts, Thai basil, lime wedges, and chili slices on the side."
+      "Char the onion and ginger in a dry pan until blackened, about 8 min.",
+      "Boil the beef bones in water for 5 min, then drain and rinse them.",
+      "Toast the star anise, cinnamon and cloves in a dry pan 1 min.",
+      "Simmer the bones in 3L water with the onion, ginger and spices for 45 min. Skim often.",
+      "Strain the broth and season it with fish sauce.",
+      "Rinse the shirataki noodles well, then dry-fry them in a pan for 3 min.",
+      "Divide the noodles into bowls, lay the raw beef on top and pour over boiling broth, which cooks the beef. Serve with bean sprouts, basil, lime and chili."
     ],
     "macros": {
-      "calories": 420,
-      "protein": "35g",
-      "carbs": "42g",
+      "calories": 300,
+      "protein": "36g",
+      "carbs": "12g",
       "fat": "12g",
-      "fiber": "2g"
+      "fiber": "6g"
     },
     "keyMicronutrients": [
       {
-        "name": "Collagen & Gelatin (bone broth)",
-        "amount": "Gut-healing proteins",
-        "emoji": "🦴",
+        "name": "B12",
+        "amount": "from the beef",
+        "emoji": "⚡",
         "highlight": true
       },
       {
         "name": "Zinc",
-        "amount": "6mg (55% RDA)",
+        "amount": "from the beef",
         "emoji": "🦪",
         "highlight": true
       },
       {
         "name": "Iron (heme)",
-        "amount": "4mg (22% RDA)",
-        "emoji": "🔴",
-        "highlight": true
-      },
-      {
-        "name": "B12",
-        "amount": "2.8mcg (117% RDA)",
-        "emoji": "⚡"
+        "amount": "from the beef",
+        "emoji": "🔴"
       },
       {
         "name": "Selenium",
-        "amount": "28mcg (51% RDA)",
+        "amount": "from the beef",
         "emoji": "🌰"
       },
       {
-        "name": "Star anise (anethole)",
-        "amount": "Anti-inflammatory, antimicrobial",
-        "emoji": "⭐"
-      },
-      {
-        "name": "Potassium",
-        "amount": "680mg (19% RDA)",
-        "emoji": "🫀"
-      },
-      {
-        "name": "Phosphorus",
-        "amount": "280mg (40% RDA)",
-        "emoji": "🔋"
+        "name": "Glycine and collagen",
+        "amount": "from the bones",
+        "emoji": "🦴"
       }
     ],
-    "tip": "The charring step is non-negotiable — it creates Maillard reaction compounds that give pho its distinctive deep, complex flavor and adds anti-inflammatory phenols.",
-    "funFact": "Pho originated in northern Vietnam in the early 20th century. Bone broth simmered for 6-12 hours produces high levels of glycine and proline — amino acids that repair the intestinal lining."
+    "tip": "Rinse shirataki well and dry-fry them until they squeak. That gets rid of the smell and helps them take on the broth.",
+    "funFact": "Pho began in northern Vietnam in the early 20th century. Many cooks simmer the bones far longer than this quick version, often overnight.",
+    "ketoSwap": "Shirataki noodles replace rice noodles, and there is no sugar in the broth."
   },
   {
     "id": "turkish-red-lentil-soup",
@@ -2026,80 +1807,66 @@
     ],
     "ingredients": [
       "800g pork ribs or pork belly",
-      "1 packet (40g) tamarind soup base (or 200g fresh tamarind)",
+      "½ packet (20g) tamarind soup base",
       "200g kangkong (water spinach) or spinach",
-      "1 large eggplant, chunked",
-      "200g green beans",
+      "1 small eggplant, chunked",
+      "100g green beans",
+      "1 daikon radish (200g), sliced",
       "2 medium tomatoes, quartered",
-      "1 onion, quartered",
-      "2 taro roots, peeled and cubed (optional)",
+      "1 small onion, quartered",
       "2L water",
       "2 tbsp fish sauce",
-      "Green chili, fresh kangkong to serve"
+      "Green chili to taste",
+      "300g cauliflower rice to serve"
     ],
     "steps": [
-      "Boil pork ribs in water with onion and tomatoes. Skim foam diligently. Simmer 40 min.",
-      "Add taro (if using) and eggplant. Cook 10 min.",
-      "Dissolve tamarind base in a cup of broth, add to pot.",
-      "Add green beans, cook 5 min.",
-      "Add kangkong last, cook 2 min until just wilted.",
-      "Season generously with fish sauce. The broth should be distinctly sour.",
-      "Serve in deep bowls with white rice and fish sauce with chili on the side."
+      "Boil the pork ribs in the water with the onion and tomatoes. Skim the foam, then simmer 40 min.",
+      "Add the radish and eggplant and cook 10 min.",
+      "Dissolve the tamarind base in a cup of broth and add it to the pot.",
+      "Add the green beans and cook 5 min.",
+      "Add the kangkong last and cook 2 min until just wilted.",
+      "Season with fish sauce. The broth should be clearly sour.",
+      "Serve in deep bowls with cauliflower rice, and fish sauce with chili on the side."
     ],
     "macros": {
-      "calories": 480,
-      "protein": "38g",
-      "carbs": "28g",
-      "fat": "22g",
-      "fiber": "8g"
+      "calories": 410,
+      "protein": "25g",
+      "carbs": "20g",
+      "fat": "27g",
+      "fiber": "7g"
     },
     "keyMicronutrients": [
       {
-        "name": "Vitamin C (tamarind + veggies)",
-        "amount": "110mg (122% RDA)",
+        "name": "Thiamine B1",
+        "amount": "from the pork",
+        "emoji": "⚡",
+        "highlight": true
+      },
+      {
+        "name": "Vitamin C",
+        "amount": "from the kangkong and cauliflower",
         "emoji": "🍊",
         "highlight": true
       },
       {
-        "name": "Collagen (slow pork)",
-        "amount": "Joint and skin proteins",
-        "emoji": "🦴",
-        "highlight": true
-      },
-      {
-        "name": "Iron",
-        "amount": "6.2mg (34% RDA)",
-        "emoji": "🔴",
-        "highlight": true
-      },
-      {
-        "name": "B12",
-        "amount": "1.8mcg (75% RDA)",
-        "emoji": "⚡"
-      },
-      {
-        "name": "Potassium",
-        "amount": "1150mg (33% RDA)",
-        "emoji": "🫀"
-      },
-      {
-        "name": "Thiamine B1 (pork)",
-        "amount": "0.7mg (58% RDA)",
-        "emoji": "⚡"
-      },
-      {
         "name": "Zinc",
-        "amount": "4.5mg (41% RDA)",
+        "amount": "from the pork",
         "emoji": "🦪"
       },
       {
-        "name": "Magnesium",
-        "amount": "82mg (20% RDA)",
-        "emoji": "😴"
+        "name": "Potassium",
+        "amount": "from the vegetables",
+        "emoji": "🫀"
+      },
+      {
+        "name": "Iron",
+        "amount": "from the pork and kangkong",
+        "emoji": "🔴"
       }
     ],
     "tip": "Sinigang is intentionally very sour — don't hold back on the tamarind. The high acidity has a practical function: it helps break down tough collagen in the pork and increases mineral solubility in the broth.",
-    "funFact": "Sinigang was voted the World's Best Soup by TasteAtlas in 2021. The Philippines' cuisine is one of the most diverse in Asia, and sinigang's acidic base can be made with tamarind, guava, green mango, bilimbi, or calamansi — each adding its own micronutrients."
+    "funFact": "Sinigang was voted the World's Best Soup by TasteAtlas in 2021. The Philippines' cuisine is one of the most diverse in Asia, and sinigang's acidic base can be made with tamarind, guava, green mango, bilimbi, or calamansi — each adding its own micronutrients.",
+    "ketoSwap": "No taro, fewer green beans, and cauliflower rice on the side in place of white rice."
   },
   {
     "id": "jamaican-callaloo",
@@ -2132,8 +1899,7 @@
       "4 spring onions",
       "3 sprigs fresh thyme",
       "2 tbsp coconut oil",
-      "Black pepper to taste",
-      "Fried dumplings or hard dough bread to serve"
+      "Black pepper to taste"
     ],
     "steps": [
       "Desalt fish: soak in cold water 4-6 hours changing water twice (or boil 10 min, drain). Flake into pieces, removing bones.",
@@ -2142,7 +1908,7 @@
       "Add tomatoes and cook 3 min until soft.",
       "Add callaloo and saltfish, fold together gently.",
       "Cover and cook on medium-low 10-12 min until callaloo is wilted and tender.",
-      "Adjust seasoning. Serve with fried dumplings or hard dough bread."
+      "Adjust seasoning. Serve hot."
     ],
     "macros": {
       "calories": 310,
@@ -2202,7 +1968,7 @@
   },
   {
     "id": "uzbek-plov",
-    "name": "Uzbek Lamb Plov",
+    "name": "Uzbek Lamb Plov with Cauliflower Rice",
     "cuisine": "Uzbek 🇺🇿",
     "cuisineFlag": "🇺🇿",
     "emoji": "🍚",
@@ -2212,94 +1978,76 @@
       "longevity"
     ],
     "difficulty": "Hard",
-    "time": "90 min",
+    "time": "70 min",
     "servings": 6,
-    "description": "Central Asia's greatest dish — aromatic basmati rice slow-cooked in lamb fat with whole garlic, cumin, barberries, and golden carrots in a heavy cast-iron kazan. A UNESCO-listed cultural heritage dish.",
+    "description": "Lamb slowly cooked with cumin, carrot, onion and whole garlic heads, folded through cauliflower rice and scattered with tart barberries.",
     "keyBenefits": [
-      "Barberries: highest berberine content (blood sugar regulation)",
-      "Lamb: exceptional zinc & B12",
-      "Whole garlic cloves: allicin bioavailability",
-      "Complex carb + protein balance"
+      "High in protein",
+      "Iron and zinc from lamb",
+      "Warm cumin",
+      "Low in carbs"
     ],
     "ingredients": [
-      "500g lamb shoulder, cubed",
-      "400g basmati rice, rinsed",
-      "3 large carrots, julienned",
-      "2 whole heads garlic",
-      "2 large onions, sliced",
+      "900g lamb shoulder, cubed",
+      "900g cauliflower rice",
+      "1 large carrot, julienned",
+      "1 whole head garlic",
+      "1 large onion, sliced",
       "2 tbsp cumin seeds",
-      "½ cup barberries (zereshk) or dried cranberries",
+      "1 tbsp barberries (zereshk)",
       "1 tsp turmeric",
-      "100ml neutral oil or lamb fat",
-      "700ml water or broth",
+      "2 tbsp neutral oil or lamb fat",
+      "400ml water or broth",
       "1 tsp black pepper",
       "Fresh dill and spring onion to serve"
     ],
     "steps": [
-      "Heat oil until smoking in large heavy pot (kazan or Dutch oven). Fry lamb in batches until browned on all sides.",
-      "Add onions, cook until deep golden 15 min. Add carrots, cook 10 min.",
-      "Add cumin, turmeric, pepper, and half the barberries. Stir 2 min.",
-      "Add water or broth, bring to boil, simmer 20 min.",
-      "Push whole unpeeled garlic heads into the meat mixture.",
-      "Add rinsed rice in an even layer. Do NOT stir.",
-      "Cook uncovered until water is absorbed to rice level. Reduce to lowest heat, cover, steam 20 min.",
-      "Fluff from edges in. Top with remaining barberries, fresh dill. Serve directly from the pot."
+      "Heat the oil in a large heavy pan and fry the lamb in batches until browned, about 10 min.",
+      "Add the onion and cook until golden, 10 min. Add the carrot and cook 5 min.",
+      "Add the cumin, turmeric, pepper and half the barberries. Stir 2 min.",
+      "Pour in the water, push in the whole garlic head, cover and simmer 35 min until the lamb is tender.",
+      "Take off the lid and boil until almost dry. Fold in the cauliflower rice and cook 6 min.",
+      "Serve topped with the rest of the barberries, dill and spring onion."
     ],
     "macros": {
-      "calories": 620,
-      "protein": "34g",
-      "carbs": "72g",
-      "fat": "20g",
+      "calories": 460,
+      "protein": "30g",
+      "carbs": "16g",
+      "fat": "32g",
       "fiber": "5g"
     },
     "keyMicronutrients": [
       {
-        "name": "Zinc (lamb)",
-        "amount": "8mg (73% RDA)",
-        "emoji": "🦪",
-        "highlight": true
-      },
-      {
-        "name": "B12 (lamb)",
-        "amount": "3.8mcg (158% RDA)",
-        "emoji": "⚡",
-        "highlight": true
-      },
-      {
-        "name": "Berberine (barberries)",
-        "amount": "Blood sugar regulation",
+        "name": "Iron (heme)",
+        "amount": "from the lamb",
         "emoji": "🔴",
         "highlight": true
       },
       {
-        "name": "Allicin (whole garlic)",
-        "amount": "Antimicrobial, cardiovascular",
-        "emoji": "🧄",
+        "name": "Zinc",
+        "amount": "from the lamb",
+        "emoji": "🦪",
         "highlight": true
       },
       {
-        "name": "Iron (heme)",
-        "amount": "5.5mg (31% RDA)",
-        "emoji": "🔴"
+        "name": "B12",
+        "amount": "from the lamb",
+        "emoji": "⚡"
       },
       {
-        "name": "Selenium",
-        "amount": "38mcg (69% RDA)",
-        "emoji": "🌰"
+        "name": "Vitamin C",
+        "amount": "from the cauliflower",
+        "emoji": "🍊"
       },
       {
-        "name": "Niacin (B3)",
-        "amount": "9mg (56% RDA)",
-        "emoji": "🧬"
-      },
-      {
-        "name": "Magnesium",
-        "amount": "68mg (16% RDA)",
-        "emoji": "😴"
+        "name": "Vitamin A",
+        "amount": "from the carrot",
+        "emoji": "👁️"
       }
     ],
-    "tip": "The whole garlic heads, cooked gently in the steam, become sweet and mild — squeeze them out onto the rice. Slow-roasted garlic has dramatically reduced pungency but retains allicin precursors.",
-    "funFact": "Plov is to Uzbekistan what pizza is to Italy — a national obsession and cultural ritual. UNESCO inscribed \"plov culture\" in Uzbekistan on its Intangible Cultural Heritage list in 2016. A master plov cook (oshpaz) is a respected profession."
+    "tip": "Cook the liquid down before the cauliflower rice goes in. Unlike rice, cauliflower gives off water, so a wet pan makes it mushy.",
+    "funFact": "Plov is to Uzbekistan what pizza is to Italy — a national obsession and cultural ritual. UNESCO inscribed \"plov culture\" in Uzbekistan on its Intangible Cultural Heritage list in 2016. A master plov cook (oshpaz) is a respected profession.",
+    "ketoSwap": "Cauliflower rice replaces basmati, with one carrot and a spoonful of barberries."
   },
   {
     "id": "polish-borscht",
@@ -2309,98 +2057,82 @@
     "emoji": "🍵",
     "category": "soup",
     "dietTags": [
-      "plant-based",
       "anti-inflammatory",
-      "balanced-omnivore"
+      "balanced-omnivore",
+      "vegetarian"
     ],
     "difficulty": "Easy",
     "time": "50 min",
     "servings": 4,
-    "description": "Eastern Europe's iconic deep-crimson beet soup — sweet-sour roasted beets with vegetable broth, apple, and a touch of red wine vinegar, garnished with fresh dill and sour cream. High in betalains — one of the most potent antioxidants known.",
+    "description": "Eastern Europe's deep-crimson beet soup: roasted beets and red cabbage with a touch of red wine vinegar, finished with fresh dill and sour cream.",
     "keyBenefits": [
-      "Betalains from beets: unique antioxidants not found elsewhere",
-      "Nitrates lower blood pressure naturally",
-      "High folate for cell repair",
-      "Liver-protective compounds"
+      "Nitrates from the beets",
+      "Folate from the beets",
+      "Plenty of red cabbage",
+      "Lower in carbs"
     ],
     "ingredients": [
-      "600g raw beetroot, peeled and diced",
-      "2 medium carrots, diced",
+      "300g raw beetroot, peeled and diced",
+      "300g red cabbage, shredded",
       "2 celery stalks, diced",
-      "1 onion, diced",
-      "1 apple, peeled and diced",
+      "1 small onion, diced",
       "4 garlic cloves",
-      "1.5L vegetable or beef broth",
+      "1.5L vegetable broth",
+      "2 tbsp olive oil",
       "3 tbsp red wine vinegar",
-      "1 tsp sugar",
       "1 bay leaf",
       "4 allspice berries",
-      "Fresh dill, sour cream to serve",
+      "150g sour cream",
+      "Fresh dill to serve",
       "Salt and black pepper"
     ],
     "steps": [
-      "Roast diced beets at 200°C for 25 min with drizzle of oil until slightly caramelized.",
-      "Sauté onion, carrot, and celery in pot 8 min. Add garlic, cook 1 min.",
-      "Add broth, roasted beets, apple, bay leaf, and allspice. Bring to boil.",
-      "Simmer 20 min until all vegetables are completely tender.",
-      "Blend smooth (or strain for clear borscht). Add vinegar and sugar.",
-      "Season generously with salt and pepper.",
-      "Serve with fresh dill, a dollop of sour cream, and rye bread."
+      "Roast the beets at 200°C for 25 min with a drizzle of oil until slightly caramelized.",
+      "Sauté the onion, cabbage and celery in a pot for 8 min. Add the garlic and cook 1 min.",
+      "Add the broth, roasted beets, bay leaf and allspice. Bring to a boil.",
+      "Simmer 20 min until all the vegetables are tender.",
+      "Take out the bay leaf and allspice, then blend smooth. Add the vinegar, salt and pepper.",
+      "Serve with a big spoonful of sour cream and fresh dill."
     ],
     "macros": {
-      "calories": 180,
-      "protein": "5g",
-      "carbs": "32g",
-      "fat": "4g",
-      "fiber": "7g"
+      "calories": 220,
+      "protein": "4g",
+      "carbs": "20g",
+      "fat": "14g",
+      "fiber": "5g"
     },
     "keyMicronutrients": [
       {
-        "name": "Betalains (beets)",
-        "amount": "Unique class of antioxidants",
-        "emoji": "💜",
-        "highlight": true
-      },
-      {
-        "name": "Nitrates → NO",
-        "amount": "Lowers blood pressure by 4-8 mmHg",
+        "name": "Dietary nitrates",
+        "amount": "from the beets",
         "emoji": "❤️",
         "highlight": true
       },
       {
         "name": "Folate",
-        "amount": "290mcg (73% RDA)",
+        "amount": "from the beets",
         "emoji": "🧬",
         "highlight": true
       },
       {
-        "name": "Potassium",
-        "amount": "820mg (23% RDA)",
-        "emoji": "🫀"
-      },
-      {
-        "name": "Manganese",
-        "amount": "1.6mg (70% RDA)",
-        "emoji": "🌾"
-      },
-      {
         "name": "Vitamin C",
-        "amount": "22mg (24% RDA)",
+        "amount": "from the red cabbage",
         "emoji": "🍊"
       },
       {
-        "name": "Iron",
-        "amount": "3.2mg (18% RDA)",
-        "emoji": "🔴"
+        "name": "Vitamin K1",
+        "amount": "from the cabbage",
+        "emoji": "🩸"
       },
       {
-        "name": "Betaine",
-        "amount": "Liver-protective methyl donor",
-        "emoji": "🫀"
+        "name": "Betalains",
+        "amount": "from the beets",
+        "emoji": "🟣"
       }
     ],
     "tip": "Roasting beets before adding to soup dramatically concentrates their flavor and caramelizes natural sugars. The deep crimson color indicates high betalain concentration — don't boil away the color.",
-    "funFact": "Beet betalains are pH-sensitive indicators — they turn yellow in acid and deep red in alkaline conditions. Studies show dietary nitrates from beets can improve athletic performance by 2-3% — used by professional athletes worldwide."
+    "funFact": "Beet betalains are pH-sensitive indicators — they turn yellow in acid and deep red in alkaline conditions. Studies show dietary nitrates from beets can improve athletic performance by 2-3% — used by professional athletes worldwide.",
+    "ketoSwap": "Fewer beets, with cabbage in place of apple and carrots, and no sugar or rye bread."
   },
   {
     "id": "cambodian-fish-amok",
@@ -2425,84 +2157,68 @@
     ],
     "ingredients": [
       "500g firm white fish fillets (catfish or snapper), cubed",
-      "400ml coconut cream",
+      "250ml coconut cream",
       "2 tbsp fish sauce",
-      "1 egg",
-      "4 kaffir lime leaves, chiffonade",
-      "1 tbsp palm sugar",
-      "For kroeung paste: 3 lemongrass stalks, 4 kaffir lime leaves,",
-      "4 garlic cloves, 3 shallots, 2 inch galangal, 1 tsp turmeric,",
-      "2 dried red chilies, 1 tsp shrimp paste",
+      "2 eggs",
+      "4 kaffir lime leaves, finely sliced",
+      "2 tsp monk fruit sweetener",
+      "For the kroeung paste: 2 lemongrass stalks, 4 garlic cloves, 1 shallot, 2 inch galangal",
+      "1 tsp turmeric, 2 dried red chilies, 1 tsp shrimp paste",
       "Banana leaves or ramekins",
-      "Jasmine rice and fresh Thai basil to serve"
+      "300g cauliflower rice",
+      "Fresh Thai basil to serve"
     ],
     "steps": [
-      "Make kroeung: blend all paste ingredients with a splash of coconut cream until very smooth.",
-      "Fry kroeung paste in a dry wok 3-4 min until fragrant and darkened.",
-      "Add coconut cream, fish sauce, and palm sugar. Stir until well combined.",
-      "Remove from heat. Beat in the egg. Add fish pieces and kaffir lime leaves, stir gently.",
-      "Pour into banana leaf cups or ramekins.",
-      "Steam on high heat 15-20 min until set (like a savory custard).",
-      "Garnish with fresh Thai basil and extra kaffir lime. Serve with jasmine rice."
+      "Blend all the kroeung paste ingredients with a splash of coconut cream until very smooth.",
+      "Fry the kroeung paste in a dry wok 3-4 min until fragrant and darker.",
+      "Add the coconut cream, fish sauce and monk fruit and stir until combined.",
+      "Take off the heat and beat in the eggs. Add the fish and lime leaves and stir gently.",
+      "Pour into banana leaf cups or ramekins and steam 15-20 min until set like a custard.",
+      "Serve with fried cauliflower rice and fresh Thai basil."
     ],
     "macros": {
-      "calories": 450,
-      "protein": "36g",
-      "carbs": "22g",
-      "fat": "24g",
-      "fiber": "2g"
+      "calories": 530,
+      "protein": "42g",
+      "carbs": "17g",
+      "fat": "35g",
+      "fiber": "5g"
     },
     "keyMicronutrients": [
       {
-        "name": "Iodine (fish)",
-        "amount": "160mcg (107% RDA)",
-        "emoji": "🦋",
+        "name": "Selenium",
+        "amount": "from the fish",
+        "emoji": "🌰",
         "highlight": true
       },
       {
         "name": "B12",
-        "amount": "3.5mcg (146% RDA)",
+        "amount": "from the fish and eggs",
         "emoji": "⚡",
         "highlight": true
       },
       {
-        "name": "MCT (coconut cream)",
-        "amount": "Fast-metabolizing fats",
-        "emoji": "🥥",
-        "highlight": true
+        "name": "Iodine",
+        "amount": "from the fish",
+        "emoji": "🦋"
       },
       {
-        "name": "Selenium",
-        "amount": "48mcg (87% RDA)",
-        "emoji": "🌰"
-      },
-      {
-        "name": "Curcumin (turmeric in kroeung)",
-        "amount": "Anti-inflammatory",
+        "name": "Curcumin (turmeric)",
+        "amount": "better absorbed with fat",
         "emoji": "🟡"
       },
       {
-        "name": "Lemongrass citral",
-        "amount": "Antimicrobial, digestive support",
-        "emoji": "🌿"
-      },
-      {
-        "name": "Omega-3 (DHA)",
-        "amount": "980mg",
-        "emoji": "🐟"
-      },
-      {
-        "name": "Potassium",
-        "amount": "870mg (25% RDA)",
-        "emoji": "🫀"
+        "name": "Vitamin C",
+        "amount": "from the cauliflower",
+        "emoji": "🍊"
       }
     ],
     "tip": "The secret to silky amok is the egg — it acts as a binder and creates the custard-like set. Don't rush the steaming; gentle heat gives a smooth result while high heat creates bubbles.",
-    "funFact": "Fish amok is one of the few Khmer dishes to use coconut cream as a base, reflecting Cambodian cuisine's ancient Indian influence. Galangal (similar to ginger) contains ACA — a compound studied for anti-cancer properties."
+    "funFact": "Fish amok is one of the few Khmer dishes to use coconut cream as a base, reflecting Cambodian cuisine's ancient Indian influence. Galangal (similar to ginger) contains ACA — a compound studied for anti-cancer properties.",
+    "ketoSwap": "Monk fruit replaces palm sugar, and cauliflower rice replaces jasmine rice."
   },
   {
     "id": "chinese-congee",
-    "name": "Ginger & Century Egg Congee",
+    "name": "Ginger & Century Egg Cauliflower Congee",
     "cuisine": "Chinese 🇨🇳",
     "cuisineFlag": "🇨🇳",
     "emoji": "🥣",
@@ -2513,89 +2229,73 @@
       "anti-inflammatory"
     ],
     "difficulty": "Easy",
-    "time": "60 min",
+    "time": "30 min",
     "servings": 4,
-    "description": "China's ancient healing porridge — rice slow-cooked in broth until silky and creamy, topped with century egg, fresh ginger, sesame oil, and crispy shallots. A restorative dish eaten across East and Southeast Asia for recovery and gut health.",
+    "description": "A silky, savory bowl in the style of congee, made with cauliflower and broth, topped with century egg, fresh ginger, sesame oil and spring onion.",
     "keyBenefits": [
-      "Easily digestible — ideal for recovery",
-      "Fresh ginger: powerful anti-nausea & anti-inflammatory",
-      "Collagen from broth heals gut lining",
-      "High choline from century egg"
+      "Warm and gentle",
+      "Fresh ginger",
+      "Choline from the eggs",
+      "Low in carbs"
     ],
     "ingredients": [
-      "1 cup jasmine rice",
-      "1.5L chicken or bone broth",
-      "2 century eggs (pidan), peeled and quartered",
-      "2 inch fresh ginger, julienned",
+      "800g cauliflower, in florets",
+      "1.2L chicken or bone broth",
+      "4 century eggs (pidan), peeled and quartered",
+      "2 eggs, beaten",
+      "1 inch fresh ginger, julienned",
       "2 tbsp sesame oil",
       "2 tbsp soy sauce",
       "3 spring onions, sliced",
-      "2 tbsp crispy fried shallots",
       "White pepper to taste",
       "Fresh coriander to garnish"
     ],
     "steps": [
-      "Rinse rice. Bring broth to boil in large pot.",
-      "Add rice, reduce to lowest simmer, cover partially.",
-      "Cook 45-60 min, stirring occasionally, until rice breaks down into creamy porridge.",
-      "The consistency should be like thin oatmeal — add broth or water if too thick.",
+      "Bring the broth to a boil in a large pot and add the cauliflower.",
+      "Cover and simmer 15 min until very soft.",
+      "Blend about three quarters of it, so it is creamy with some texture.",
+      "Return to a low heat and pour in the beaten eggs in a thin stream, stirring, for 1 min.",
       "Season with soy sauce and white pepper.",
-      "Ladle into bowls. Top with century egg pieces, julienned ginger, spring onion.",
-      "Finish with sesame oil, crispy shallots, and fresh coriander."
+      "Serve in bowls with century egg, ginger, spring onion, sesame oil and coriander."
     ],
     "macros": {
-      "calories": 290,
-      "protein": "14g",
-      "carbs": "42g",
-      "fat": "8g",
-      "fiber": "1g"
+      "calories": 280,
+      "protein": "19g",
+      "carbs": "14g",
+      "fat": "18g",
+      "fiber": "4g"
     },
     "keyMicronutrients": [
       {
-        "name": "Choline (century egg)",
-        "amount": "280mg (51% RDA)",
+        "name": "Choline",
+        "amount": "from the eggs",
         "emoji": "🧠",
         "highlight": true
       },
       {
-        "name": "Collagen (bone broth)",
-        "amount": "Gut-healing protein",
-        "emoji": "🦴",
+        "name": "Vitamin C",
+        "amount": "from the cauliflower",
+        "emoji": "🍊",
         "highlight": true
       },
       {
-        "name": "Gingerols & Shogaols",
-        "amount": "Anti-nausea, anti-inflammatory",
-        "emoji": "🟡",
-        "highlight": true
-      },
-      {
-        "name": "B12",
-        "amount": "1.4mcg (58% RDA)",
-        "emoji": "⚡"
+        "name": "Gingerols",
+        "amount": "from the fresh ginger",
+        "emoji": "🟡"
       },
       {
         "name": "Selenium",
-        "amount": "22mcg (40% RDA)",
+        "amount": "from the eggs",
         "emoji": "🌰"
       },
       {
-        "name": "Zinc",
-        "amount": "2.1mg (19% RDA)",
-        "emoji": "🦪"
-      },
-      {
-        "name": "Iron",
-        "amount": "2.8mg (16% RDA)",
-        "emoji": "🔴"
-      },
-      {
-        "name": "Potassium (broth)",
-        "amount": "580mg (17% RDA)",
-        "emoji": "🫀"
+        "name": "B12",
+        "amount": "from the eggs",
+        "emoji": "⚡"
       }
     ],
-    "tip": "The longer you cook the rice (up to 90 min), the more gelatinous and healing the congee becomes. The starch molecules fully dissolve, releasing resistant starch that feeds beneficial gut bacteria.",
-    "funFact": "Congee has been eaten in China for at least 2,500 years. Traditional Chinese medicine prescribes it as a restorative food for illness recovery — modern gastroenterology confirms its benefits for inflamed intestinal lining."
+    "tip": "Leave some of the cauliflower unblended. The small pieces give it the texture of real rice congee.",
+    "funFact": "Congee has been eaten in China for well over 2,000 years, and most families have their own version for sick days.",
+    "ketoSwap": "Cauliflower simmered in broth and blended replaces the rice."
   }
 ]
