@@ -1,41 +1,52 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { planDays, planRanges, planRecipes, shoppingList } from '../data/mealPlan.js';
+import { cookSteps } from '../data/cookSteps.js';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const { kcal, protein, carbs } = planRanges;
+if (planRecipes.some(r => cookSteps[r.id]?.length !== r.steps.length)) {
+  throw new Error('src/data/cookSteps.js needs one entry per recipe step in mealPlan.js: ' + planRecipes.filter(r => cookSteps[r.id]?.length !== r.steps.length).map(r => r.id).join(', '));
+}
+// Which drawing stands for a meal that has no recipe card.
+const dishFor = meal => meal.recipe ?? (meal.name.includes('shake') ? 'shake' : 'dark-chocolate');
 const recipeById = Object.fromEntries(planRecipes.map(r => [r.id, r]));
 ---
 
 <Layout title="7-Day High-Protein Vegetarian Meal Plan" description={`A 7-day low-carb vegetarian meal plan with ${protein.min}–${protein.max} g of protein a day, ${planRecipes.length} quick recipes and a shopping list.`}>
 
-  <section class="section plan-hero">
-    <div class="container text-center">
-      <div class="hero-emoji">🗓️</div>
-      <h1>7-Day Meal Plan —<br><span>High Protein, Vegetarian</span></h1>
-      <p>A low-carb week with eggs and dairy: quick meals, {planRecipes.length} recipes and one shopping list.</p>
-      <div class="hero-stats">
-        <div class="stat-card"><div class="stat-number" style="color:#EF476F">{protein.min}–{protein.max} g</div><div class="stat-label">protein a day</div></div>
-        <div class="stat-card"><div class="stat-number" style="color:#C77700">{carbs.min}–{carbs.max} g</div><div class="stat-label">net carbs a day</div></div>
-        <div class="stat-card"><div class="stat-number" style="color:#27AE60">{kcal.min.toLocaleString('en-US')}–{kcal.max.toLocaleString('en-US')}</div><div class="stat-label">calories a day</div></div>
-      </div>
+  <canvas id="beach" aria-hidden="true"></canvas>
+
+  <section class="plan-hero" id="beach-view">
+    <div class="container">
+      <h1>7-Day Meal Plan <span>High protein, vegetarian</span></h1>
+      <p>{planRecipes.length} quick recipes, one shopping list and a cookout on the beach.</p>
       <div class="jump-links">
-        <a href="#week" class="btn btn-primary">🗓️ The Week</a>
-        <a href="#plan-recipes" class="btn btn-outline">🍳 Recipes</a>
-        <a href="#shopping" class="btn btn-outline">🛒 Shopping List</a>
+        <a href="#week">The week</a>
+        <a href="#plan-recipes">Recipes</a>
+        <a href="#shopping">Shopping list</a>
       </div>
+    </div>
+    <div class="beach-bar" hidden>
+      <span>Drag to look. Tap a dish to cook.</span>
+      <button type="button" data-motion>Pause</button>
     </div>
   </section>
 
   <section class="section" id="week">
     <div class="container">
       <div class="section-header">
-        <div class="eyebrow">Day by Day</div>
         <h2>The Week</h2>
         <p>Swap any two days. Open a meal to see what goes in it.</p>
+        <dl class="plan-ranges">
+          <div><dt>Protein a day</dt><dd>{protein.min}–{protein.max} g</dd></div>
+          <div><dt>Net carbs a day</dt><dd>{carbs.min}–{carbs.max} g</dd></div>
+          <div><dt>Calories a day</dt><dd>{kcal.min.toLocaleString('en-US')}–{kcal.max.toLocaleString('en-US')}</dd></div>
+        </dl>
       </div>
       <div class="day-grid">
         {planDays.map(day => (
           <article class="day-card" id={day.id}>
+            <canvas class="food-stage day-stage" data-dishes={day.meals.map(dishFor).join(' ')} aria-hidden="true"></canvas>
             <h3>{day.name}</h3>
             <div class="macro-bar">
               <span class="macro-pill macro-protein">{day.nutrition.protein} g protein</span>
@@ -62,18 +73,17 @@ const recipeById = Object.fromEntries(planRecipes.map(r => [r.id, r]));
     </div>
   </section>
 
-  <section class="section-alt" id="plan-recipes">
+  <section class="section" id="plan-recipes">
     <div class="container">
       <div class="section-header">
-        <div class="eyebrow">Quick to Make</div>
         <h2>The Recipes</h2>
         <p>Each makes one serving, except the yogurt, cannoli dip and pudding, which are batches.</p>
       </div>
       <div class="recipe-grid">
         {planRecipes.map(recipe => (
           <article class="plan-recipe" id={recipe.id} style={`--accent:${recipe.color}`}>
+            <canvas class="food-stage" data-recipe={recipe.id} aria-hidden="true"></canvas>
             <div class="recipe-head">
-              <span class="recipe-emoji">{recipe.emoji}</span>
               <div>
                 <h3>{recipe.name}</h3>
                 <div class="recipe-meta">{recipe.type} · ⏱ {recipe.time}</div>
@@ -86,6 +96,7 @@ const recipeById = Object.fromEntries(planRecipes.map(r => [r.id, r]));
                 <div><b>~{recipe.nutrition.kcal}</b><span>Calories</span></div>
               </div>
               <div class="serving-note">Nutrition {recipe.servingNote}</div>
+              <button type="button" class="cook-btn" data-cook={recipe.id} aria-label={`Cook ${recipe.name} step by step`} hidden>Cook it step by step</button>
               <details>
                 <summary>Ingredients and steps</summary>
                 <h4>Ingredients</h4>
@@ -105,7 +116,6 @@ const recipeById = Object.fromEntries(planRecipes.map(r => [r.id, r]));
   <section class="section" id="shopping">
     <div class="container">
       <div class="section-header">
-        <div class="eyebrow">One Person, One Week</div>
         <h2>Shopping List</h2>
         <p>The amounts are what the week uses. Your ticks are saved in this browser.</p>
       </div>
@@ -128,9 +138,26 @@ const recipeById = Object.fromEntries(planRecipes.map(r => [r.id, r]));
       </div>
     </div>
   </section>
+
+  <dialog id="cook" aria-labelledby="cook-title">
+    <div class="cook-top">
+      <h2 id="cook-title"></h2>
+      <button type="button" class="cook-close" id="cook-close">Back to the beach</button>
+    </div>
+    <div class="cook-dots" id="cook-dots"></div>
+    <div class="cook-text" id="cook-text" aria-live="polite"></div>
+    <div class="cook-nav">
+      <button type="button" id="cook-prev">Back</button>
+      <button type="button" data-motion>Pause</button>
+      <button type="button" id="cook-next" autofocus>Start cooking</button>
+    </div>
+  </dialog>
 </Layout>
 
 <script>
+  import { startCookout } from '../scripts/cookout/main.js';
+  startCookout();
+
   const KEY = 'nutriworld-shopping-list';
   const boxes = [...document.querySelectorAll<HTMLInputElement>('#shopping input[type=checkbox]')];
 
@@ -158,22 +185,38 @@ const recipeById = Object.fromEntries(planRecipes.map(r => [r.id, r]));
 </script>
 
 <style>
-  .plan-hero { background: linear-gradient(135deg, #F5F3EC 0%, #E8F5E9 100%); }
-  .hero-emoji { font-size: 3rem; margin-bottom: 1rem; }
-  .plan-hero h1 { font-weight: 800; margin-bottom: 1rem; }
-  .plan-hero h1 span { color: var(--primary-dark); }
-  .plan-hero p { font-size: 1.15rem; max-width: 620px; margin: 0 auto 2rem; }
-  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 760px; margin: 0 auto 2rem; }
-  .hero-stats .stat-card { padding: 1.25rem 0.75rem; }
-  .hero-stats .stat-number { font-size: clamp(1.1rem, 3.4vw, 1.8rem); }
-  .jump-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  /* The beach sits behind the whole page */
+  #beach { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: linear-gradient(#5CC3F0, #FFF0CF 43%, #2FB6D3 43%, #8FE3DF 60%, #FBE9BF 60%); }
+  .plan-hero { position: relative; min-height: calc(100vh - 66px); min-height: calc(100svh - 66px); padding: clamp(1.1rem, 4vh, 3rem) 0 4.5rem; color: #0E2F44; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .plan-hero h1 { font-size: clamp(2.1rem, 6vw, 4.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; }
+  .plan-hero h1 span { display: block; font-size: 0.56em; font-weight: 700; letter-spacing: -0.015em; margin-top: 0.3em; }
+  .plan-hero p { color: #0E2F44; font-size: 1.05rem; line-height: 1.45; max-width: 30ch; margin: 0.6rem 0 1rem; }
+  .jump-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .jump-links a { background: #0E2F44; color: #fff; font-weight: 600; font-size: 0.92rem; padding: 0.7rem 1rem; border-radius: 50px; line-height: 1; }
+  .jump-links a:hover { background: #17506F; }
+  .beach-bar { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); display: flex; align-items: center; gap: 0.75rem; width: max-content; max-width: calc(100% - 2rem); background: #0E2F44; color: #fff; border-radius: 50px; padding: 0.35rem 0.35rem 0.35rem 1.1rem; font-size: 0.88rem; line-height: 1.3; }
+  .beach-bar button { font: inherit; font-weight: 700; border: 0; border-radius: 50px; min-height: 40px; padding: 0 1rem; background: #FFC93C; color: #0E2F44; cursor: pointer; }
+  .beach-bar[hidden], .cook-btn[hidden] { display: none; }
+
+  .section { padding: 4.5rem 0; }
+  .section-header { background: #FFFDF6; border-radius: 28px; max-width: 760px; margin: 0 auto 2rem; padding: 1.75rem 1.5rem; }
+  .section-header h2 { margin-bottom: 0.5rem; }
+  .plan-ranges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 1.25rem; }
+  .plan-ranges div { display: flex; flex-direction: column-reverse; }
+  .plan-ranges dd { font-size: clamp(0.9rem, 3.9vw, 1.6rem); font-weight: 800; white-space: nowrap; letter-spacing: -0.02em; }
+  .plan-ranges dt { font-size: 0.82rem; color: var(--text-muted); }
+  .food-stage { display: block; width: 100%; height: 190px; }
+  .day-stage { height: 96px; }
+  .cook-btn { width: 100%; min-height: 48px; margin: 0.4rem 0 0.5rem; border: 0; border-radius: 50px; background: #0E2F44; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .cook-btn:hover { background: #17506F; }
 
   #week, #plan-recipes, #shopping, .day-card, .plan-recipe { scroll-margin-top: 80px; }
 
   .day-grid, .recipe-grid, .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 1.5rem; align-items: start; }
   .shop-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
   .day-card, .plan-recipe, .shop-group { background: white; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); min-width: 0; }
-  .day-card { padding: 1.5rem; border-top: 5px solid var(--primary); }
+  .day-card { padding: 0 1.5rem 1.5rem; overflow: hidden; }
+  .day-stage { width: calc(100% + 3rem); margin: 0 -1.5rem 1.1rem; }
   .day-card h3 { margin-bottom: 0.75rem; }
   .meal { border-top: 1px solid var(--border); padding-top: 0.75rem; margin-top: 0.9rem; }
   .meal-slot { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); }
@@ -181,9 +224,8 @@ const recipeById = Object.fromEntries(planRecipes.map(r => [r.id, r]));
   .meal-macros { font-size: 0.82rem; color: var(--text-muted); }
   .recipe-link { display: inline-block; margin: 0.4rem 0; font-size: 0.9rem; font-weight: 600; color: #1B7A43; text-decoration: underline; }
 
-  .plan-recipe { overflow: hidden; border-top: 5px solid var(--accent); }
+  .plan-recipe { overflow: hidden; }
   .recipe-head { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem 0; }
-  .recipe-emoji { font-size: 2rem; }
   .recipe-head h3 { font-size: 1.15rem; }
   .recipe-meta { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem; }
   .recipe-body { padding: 1rem 1.5rem 1.25rem; }
@@ -196,11 +238,13 @@ const recipeById = Object.fromEntries(planRecipes.map(r => [r.id, r]));
   .plan-recipe ol { padding-left: 1.3rem; font-size: 0.95rem; }
   .plan-recipe ol li { padding: 0.25rem 0; }
   .recipe-tip { font-size: 0.88rem; line-height: 1.6; margin-top: 0.5rem; }
-  .more-recipes { text-align: center; margin-top: 2rem; }
+  .more-recipes { text-align: center; margin: 2rem auto 0; width: fit-content; max-width: 100%; background: #FFFDF6; border-radius: 28px; padding: 0.7rem 1.4rem; }
   .more-recipes a { color: #1B7A43; font-weight: 600; text-decoration: underline; }
 
-  .shop-group { padding: 0.5rem 1.5rem 1.25rem; }
-  .shop-group legend { font-size: 1.1rem; font-weight: 700; padding: 0 0.4rem; }
+  .shop-group { padding: 0.25rem 1.5rem 1.25rem; }
+  /* Floated so the title sits inside the card, not across its top edge */
+  .shop-group legend { float: left; width: 100%; font-size: 1.1rem; font-weight: 700; padding: 0.9rem 0 0.6rem; }
+  .shop-group legend + label { clear: both; }
   .shop-group label { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.6rem 0; border-top: 1px solid var(--border); cursor: pointer; }
   .shop-group legend + label { border-top: 0; }
   .shop-group input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--primary-dark); }
@@ -208,4 +252,48 @@ const recipeById = Object.fromEntries(planRecipes.map(r => [r.id, r]));
   .shop-group small { color: var(--text-muted); font-size: 0.85rem; }
   .shop-group input:checked + span { text-decoration: line-through; opacity: 0.6; }
   .plan-note { max-width: 820px; margin: 2.5rem auto 0; color: var(--text); }
+  #clear-list { background: #FFFDF6; color: #1B7A43; }
+
+  /* Cooking view: the page steps aside, the camera moves to our umbrella */
+  :global(html.cooking) { overflow: hidden; }
+  :global(.site-header), :global(.site-footer), .plan-hero, .section { transition: opacity 0.35s, visibility 0.35s; }
+  :global(html.cooking .site-header), :global(html.cooking .site-footer), :global(html.cooking) .plan-hero, :global(html.cooking) .section { opacity: 0; visibility: hidden; }
+  :global(.site-footer) { position: relative; }
+  #cook { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; height: 50vh; height: 50svh; max-height: none; margin: 0; border: 0; padding: 1.1rem 1.25rem max(1rem, env(safe-area-inset-bottom)); background: #FFFDF6; color: var(--text); border-radius: 28px 28px 0 0; }
+  #cook[open] { display: flex; flex-direction: column; animation: sheet-up 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+  #cook::backdrop { background: transparent; }
+  @keyframes sheet-up { from { transform: translateY(100%); } }
+  @keyframes sheet-in { from { transform: translateX(110%); } }
+  .cook-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .cook-top h2 { font-size: 1.15rem; padding-top: 0.55rem; }
+  #cook button { font: inherit; font-weight: 700; border-radius: 50px; min-height: 48px; cursor: pointer; border: 2px solid #0E2F44; background: transparent; color: #0E2F44; padding: 0 1.1rem; }
+  #cook .cook-close { min-height: 42px; font-size: 0.88rem; flex-shrink: 0; border-color: #CFD8DC; }
+  .cook-dots { display: flex; gap: 5px; margin: 0.8rem 0; }
+  .cook-dots :global(i) { flex: 1; height: 6px; border-radius: 3px; background: #DDE4E6; }
+  .cook-dots :global(i.on) { background: #EF476F; }
+  .cook-text { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+  .cook-text :global(h3) { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.35rem; }
+  .cook-text :global(p) { color: var(--text); font-size: clamp(1.15rem, 4.9vw, 1.5rem); line-height: 1.4; font-weight: 500; }
+  .cook-text :global(p.small) { font-size: 0.98rem; font-weight: 400; margin-top: 0.75rem; color: var(--text-muted); }
+  .cook-text :global(ul) { list-style: disc; padding-left: 1.2rem; }
+  .cook-text :global(li) { padding: 0.2rem 0; }
+  .cook-nav { display: flex; gap: 0.6rem; padding-top: 0.8rem; }
+  #cook #cook-next { flex: 1; background: #0E2F44; color: #fff; }
+  #cook #cook-prev:disabled { opacity: 0.35; cursor: default; }
+  .plan-hero :focus-visible, .cook-btn:focus-visible, #cook :focus-visible { outline: 3px solid #EF476F; outline-offset: 2px; }
+
+  @media (min-width: 900px) {
+    #cook { inset: 1.5rem 1.5rem 1.5rem auto; width: 440px; height: auto; border-radius: 28px; padding: 1.5rem; }
+    #cook[open] { animation-name: sheet-in; }
+    .plan-hero p { font-size: 1.25rem; max-width: 34ch; }
+  }
+  /* A phone on its side: the sheet goes beside the grill */
+  @media (max-width: 899px) and (orientation: landscape) {
+    #cook { inset: 0 0 0 auto; width: 52%; height: auto; border-radius: 28px 0 0 28px; }
+    #cook[open] { animation-name: sheet-in; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #cook[open] { animation: none; }
+    :global(.site-header), :global(.site-footer), .plan-hero, .section { transition: none; }
+  }
 </style>
