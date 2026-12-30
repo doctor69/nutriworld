@@ -31,8 +31,8 @@ const foods = {
   ricotta: { kcal: 100, protein: 5, carbs: 4, label: q => `Ricotta, ${q === 2 ? '½' : '¼'} cup` },
   tomato: { kcal: 40, protein: 1, carbs: 6, label: () => 'Tomato sauce, no sugar added, ½ cup' },
   mousse: { kcal: 165, protein: 2, carbs: 3, label: () => 'Chocolate mousse, 1 serving' },
-  cannoliDip: { kcal: 121, protein: 5.4, carbs: 4.8, label: () => 'Cannoli dip, ¼ cup' },
-  pudding: { kcal: 85, protein: 3, carbs: 10, label: () => 'Chocolate pudding, ¼ of the batch' },
+  cannoliDip: { kcal: 140, protein: 4, carbs: 4, label: () => 'Cannoli dip, ¼ cup' },
+  pudding: { kcal: 165, protein: 2, carbs: 7, label: () => 'Sugar-free pudding, 1 of 6 cups' },
   yogurtBark: { kcal: 162, protein: 9, carbs: 10, label: () => 'Frozen yogurt bark, 1 serving' },
   chocolate: { kcal: 80, protein: 1.5, carbs: 4, label: () => '85% dark chocolate, 2 small squares' },
 };
@@ -209,24 +209,26 @@ const recipeSource = [
   },
   {
     id: 'cannoli-dip', name: 'Cannoli Dip', emoji: '🍓', type: 'Sweet', time: '10 min, plus chilling', color: '#EF476F',
-    items: [['cannoliDip', 1]], servingNote: 'per ¼ cup · makes 4',
-    ingredients: ['1 cup ricotta', '2 tbsp monk fruit sweetener', '½ tsp vanilla', 'Pinch of cinnamon', 'Pinch of salt', '½ oz 85% dark chocolate, finely chopped'],
+    items: [['cannoliDip', 1]], servingNote: 'per ¼ cup · makes 6',
+    ingredients: ['1 cup ricotta', '¼ cup (2 oz) mascarpone', '2 oz cream cheese, softened', '2 tbsp monk fruit sweetener', '2 tbsp sugar-free caramel syrup'],
     steps: [
       'Drain the ricotta in a cloth or fine strainer for 30 minutes, so the dip is thick.',
       "Grind the sweetener to a powder so it isn't gritty.",
-      'Beat the ricotta smooth with the sweetener, vanilla, cinnamon and salt.',
-      'Fold in the chocolate, then chill for 30 minutes.',
+      'Beat the cream cheese smooth, then beat in the ricotta and sweetener.',
+      'Fold in the mascarpone gently and swirl in the caramel syrup.',
+      'Chill for 30 minutes.',
     ],
-    tip: 'Good with strawberries. Keeps for 3 days in the fridge.',
+    tip: 'Good with strawberries. Keeps for 3 days in the fridge. Regular caramel syrup adds about 20 calories and 4 g of carbs a serving.',
   },
   {
-    id: 'chocolate-pudding', name: 'Sugar-Free Chocolate Pudding', emoji: '🍮', type: 'Sweet', time: '5 min, plus chilling', color: '#8D5B4C',
-    items: [['pudding', 1]], servingNote: 'per serving · makes 4',
-    ingredients: ['1 small box sugar-free instant chocolate pudding', '1 cup cold unsweetened almond milk', '¾ cup strained yogurt'],
+    id: 'sugar-free-pudding', name: 'Sugar-Free Cream Cheese Pudding', emoji: '🍮', type: 'Sweet', time: '10 min, plus chilling', color: '#8D5B4C',
+    items: [['pudding', 1]], servingNote: 'per serving · makes 6',
+    ingredients: ['1 small box sugar-free instant pudding', '1 cup cold unsweetened almond milk', '4 oz cream cheese, softened', '½ cup heavy cream', '2 tbsp monk fruit sweetener'],
     steps: [
       'Whisk the pudding mix into the almond milk.',
-      'Whisk in the yogurt until smooth.',
-      'Split into 4 cups and chill for 1 hour.',
+      'Beat the cream cheese with 1 tbsp of the sweetener, then beat in the pudding.',
+      'Whip the cream with the other 1 tbsp of sweetener to soft peaks. Fold it in or layer it on top.',
+      'Split into 6 small cups and chill for 1 hour.',
     ],
     tip: 'Use only 1 cup of milk, because instant pudding sets poorly in almond milk. Keeps for 3 days in the fridge.',
   },
@@ -258,7 +260,7 @@ const shakeAvocado = meal('Snack', 'Chocolate protein shake with avocado', [['sh
 const shakeNuts = meal('Snack', 'Chocolate protein shake and nuts', [['shake', 1], ['nuts', 2]]);
 const mousse = meal('Sweet', 'Chocolate mousse', [['mousse', 1]], 'chocolate-mousse');
 const cannoliDip = meal('Sweet', 'Cannoli dip', [['cannoliDip', 1]], 'cannoli-dip');
-const pudding = meal('Sweet', 'Sugar-free chocolate pudding', [['pudding', 1]], 'chocolate-pudding');
+const pudding = meal('Sweet', 'Sugar-free pudding', [['pudding', 1]], 'sugar-free-pudding');
 const darkChocolate = meal('Sweet', 'Dark chocolate', [['chocolate', 1]]);
 
 const daySource = [
@@ -303,11 +305,13 @@ export const shoppingList = [
   {
     title: 'Dairy', emoji: '🥛',
     items: [
-      ['2% milk, ½ gallon plus 2 cups', 'For the yogurt, including the ¾ cup in the pudding'],
+      ['2% milk, ½ gallon', 'For the yogurt batch. The week uses 5 servings'],
       ['Plain yogurt with live cultures', '2 tbsp, to start the batch'],
       ['Gruyère or Swiss, 8 oz', '8 slices, 1 oz each. Strict vegetarians should check the label for rennet'],
       ['Ricotta, 15 oz tub', '1½ cups, including the cannoli dip'],
-      ['Heavy cream, smallest carton', 'About ½ cup, for the mousse'],
+      ['Mascarpone, small tub', '¼ cup, for the cannoli dip'],
+      ['Cream cheese, 8 oz', '6 oz, for the pudding and cannoli dip'],
+      ['Heavy cream, 1 pint', 'Just over 1 cup, for the mousse and pudding'],
       ['Butter', 'About 4 tsp'],
       ['Unsweetened almond milk, 64 oz', '8 cups, including the pudding'],
     ],
@@ -333,10 +337,10 @@ export const shoppingList = [
       ['Tomato sauce, no sugar added', '½ cup'],
       ['Peanut butter, no added sugar', '6 tbsp'],
       ['Nuts or pumpkin seeds', '4 oz. Portion them into small bags'],
-      ['85% dark chocolate, 1 bar', 'Two days, plus the cannoli dip and mousse'],
+      ['85% dark chocolate, 1 bar', 'Two days, plus a little for the mousse'],
       ['Unsweetened cocoa and monk fruit', 'For the sweets and yogurt'],
-      ['Sugar-free instant chocolate pudding', '1 small box'],
-      ['Vanilla extract and cinnamon', 'For the cannoli dip'],
+      ['Sugar-free instant pudding', '1 small box'],
+      ['Sugar-free caramel syrup', '2 tbsp, for the cannoli dip'],
       ['Olive or avocado oil', 'About 6 tbsp'],
       ['Spices', 'Cumin, coriander, turmeric, garam masala, chilli'],
       ['Mustard, dill pickles, hot sauce', 'Lots of flavour for few calories'],
