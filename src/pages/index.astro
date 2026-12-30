@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { nutrients } from '../data/nutrients.js';
 import recipes from '../data/recipes.json';
 import { dietPlans } from '../data/dietPlans.js';
+import { planRecipes } from '../data/mealPlan.js';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const nutrientCount = nutrients.length;
 const recipeCount = recipes.length;
@@ -122,6 +123,12 @@ const dietPlanCount = dietPlans.length;
           <div class="fc-icon" style="background:linear-gradient(135deg,#2ECC71,#06D6A0)">🥗</div>
           <h3>Diet Plans</h3>
           <p>{dietPlanCount} evidence-based diets compared — Mediterranean, Plant-Based, Anti-Inflammatory, Longevity & more.</p>
+          <span class="fc-link">Explore →</span>
+        </a>
+        <a href={`${base}meal-plan`} class="feature-card">
+          <div class="fc-icon" style="background:linear-gradient(135deg,#F9C74F,#43AA8B)">🗓️</div>
+          <h3>7-Day Meal Plan</h3>
+          <p>A high-protein, low-carb vegetarian week — {planRecipes.length} quick recipes with protein, calories and carbs, plus a shopping list.</p>
           <span class="fc-link">Explore →</span>
         </a>
         <a href={`${base}recipes`} class="feature-card">

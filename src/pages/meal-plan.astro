@@ -1,0 +1,211 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { planDays, planRanges, planRecipes, shoppingList } from '../data/mealPlan.js';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const { kcal, protein, carbs } = planRanges;
+const recipeById = Object.fromEntries(planRecipes.map(r => [r.id, r]));
+---
+
+<Layout title="7-Day High-Protein Vegetarian Meal Plan" description={`A 7-day low-carb vegetarian meal plan with ${protein.min}–${protein.max} g of protein a day, ${planRecipes.length} quick recipes and a shopping list.`}>
+
+  <section class="section plan-hero">
+    <div class="container text-center">
+      <div class="hero-emoji">🗓️</div>
+      <h1>7-Day Meal Plan —<br><span>High Protein, Vegetarian</span></h1>
+      <p>A low-carb week with eggs and dairy: quick meals, {planRecipes.length} recipes and one shopping list.</p>
+      <div class="hero-stats">
+        <div class="stat-card"><div class="stat-number" style="color:#EF476F">{protein.min}–{protein.max} g</div><div class="stat-label">protein a day</div></div>
+        <div class="stat-card"><div class="stat-number" style="color:#C77700">{carbs.min}–{carbs.max} g</div><div class="stat-label">net carbs a day</div></div>
+        <div class="stat-card"><div class="stat-number" style="color:#27AE60">{kcal.min.toLocaleString('en-US')}–{kcal.max.toLocaleString('en-US')}</div><div class="stat-label">calories a day</div></div>
+      </div>
+      <div class="jump-links">
+        <a href="#week" class="btn btn-primary">🗓️ The Week</a>
+        <a href="#plan-recipes" class="btn btn-outline">🍳 Recipes</a>
+        <a href="#shopping" class="btn btn-outline">🛒 Shopping List</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="week">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Day by Day</div>
+        <h2>The Week</h2>
+        <p>Swap any two days. Open a meal to see what goes in it.</p>
+      </div>
+      <div class="day-grid">
+        {planDays.map(day => (
+          <article class="day-card" id={day.id}>
+            <h3>{day.name}</h3>
+            <div class="macro-bar">
+              <span class="macro-pill macro-protein">{day.nutrition.protein} g protein</span>
+              <span class="macro-pill macro-carbs">{day.nutrition.carbs} g net carbs</span>
+              <span class="macro-pill macro-cal">~{day.nutrition.kcal.toLocaleString('en-US')} kcal</span>
+            </div>
+            {day.meals.map(meal => (
+              <div class="meal">
+                <div class="meal-slot">{meal.slot}</div>
+                <details>
+                  <summary>{meal.name}</summary>
+                  <ul class="check-list">{meal.foods.map(food => <li>{food}</li>)}</ul>
+                  {meal.recipe && <a class="recipe-link" href={`#${meal.recipe}`}>Recipe: {recipeById[meal.recipe].name} →</a>}
+                </details>
+                <div class="meal-macros">{meal.nutrition.protein} g protein · {meal.nutrition.carbs} g net carbs · ~{meal.nutrition.kcal} kcal</div>
+              </div>
+            ))}
+          </article>
+        ))}
+      </div>
+      <div class="highlight-box highlight-green plan-note">
+        <strong>Three simple rules.</strong> Have protein every time you eat, measure one portion of nuts or peanut butter a day, and keep it to one sweet a day.
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt" id="plan-recipes">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Quick to Make</div>
+        <h2>The Recipes</h2>
+        <p>Each makes one serving, except the yogurt, cannoli dip and pudding, which are batches.</p>
+      </div>
+      <div class="recipe-grid">
+        {planRecipes.map(recipe => (
+          <article class="plan-recipe" id={recipe.id} style={`--accent:${recipe.color}`}>
+            <div class="recipe-head">
+              <span class="recipe-emoji">{recipe.emoji}</span>
+              <div>
+                <h3>{recipe.name}</h3>
+                <div class="recipe-meta">{recipe.type} · ⏱ {recipe.time}</div>
+              </div>
+            </div>
+            <div class="recipe-body">
+              <div class="recipe-macros">
+                <div><b>{recipe.nutrition.protein} g</b><span>Protein</span></div>
+                <div><b>{recipe.nutrition.carbs} g</b><span>Net carbs</span></div>
+                <div><b>~{recipe.nutrition.kcal}</b><span>Calories</span></div>
+              </div>
+              <div class="serving-note">Nutrition {recipe.servingNote}</div>
+              <details>
+                <summary>Ingredients and steps</summary>
+                <h4>Ingredients</h4>
+                <ul class="check-list">{recipe.ingredients.map(i => <li>{i}</li>)}</ul>
+                <h4>Steps</h4>
+                <ol>{recipe.steps.map(s => <li>{s}</li>)}</ol>
+              </details>
+              {recipe.tip && <p class="recipe-tip">💡 {recipe.tip}</p>}
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="more-recipes">Want more ideas? <a href={`${base}recipes`}>Browse the world recipes →</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="shopping">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">One Person, One Week</div>
+        <h2>Shopping List</h2>
+        <p>The amounts are what the week uses. Your ticks are saved in this browser.</p>
+      </div>
+      <div class="shop-grid">
+        {shoppingList.map(group => (
+          <fieldset class="shop-group">
+            <legend>{group.emoji} {group.title}</legend>
+            {group.items.map(([name, note]) => (
+              <label>
+                <input type="checkbox" data-item={name} />
+                <span><b>{name}</b><small>{note}</small></span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+      </div>
+      <div class="text-center mt-lg"><button type="button" class="btn btn-outline" id="clear-list">Uncheck everything</button></div>
+      <div class="highlight-box highlight-orange plan-note">
+        <strong>About the numbers.</strong> These are estimates based on nutrition listings and typical values, and brands differ, so check your labels. This is one example week, not a personal prescription, so adjust the portions to your own needs. If you have kidney problems, are pregnant, or take medicine for blood sugar or blood pressure, talk to your doctor before starting a high-protein or low-carb plan.
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const KEY = 'nutriworld-shopping-list';
+  const boxes = [...document.querySelectorAll<HTMLInputElement>('#shopping input[type=checkbox]')];
+
+  // Storage can be blocked or hold something unexpected; the list still works without it.
+  let saved: unknown = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) ?? '[]'); } catch {}
+  if (Array.isArray(saved)) boxes.forEach(b => { b.checked = saved.includes(b.dataset.item); });
+
+  const save = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(boxes.filter(b => b.checked).map(b => b.dataset.item))); } catch {}
+  };
+  boxes.forEach(b => b.addEventListener('change', save));
+  document.getElementById('clear-list')?.addEventListener('click', () => {
+    boxes.forEach(b => { b.checked = false; });
+    save();
+  });
+
+  // Following a link to a recipe opens its steps.
+  const openTarget = () => {
+    const card = location.hash && document.getElementById(location.hash.slice(1));
+    if (card && card.classList.contains('plan-recipe')) card.querySelector('details')!.open = true;
+  };
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
+</script>
+
+<style>
+  .plan-hero { background: linear-gradient(135deg, #F5F3EC 0%, #E8F5E9 100%); }
+  .hero-emoji { font-size: 3rem; margin-bottom: 1rem; }
+  .plan-hero h1 { font-weight: 800; margin-bottom: 1rem; }
+  .plan-hero h1 span { color: var(--primary-dark); }
+  .plan-hero p { font-size: 1.15rem; max-width: 620px; margin: 0 auto 2rem; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 760px; margin: 0 auto 2rem; }
+  .hero-stats .stat-card { padding: 1.25rem 0.75rem; }
+  .hero-stats .stat-number { font-size: clamp(1.1rem, 3.4vw, 1.8rem); }
+  .jump-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+
+  #week, #plan-recipes, #shopping, .day-card, .plan-recipe { scroll-margin-top: 80px; }
+
+  .day-grid, .recipe-grid, .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 1.5rem; align-items: start; }
+  .shop-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+  .day-card, .plan-recipe, .shop-group { background: white; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); min-width: 0; }
+  .day-card { padding: 1.5rem; border-top: 5px solid var(--primary); }
+  .day-card h3 { margin-bottom: 0.75rem; }
+  .meal { border-top: 1px solid var(--border); padding-top: 0.75rem; margin-top: 0.9rem; }
+  .meal-slot { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); }
+  .meal summary { color: var(--text); font-size: 1rem; }
+  .meal-macros { font-size: 0.82rem; color: var(--text-muted); }
+  .recipe-link { display: inline-block; margin: 0.4rem 0; font-size: 0.9rem; font-weight: 600; color: #1B7A43; text-decoration: underline; }
+
+  .plan-recipe { overflow: hidden; border-top: 5px solid var(--accent); }
+  .recipe-head { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem 0; }
+  .recipe-emoji { font-size: 2rem; }
+  .recipe-head h3 { font-size: 1.15rem; }
+  .recipe-meta { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem; }
+  .recipe-body { padding: 1rem 1.5rem 1.25rem; }
+  .recipe-macros { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; background: var(--bg-section); border-radius: var(--radius-sm); padding: 0.75rem 0.25rem; }
+  .recipe-macros b { display: block; font-size: 1.05rem; }
+  .recipe-macros span, .serving-note { font-size: 0.75rem; color: var(--text-muted); }
+  .serving-note { margin: 0.35rem 0 0.5rem; text-align: center; }
+  .plan-recipe summary { color: #1B7A43; }
+  .plan-recipe h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); margin: 0.75rem 0 0.35rem; }
+  .plan-recipe ol { padding-left: 1.3rem; font-size: 0.95rem; }
+  .plan-recipe ol li { padding: 0.25rem 0; }
+  .recipe-tip { font-size: 0.88rem; line-height: 1.6; margin-top: 0.5rem; }
+  .more-recipes { text-align: center; margin-top: 2rem; }
+  .more-recipes a { color: #1B7A43; font-weight: 600; text-decoration: underline; }
+
+  .shop-group { padding: 0.5rem 1.5rem 1.25rem; }
+  .shop-group legend { font-size: 1.1rem; font-weight: 700; padding: 0 0.4rem; }
+  .shop-group label { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.6rem 0; border-top: 1px solid var(--border); cursor: pointer; }
+  .shop-group legend + label { border-top: 0; }
+  .shop-group input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--primary-dark); }
+  .shop-group b { display: block; font-size: 0.95rem; font-weight: 600; }
+  .shop-group small { color: var(--text-muted); font-size: 0.85rem; }
+  .shop-group input:checked + span { text-decoration: line-through; opacity: 0.6; }
+  .plan-note { max-width: 820px; margin: 2.5rem auto 0; color: var(--text); }
+</style>
