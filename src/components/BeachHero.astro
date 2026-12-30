@@ -1,0 +1,19 @@
+---
+// The top of a page: the title over the page's own part of the beach.
+import { beachViews } from '../data/beachViews.js';
+interface Props { page: keyof typeof beachViews; title: string; sub?: string; text: string; card?: boolean; hint?: string }
+const { page, title, sub, text, card = true, hint = 'Drag to look around.' } = Astro.props;
+---
+<section class:list={['beach-hero', { tall: !card }]} id="beach-view" data-view={beachViews[page]}>
+  <div class="container">
+    <div class:list={['hero-text', { 'hero-card': card }]}>
+      <h1>{title}{sub && <span>{sub}</span>}</h1>
+      <p>{text}</p>
+      <slot />
+    </div>
+  </div>
+  <div class="beach-bar" hidden>
+    <span>{hint}</span>
+    <button type="button" data-motion>Pause</button>
+  </div>
+</section>

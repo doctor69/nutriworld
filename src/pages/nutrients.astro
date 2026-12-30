@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import BeachHero from '../components/BeachHero.astro';
 import { nutrients } from '../data/nutrients.js';
 
 const categoryLabels = {
@@ -30,105 +31,12 @@ const categoryColors = {
 };
 ---
 
-<Layout title="Micronutrients Encyclopedia — NutriWorld" description="27+ essential vitamins, minerals & phytonutrients — why your body needs them and exactly which foods provide them">
+<Layout title="Micronutrients" description="Essential vitamins, minerals and plant compounds: why your body needs them and exactly which foods provide them">
 
   <style>
-    /* ── Page Layout ──────────────────────────────────────── */
-    .page-wrapper {
-      min-height: 100vh;
-      background: #f8fafc;
-    }
-
-    /* ── Hero ─────────────────────────────────────────────── */
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f4c75 100%);
-      padding: 5rem 1.5rem 4rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(99,102,241,0.25) 0%, transparent 70%);
-    }
-    .hero-inner {
-      position: relative;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #e2e8f0;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.4rem 1rem;
-      border-radius: 999px;
-      margin-bottom: 1.5rem;
-    }
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.15;
-      margin: 0 0 1rem;
-    }
-    .hero h1 span {
-      background: linear-gradient(90deg, #f59e0b, #ef4444, #a855f7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero p {
-      font-size: 1.15rem;
-      color: #94a3b8;
-      max-width: 600px;
-      margin: 0 auto;
-      line-height: 1.7;
-    }
-    .hero-stats {
-      display: flex;
-      gap: 2rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 2.5rem;
-    }
-    .stat-pill {
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 12px;
-      padding: 0.7rem 1.4rem;
-      text-align: center;
-    }
-    .stat-pill .num {
-      display: block;
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #fff;
-    }
-    .stat-pill .label {
-      display: block;
-      font-size: 0.75rem;
-      color: #94a3b8;
-      margin-top: 0.1rem;
-    }
-
-    /* ── Content wrapper ─────────────────────────────────── */
-    .content {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem 5rem;
-    }
-
     /* ── Deficiency Alert Box ────────────────────────────── */
     .alert-box {
-      background: linear-gradient(135deg, #fff7ed, #fef3c7);
-      border: 2px solid #f59e0b;
+      background: #FFF3CC;
       border-radius: 16px;
       padding: 1.75rem 2rem;
       margin-bottom: 2.5rem;
@@ -137,8 +45,6 @@ const categoryColors = {
       font-size: 1rem;
       font-weight: 700;
       color: #92400e;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
       margin: 0 0 1rem;
       display: flex;
       align-items: center;
@@ -159,7 +65,7 @@ const categoryColors = {
     }
     .def-item .def-name {
       font-weight: 700;
-      color: #1e293b;
+      color: var(--text);
       font-size: 0.9rem;
     }
     .def-item .def-stat {
@@ -168,79 +74,14 @@ const categoryColors = {
       font-weight: 600;
     }
     .def-item .def-who {
-      color: #64748b;
+      color: var(--text-muted);
       font-size: 0.75rem;
-    }
-
-    /* ── Filter Bar ──────────────────────────────────────── */
-    .filter-section {
-      margin-bottom: 2.5rem;
-    }
-    .filter-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #64748b;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.75rem;
-    }
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .filter-btn {
-      padding: 0.5rem 1.1rem;
-      border-radius: 999px;
-      border: 2px solid #e2e8f0;
-      background: #fff;
-      color: #475569;
-      font-size: 0.875rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-family: inherit;
-    }
-    .filter-btn:hover {
-      border-color: #6366f1;
-      color: #6366f1;
-      background: #eef2ff;
-    }
-    .filter-btn.active {
-      background: #1e293b;
-      border-color: #1e293b;
-      color: #fff;
-    }
-    .filter-btn[data-filter="fat-soluble"].active { background: #FF8C42; border-color: #FF8C42; }
-    .filter-btn[data-filter="b-vitamins"].active { background: #9B5DE5; border-color: #9B5DE5; }
-    .filter-btn[data-filter="vitamin-c"].active { background: #43AA8B; border-color: #43AA8B; }
-    .filter-btn[data-filter="major-mineral"].active { background: #06D6A0; border-color: #06D6A0; color: #fff; }
-    .filter-btn[data-filter="trace-mineral"].active { background: #118AB2; border-color: #118AB2; }
-    .filter-btn[data-filter="phyto"].active { background: #EF476F; border-color: #EF476F; }
-
-    /* ── Results count ───────────────────────────────────── */
-    .results-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1.5rem;
-      padding: 0.75rem 1rem;
-      background: #fff;
-      border-radius: 10px;
-      border: 1px solid #e2e8f0;
-    }
-    .results-count {
-      font-size: 0.875rem;
-      color: #64748b;
-    }
-    .results-count strong {
-      color: #1e293b;
     }
 
     /* ── Nutrient Grid ───────────────────────────────────── */
     .nutrient-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
       gap: 1.5rem;
     }
 
@@ -250,14 +91,9 @@ const categoryColors = {
       border-radius: 16px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
       overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
       display: flex;
       flex-direction: column;
-      border: 1px solid #f1f5f9;
-    }
-    .nutrient-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      border: 1px solid var(--bg-section);
     }
 
     /* Top colored stripe */
@@ -286,33 +122,31 @@ const categoryColors = {
     .card-name {
       font-size: 1.15rem;
       font-weight: 800;
-      color: #0f172a;
+      color: var(--text);
       line-height: 1.2;
       margin: 0;
     }
     .card-aliases {
       font-size: 0.75rem;
-      color: #94a3b8;
+      color: var(--text-muted);
       margin-top: 0.2rem;
     }
     .category-badge {
       display: inline-block;
       font-size: 0.7rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
       padding: 0.2rem 0.6rem;
       border-radius: 999px;
-      color: #fff;
+      color: var(--text);
       margin-top: 0.4rem;
     }
     .card-tagline {
       font-style: italic;
-      color: #475569;
+      color: var(--text-muted);
       font-size: 0.875rem;
       padding: 0 1.4rem 0.75rem;
       margin: 0;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid var(--bg-section);
     }
 
     /* Card body */
@@ -328,14 +162,12 @@ const categoryColors = {
     .section-label {
       font-size: 0.7rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #94a3b8;
+      color: var(--text-muted);
       margin: 0 0 0.4rem;
     }
     .why-text {
       font-size: 0.875rem;
-      color: #334155;
+      color: var(--text);
       line-height: 1.6;
       margin: 0;
     }
@@ -353,8 +185,8 @@ const categoryColors = {
       font-size: 0.72rem;
       padding: 0.25rem 0.6rem;
       border-radius: 999px;
-      background: #f1f5f9;
-      color: #475569;
+      background: var(--bg-section);
+      color: var(--text-muted);
       font-weight: 500;
     }
 
@@ -383,11 +215,11 @@ const categoryColors = {
     }
     .source-food {
       flex: 1;
-      color: #334155;
+      color: var(--text);
       font-weight: 500;
     }
     .source-amount {
-      color: #64748b;
+      color: var(--text-muted);
       font-size: 0.75rem;
     }
     .source-note {
@@ -407,7 +239,7 @@ const categoryColors = {
 
     /* Details / Collapsible */
     .card-details {
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid var(--bg-section);
       padding: 0 1.4rem 1.2rem;
     }
     .card-details summary {
@@ -415,7 +247,7 @@ const categoryColors = {
       padding: 0.9rem 0 0;
       font-size: 0.8rem;
       font-weight: 700;
-      color: #6366f1;
+      color: var(--primary-dark);
       list-style: none;
       display: flex;
       align-items: center;
@@ -437,39 +269,36 @@ const categoryColors = {
       gap: 0.9rem;
     }
     .detail-block {
-      background: #f8fafc;
+      background: var(--bg);
       border-radius: 10px;
       padding: 0.85rem 1rem;
     }
     .detail-block h4 {
       font-size: 0.7rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: #64748b;
+      color: var(--text-muted);
       margin: 0 0 0.4rem;
     }
     .detail-block p {
       font-size: 0.8rem;
-      color: #334155;
+      color: var(--text);
       line-height: 1.55;
       margin: 0;
     }
     .deficiency-block { border-left: 3px solid #f59e0b; }
     .rda-block { border-left: 3px solid #06D6A0; }
-    .tip-block { border-left: 3px solid #6366f1; }
+    .tip-block { border-left: 3px solid #118AB2; }
     .fun-block { border-left: 3px solid #EF476F; }
     .rda-value {
       font-size: 0.875rem;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--text);
     }
 
     /* ── Label reading tip box ───────────────────────────── */
     .tip-box {
       margin-top: 3rem;
-      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
-      border: 2px solid #6366f1;
+      background: var(--bg);
       border-radius: 16px;
       padding: 2rem 2.5rem;
       display: grid;
@@ -484,7 +313,7 @@ const categoryColors = {
     .tip-box h2 {
       font-size: 1.15rem;
       font-weight: 800;
-      color: #1e293b;
+      color: var(--text);
       margin: 0 0 0.75rem;
     }
     .tip-list {
@@ -496,7 +325,7 @@ const categoryColors = {
     }
     .tip-list li {
       font-size: 0.875rem;
-      color: #475569;
+      color: var(--text-muted);
       display: flex;
       gap: 0.6rem;
       align-items: baseline;
@@ -527,41 +356,19 @@ const categoryColors = {
     }
   </style>
 
-  <div class="page-wrapper">
+  <BeachHero page="nutrients" title="Micronutrients" text={`${nutrients.length} vitamins, minerals and plant compounds: why your body needs each one, and which foods have it.`}>
+    <div class="jump-links">
+      <a href="#all-nutrients">See them all</a>
+      <a href="#deficiency">Common deficiencies</a>
+    </div>
+  </BeachHero>
 
-    <!-- ── Hero ─────────────────────────────────────────── -->
-    <section class="hero">
-      <div class="hero-inner">
-        <div class="hero-badge">📚 Complete Reference</div>
-        <h1>Micronutrients <span>Encyclopedia</span></h1>
-        <p>27+ essential vitamins, minerals &amp; phytonutrients — why your body needs them and exactly which foods provide them</p>
-        <div class="hero-stats">
-          <div class="stat-pill">
-            <span class="num">{nutrients.length}</span>
-            <span class="label">Nutrients covered</span>
-          </div>
-          <div class="stat-pill">
-            <span class="num">6</span>
-            <span class="label">Categories</span>
-          </div>
-          <div class="stat-pill">
-            <span class="num">200+</span>
-            <span class="label">Food sources</span>
-          </div>
-          <div class="stat-pill">
-            <span class="num">∞</span>
-            <span class="label">Health benefits</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── Main content ──────────────────────────────────── -->
-    <div class="content">
+  <section class="section" data-view="560 640 1.2 330">
+    <div class="container">
 
       <!-- ── Common Deficiencies callout ────────────────── -->
-      <div class="alert-box">
-        <h2>⚠️ Quick Facts — The Most Common Nutrient Deficiencies</h2>
+      <div class="alert-box" id="deficiency">
+        <h2>⚠️ The most common deficiencies</h2>
         <div class="deficiency-grid">
           <div class="def-item">
             <span class="def-name">☀️ Vitamin D</span>
@@ -596,23 +403,14 @@ const categoryColors = {
         </div>
       </div>
 
-      <!-- ── Filter bar ──────────────────────────────────── -->
-      <div class="filter-section">
-        <div class="filter-label">Filter by category</div>
-        <div class="filter-bar">
-          <button class="filter-btn active" data-filter="all">All ({nutrients.length})</button>
+      <div class="filters" id="all-nutrients">
+        <div class="filter-bar" role="group" aria-label="Show">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All ({nutrients.length})</button>
           {Object.entries(categoryLabels).map(([key, label]) => (
-            <button class="filter-btn" data-filter={key}>
-              {label} ({nutrients.filter(n => n.category === key).length})
-            </button>
+            <button type="button" class="filter-btn" data-filter={key} aria-pressed="false">{label} ({nutrients.filter(n => n.category === key).length})</button>
           ))}
         </div>
-      </div>
-
-      <!-- ── Results bar ─────────────────────────────────── -->
-      <div class="results-bar">
-        <span class="results-count">Showing <strong id="visible-count">{nutrients.length}</strong> of {nutrients.length} nutrients</span>
-        <span style="font-size:0.75rem; color:#94a3b8;">Click any card's "More Details" for deficiency info &amp; RDA</span>
+        <p class="filter-count" data-count aria-live="polite">{nutrients.length} nutrients</p>
       </div>
 
       <!-- ── Nutrient cards grid ─────────────────────────── -->
@@ -620,7 +418,7 @@ const categoryColors = {
         {nutrients.map((n) => (
           <article
             class="nutrient-card"
-            data-category={n.category}
+            data-tags={n.category}
             data-id={n.id}
           >
             <!-- Top color stripe -->
@@ -683,7 +481,7 @@ const categoryColors = {
                     </li>
                   ))}
                   {n.sources.length > 5 && (
-                    <li style="font-size:0.75rem; color:#94a3b8; padding-left:1.9rem;">
+                    <li style="font-size:0.75rem; color:var(--text-muted); padding-left:1.9rem;">
                       +{n.sources.length - 5} more sources below ↓
                     </li>
                   )}
@@ -775,40 +573,6 @@ const categoryColors = {
       </div>
 
     </div>
-  </div>
-
-  <script>
-    // Filter functionality
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.nutrient-card');
-    const visibleCount = document.getElementById('visible-count');
-
-    function updateCount() {
-      const visible = document.querySelectorAll('.nutrient-card:not([style*="display: none"])').length;
-      if (visibleCount) visibleCount.textContent = String(visible);
-    }
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const filter = (btn as HTMLElement).dataset.filter;
-
-        // Update active button
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        // Show/hide cards
-        cards.forEach(card => {
-          const el = card as HTMLElement;
-          if (filter === 'all' || el.dataset.category === filter) {
-            el.style.display = '';
-          } else {
-            el.style.display = 'none';
-          }
-        });
-
-        updateCount();
-      });
-    });
-  </script>
+  </section>
 
 </Layout>

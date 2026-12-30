@@ -1,32 +1,40 @@
-// Runs the meal plan page: the beach behind it, the food on the cards and the
-// step-by-step cooking view. One clock and one frame loop drive all of it.
-import { planRecipes } from '../../data/mealPlan.js';
-import { cookSteps } from '../../data/cookSteps.js';
+// Runs the beach behind the whole site. The canvas stays while pages change, so
+// going to another page moves the view to another part of the same beach. This
+// also animates the food on the cards and runs the step-by-step cooking view.
+import { navigate } from 'astro:transitions/client';
 import { at, box, clamp, hop, mix, oval } from './draw.js';
-import { dishes } from './food.js';
+import { addDish, dishes } from './food.js';
 import { STEP_SECONDS, drawStep } from './cook.js';
 import { STATION, WORLD, drawBeach, tableSpots } from './beach.js';
+import { drawSight, placeFor } from './landmarks.js';
 
-const recipeById = Object.fromEntries(planRecipes.map(r => [r.id, r]));
-const spots = tableSpots(planRecipes.map(r => r.id));
 const HOP_SECONDS = 3.4;   // the finished dish hops on its card
 const CARD_STEP = 2.8;     // then each step plays, faster than in the cooking view
+// Milliseconds between drawings. Moving the view gets every frame the screen has.
+const PACE = { beach: 30, beachBehindCards: 62, cards: 30 };
+const MOTION_KEY = 'nutriworld-motion';
 const $ = id => document.getElementById(id);
+const root = document.documentElement;
 
-export function startCookout() {
-  const beach = $('beach');
-  const ctx = beach?.getContext('2d');
-  if (!ctx || !ctx.roundRect) return; // very old browser: the page still works without the scene
+const beach = $('beach');
+const ctx = beach?.getContext('2d');
+if (ctx?.roundRect) start(); // very old browser: the pages still work without the scene
 
-  const hero = $('beach-view'), dialog = $('cook');
+function start() {
+  const spots = tableSpots(beach.dataset.dishes.split(' '));
+  const recipesUrl = beach.dataset.recipes;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let playing = !calm.matches;
+  let saved = null;
+  try { saved = localStorage.getItem(MOTION_KEY); } catch {}
+  let playing = saved ? saved === 'on' : !calm.matches;
   let T = 5;                      // scene clock, stops while paused
   let quality = 1;
   let dirty = true;               // something changed that a paused scene must show
   let cooking = null;             // { recipe, step, since }
   let hot = null;                 // dish under the pointer
   let pan = null;                 // where the person dragged the view to
+  let peek = null;                // the part of the beach a menu item points to
+  let page = { stops: [], recipes: {} };
   const cam = { x: 1200, y: 500, s: 1, base: 1, fx: 0, fy: 0, ready: false };
 
   // ---------- canvases ----------
@@ -40,40 +48,70 @@ export function startCookout() {
   };
 
   // ---------- camera ----------
-  const sections = [['shopping', 1720, 560, 1.16], ['plan-recipes', 1190, 700, 1.45], ['week', 700, 560, 1.16]].map(([id, x, y, zoom]) => ({ el: $(id), x, y, zoom }));
+  // A place on the beach, written in the page as data-view="x y zoom sway"
+  const view = text => { const [x, y, zoom = 1, sway = 0] = text.split(' ').map(Number); return { x, y, zoom, sway }; };
 
   function target(w, h) {
     const base = Math.max(h / WORLD.h, w / WORLD.w);
+    if (cooking && !page.dialog.open) return { ...cam, base }; // the ring is closing
     if (cooking) {
       // The part of the screen the instructions leave free
+      const { dialog } = page;
       const beside = dialog.offsetWidth < w - 10;
       const fw = beside ? w - dialog.offsetWidth - (w - dialog.offsetLeft - dialog.offsetWidth) : w;
       const fh = beside ? Math.min(h, innerHeight) : Math.min(h, innerHeight) - dialog.offsetHeight + 20;
+      if (cooking.place) {
+        // Far enough back to see the famous sight above the food
+        const s = Math.min(fw / 380, fh / 610, 1.6);
+        return { x: STATION.x, y: 960 - fh / 2 / s, s, base, fx: fw / 2, fy: fh / 2 };
+      }
       const s = Math.min(fw / 330, fh / 300, 1.9);
       // Keep the grill's feet at the bottom, so spare height shows the umbrella and the sea
       return { x: STATION.x, y: Math.min(STATION.y - 58, 955 - fh / 2 / s), s, base, fx: fw / 2, fy: fh / 2 };
     }
-    const here = sections.find(q => q.el.getBoundingClientRect().top < h * 0.45);
-    let x, y, s;
-    if (here) { ({ x, y } = here); s = base * here.zoom; }
-    else {
-      s = base; y = 500;
-      const narrow = w / s < 1500;
-      x = pan ?? (narrow ? 1190 + Math.sin(T * 0.09 - 0.45) * 430 : 1200);
+    let here = page.stops[0] ?? { x: 1200, y: 500, zoom: 1, sway: 0 }, first = true;
+    for (const stop of page.stops.slice(1)) if (stop.el.getBoundingClientRect().top < h * 0.45) { here = stop; first = false; }
+    if (peek) here = peek;
+    const s = base * here.zoom;
+    let x = here.x;
+    if (!peek) {
+      // The first screen looks around by itself; further down, scrolling moves the view
+      if (first) x = pan ?? x + Math.sin(T * 0.09 - 0.45) * here.sway * (w / s < 1500 ? 1 : 0.2);
+      else x += Math.sin(scrollY / 1500) * here.sway;
     }
     const hw = w / 2 / s, hh = h / 2 / s;
-    return { x: clamp(x, hw, WORLD.w - hw), y: clamp(y, hh, WORLD.h - hh), s, base, fx: w / 2, fy: h / 2 };
+    return { x: clamp(x, hw, WORLD.w - hw), y: clamp(here.y, hh, WORLD.h - hh), s, base, fx: w / 2, fy: h / 2 };
+  }
+
+  // Teleporting: a ring closes over the view, the beach changes, the ring opens.
+  const RING = 0.45; // seconds each way
+  let ring = null;   // { since, there } where `there` puts us on the other beach
+  const teleport = there => {
+    if (!playing || calm.matches) { there(); cam.ready = false; dirty = true; return; }
+    ring?.there?.();
+    ring = { since: T, there };
+  };
+  function drawRing(w, h) {
+    const t = T - ring.since;
+    if (t >= RING && ring.there) { ring.there(); ring.there = null; }
+    if (t >= RING * 2) { ring = null; return; }
+    const k = t < RING ? 1 - t / RING : (t - RING) / RING, r = k * k * Math.hypot(w, h) * 0.62;
+    ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.arc(cam.fx, cam.fy, r, 0, Math.PI * 2, true); ctx.fillStyle = '#FFC93C'; ctx.fill();
+    ctx.beginPath(); ctx.arc(cam.fx, cam.fy, r + 7, 0, Math.PI * 2); ctx.lineWidth = 14; ctx.strokeStyle = '#ffffff'; ctx.stroke();
   }
 
   function moveCamera(w, h, dt) {
     const to = target(w, h);
-    const k = playing && cam.ready ? 1 - Math.exp(-dt * (dragging ? 14 : 3.2)) : 1;
+    // On a long flight, pull back to show the beach on the way
+    const far = clamp((Math.hypot(to.x - cam.x, to.y - cam.y) - 200) / 700);
+    if (cam.ready && !cooking && !dragging) to.s = Math.max(to.base, to.s * (1 - 0.4 * far));
+    const k = playing && cam.ready ? 1 - Math.exp(-dt * (dragging ? 14 : 3)) : 1;
     const from = { ...cam };
     cam.base = to.base;
     for (const key of ['x', 'y', 'fx', 'fy']) cam[key] += (to[key] - cam[key]) * k;
     cam.s = cam.ready ? cam.s * (to.s / cam.s) ** k : to.s;
     cam.ready = true;
-    return Math.abs(cam.x - from.x) + Math.abs(cam.y - from.y) > 0.3 || Math.abs(cam.s / from.s - 1) > 0.0005;
+    return Math.abs(cam.x - from.x) + Math.abs(cam.y - from.y) > 0.6 || Math.abs(cam.s / from.s - 1) > 0.0005;
   }
 
   // ---------- food on the cards ----------
@@ -82,20 +120,21 @@ export function startCookout() {
     for (const e of entries) e.isIntersecting ? onScreen.set(e.target, T) : onScreen.delete(e.target);
     dirty = true;
   }, { rootMargin: '40px' });
-  document.querySelectorAll('.food-stage').forEach(el => watcher.observe(el));
 
   function drawCard(canvas, since) {
     const size = fit(canvas, 6e5);
     if (!size) return;
     const { w, h, ratio } = size, c = canvas.getContext('2d');
-    const recipe = recipeById[canvas.dataset.recipe];
+    const recipe = page.recipes[canvas.dataset.recipe];
     c.setTransform(ratio, 0, 0, ratio, 0, 0);
     c.fillStyle = recipe ? mix(recipe.color, '#ffffff', 0.72) : '#A9E2F5';
     c.fillRect(0, 0, w, h);
     if (recipe) {
       oval(c, w / 2, h + 18, w * 0.75, 62, '#F6DDA3');
-      const steps = cookSteps[recipe.id];
+      const steps = recipe.play;
       const t = (T - since) % (HOP_SECONDS + steps.length * CARD_STEP);
+      const place = placeFor(recipe.flag);
+      if (place) at(c, w / 2, h - 34, () => drawSight(c, place.sight), { sx: Math.min(h / 250, w / 380), alpha: 0.5 });
       const s = h / 226;
       at(c, w / 2, h - 24, () => {
         if (t < HOP_SECONDS || !playing) {
@@ -131,7 +170,7 @@ export function startCookout() {
   }
 
   function stage(c) {
-    const { recipe, step, since } = cooking, steps = cookSteps[recipe.id];
+    const { recipe, step, since } = cooking, steps = recipe.play;
     if (step === 0 || step > steps.length) return showDish(c, recipe.id, step > 0);
     drawStep(c, steps[step - 1], playing ? ((T - since) / STEP_SECONDS) % 1 : 0.62, T);
   }
@@ -163,38 +202,56 @@ export function startCookout() {
 
   let opener = null;
   function openCook(id, from = null) {
+    if (!page.recipes[id]) return navigate(`${recipesUrl}#${id}`); // the recipes live on their own page
     opener = from;
-    cooking = { recipe: recipeById[id], step: 0, since: T };
+    const recipe = page.recipes[id], place = placeFor(recipe.flag);
+    cooking = { recipe, step: 0, since: T, place: null };
+    if (place) teleport(() => { if (cooking?.recipe === recipe) { cooking.place = place; cam.ready = false; } });
+    $('cook-place').textContent = place ? `On a beach in ${place.country}, by ${place.name}` : '';
     $('cook-title').textContent = cooking.recipe.name;
     $('cook-dots').replaceChildren(...cooking.recipe.steps.map(() => node('i')));
     showStep(0);
-    document.documentElement.classList.add('cooking');
-    dialog.showModal();
+    root.classList.add('cooking');
+    if (!page.dialog.open) page.dialog.showModal();
   }
   const forward = () => showStep(cooking.step > cooking.recipe.steps.length ? 0 : cooking.step + 1);
 
-  dialog.addEventListener('close', () => {
-    document.documentElement.classList.remove('cooking');
-    cooking = null; dirty = true;
-    // The page was hidden when the browser tried to put focus back.
-    setTimeout(() => opener?.focus({ preventScroll: true }), 60);
-  });
-  $('cook-close').addEventListener('click', () => dialog.close());
-  $('cook-next').addEventListener('click', forward);
-  $('cook-prev').addEventListener('click', () => showStep(cooking.step - 1));
-  dialog.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight' && cooking.step <= cooking.recipe.steps.length) forward();
-    if (e.key === 'ArrowLeft') showStep(cooking.step - 1);
-  });
-  document.querySelectorAll('[data-cook]').forEach(b => { b.hidden = false; b.addEventListener('click', () => openCook(b.dataset.cook, b)); });
+  function setUpCooking(dialog) {
+    dialog.addEventListener('close', () => {
+      const was = cooking, home = () => { if (cooking === was) cooking = null; dirty = true; };
+      if (cooking?.place) teleport(() => { home(); cam.ready = false; }); else home();
+      root.classList.remove('cooking');
+      // The page was hidden when the browser tried to put focus back.
+      setTimeout(() => opener?.focus({ preventScroll: true }), 60);
+    });
+    $('cook-close').addEventListener('click', () => dialog.close());
+    $('cook-next').addEventListener('click', forward);
+    $('cook-prev').addEventListener('click', () => showStep(cooking.step - 1));
+    dialog.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' && cooking.step <= cooking.recipe.steps.length) forward();
+      if (e.key === 'ArrowLeft') showStep(cooking.step - 1);
+    });
+    document.querySelectorAll('[data-cook]').forEach(b => { b.hidden = false; b.addEventListener('click', () => openCook(b.dataset.cook, b)); });
+  }
+
+  // A link to recipes#<id> goes straight to cooking that recipe.
+  function cookFromAddress() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (page.recipes[id]) openCook(id, document.querySelector(`[data-cook="${id}"]`));
+  }
+  addEventListener('hashchange', cookFromAddress);
+  document.addEventListener('click', e => {
+    const id = e.target.closest?.('main a[href^="#"]')?.hash.slice(1);
+    if (page.recipes[id]) { e.preventDefault(); openCook(id, e.target.closest('a')); }
+  }, true);
 
   // ---------- pause and play ----------
-  const motionButtons = document.querySelectorAll('[data-motion]');
-  const setPlaying = on => { playing = on; dirty = true; motionButtons.forEach(b => { b.textContent = on ? 'Pause' : 'Play'; }); };
-  motionButtons.forEach(b => b.addEventListener('click', () => setPlaying(!playing)));
+  const setPlaying = on => {
+    playing = on; dirty = true;
+    root.classList.toggle('paused', !on);
+    document.querySelectorAll('[data-motion]').forEach(b => { b.textContent = on ? 'Pause' : 'Play'; });
+  };
   calm.addEventListener('change', () => setPlaying(!calm.matches));
-  setPlaying(playing);
-  hero.querySelector('.beach-bar').hidden = false;
 
   // ---------- drag the beach, tap the food ----------
   let dragging = false, grab = null;
@@ -204,35 +261,93 @@ export function startCookout() {
     return spots.find(q => Math.abs(q.x - x) < 34 && y > q.y - 62 && y < q.y + 24)?.id ?? null;
   };
   const onControl = e => e.target.closest('a, button');
-  hero.addEventListener('pointerdown', e => { if (!onControl(e) && e.button === 0) grab = { x: e.clientX, from: cam.x, id: e.pointerId }; });
-  hero.addEventListener('pointermove', e => {
-    if (grab && (dragging || Math.abs(e.clientX - grab.x) > 7)) {
-      if (!dragging) { dragging = true; hero.setPointerCapture(grab.id); }
-      const half = beach.clientWidth / 2 / cam.s;
-      pan = clamp(grab.from - (e.clientX - grab.x) / cam.s, half, WORLD.w - half);
-      dirty = true;
-    } else if (!grab && e.pointerType === 'mouse') {
-      const over = onControl(e) ? null : dishAt(e);
-      if (over !== hot) { hot = over; hero.style.cursor = over ? 'pointer' : ''; dirty = true; }
-    }
+  function setUpHero(hero) {
+    hero.querySelector('.beach-bar').hidden = false;
+    hero.addEventListener('pointerdown', e => { if (!onControl(e) && e.button === 0) grab = { x: e.clientX, from: cam.x, id: e.pointerId }; });
+    hero.addEventListener('pointermove', e => {
+      if (grab && (dragging || Math.abs(e.clientX - grab.x) > 7)) {
+        if (!dragging) { dragging = true; hero.setPointerCapture(grab.id); }
+        const half = beach.clientWidth / 2 / cam.s;
+        pan = clamp(grab.from - (e.clientX - grab.x) / cam.s, half, WORLD.w - half);
+        dirty = true;
+      } else if (!grab && e.pointerType === 'mouse') {
+        const over = onControl(e) ? null : dishAt(e);
+        if (over !== hot) { hot = over; hero.style.cursor = over ? 'pointer' : ''; dirty = true; }
+      }
+    });
+    const release = e => {
+      if (e.type === 'pointerup' && grab && !dragging) { const id = dishAt(e); if (id) openCook(id); }
+      grab = null; dragging = false;
+    };
+    hero.addEventListener('pointerup', release);
+    hero.addEventListener('pointercancel', release);
+  }
+
+  // Pointing at a menu item shows its part of the beach before going there.
+  function setUpMenu() {
+    document.querySelectorAll('.beach-menu [data-peek]').forEach(a => {
+      const look = () => { peek = view(a.dataset.peek); dirty = true; };
+      const stop = () => { if (!leaving) { peek = null; dirty = true; } };
+      a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') look(); });
+      a.addEventListener('pointerleave', stop);
+      a.addEventListener('focus', () => { if (a.matches(':focus-visible')) look(); });
+      a.addEventListener('blur', stop);
+    });
+  }
+
+  // ---------- moving between pages ----------
+  let leaving = false;
+  const wait = ms => new Promise(done => setTimeout(done, ms));
+  document.addEventListener('astro:before-preparation', e => {
+    const load = e.loader;
+    leaving = true;
+    page.dialog?.close();
+    cooking = ring = null;
+    root.classList.add('leaving');
+    const place = e.sourceElement?.closest?.('[data-peek]')?.dataset.peek;
+    if (place) { peek = view(place); dirty = true; } // set off while the page loads
+    e.loader = () => Promise.all([load(), wait(calm.matches || !playing ? 0 : 220)]);
   });
-  const release = e => {
-    if (e.type === 'pointerup' && grab && !dragging) { const id = dishAt(e); if (id) openCook(id); }
-    grab = null; dragging = false;
-  };
-  hero.addEventListener('pointerup', release);
-  hero.addEventListener('pointercancel', release);
+  document.addEventListener('astro:after-swap', () => {
+    if (playing && !calm.matches) root.classList.add('arriving');
+    setTimeout(() => root.classList.remove('arriving'), 900);
+  });
+
+  function setUpPage() {
+    leaving = false;
+    peek = pan = hot = grab = null; dragging = false; dirty = true;
+    watcher.disconnect(); onScreen.clear();
+    const recipes = JSON.parse($('recipe-data')?.textContent ?? '[]');
+    recipes.forEach((r, i) => { if (r.look && !dishes[r.id]) addDish(r.id, r.look, i); });
+    page = {
+      hero: $('beach-view'), dialog: $('cook'),
+      recipes: Object.fromEntries(recipes.map(r => [r.id, r])),
+      stops: [...document.querySelectorAll('main [data-view]')].map(el => ({ el, ...view(el.dataset.view) })),
+    };
+    if (page.hero) setUpHero(page.hero);
+    if (page.dialog) setUpCooking(page.dialog);
+    setUpMenu();
+    document.querySelectorAll('.food-stage').forEach(el => watcher.observe(el));
+    document.querySelectorAll('[data-motion]').forEach(b => b.addEventListener('click', () => {
+      setPlaying(!playing);
+      try { localStorage.setItem(MOTION_KEY, playing ? 'on' : 'off'); } catch {}
+    }));
+    setPlaying(playing);
+    cookFromAddress();
+  }
+  document.addEventListener('astro:page-load', setUpPage);
 
   addEventListener('scroll', () => { dirty = true; }, { passive: true });
   addEventListener('resize', () => { dirty = true; });
 
   // ---------- frame loop ----------
-  let last = performance.now(), drawn = 0, slow = 0, frames = 0, moving = false;
+  // The browser stops calling this when the tab is hidden, so nothing runs then.
+  let last = performance.now(), beachAt = 0, cardsAt = 0, slow = 0, frames = 0, moving = false;
   function frame(now) {
     requestAnimationFrame(frame);
-    const gap = now - last, dt = Math.min(gap / 1000, 0.1);
+    const gap = now - last;
     last = now;
-    if (playing) T += dt;
+    if (playing) T += Math.min(gap / 1000, 0.1);
     else if (!dirty) return;
 
     // On a slow device, draw fewer pixels rather than fewer frames.
@@ -241,16 +356,23 @@ export function startCookout() {
       if (frames === 45) { if (slow / frames > 27 && quality > 0.55) quality *= 0.85; slow = frames = 0; }
     }
 
-    // Behind the cards the beach needs fewer frames than when it is the main thing.
-    const front = cooking || moving || dirty || hero.getBoundingClientRect().bottom > 120;
-    if (!front && now - drawn < 40) return;
-    const size = fit(beach, 2.4e6);
-    if (!size) return;
-    drawn = now; dirty = false;
-    moving = moveCamera(size.w, size.h, dt);
-    ctx.setTransform(size.ratio, 0, 0, size.ratio, 0, 0);
-    drawBeach(ctx, size.w, size.h, cam, T, { spots, show: cooking && stage, hot });
-    if (!cooking) onScreen.forEach((since, canvas) => drawCard(canvas, since));
+    const front = cooking || (page.hero?.getBoundingClientRect().bottom ?? 0) > 120;
+    const pace = !playing || dragging || ring || (front && moving) ? 0 : front || moving ? PACE.beach : PACE.beachBehindCards;
+    if (now - beachAt >= pace) {
+      const size = fit(beach, 2.4e6);
+      if (size) {
+        moving = moveCamera(size.w, size.h, Math.min((now - beachAt) / 1000, 0.1));
+        beachAt = now;
+        ctx.setTransform(size.ratio, 0, 0, size.ratio, 0, 0);
+        drawBeach(ctx, size.w, size.h, cam, T, { spots, show: cooking && stage, hot, place: cooking?.place });
+        if (ring) drawRing(size.w, size.h);
+      }
+    }
+    if (!cooking && (!playing || now - cardsAt >= PACE.cards)) {
+      cardsAt = now;
+      onScreen.forEach((since, canvas) => drawCard(canvas, since));
+    }
+    dirty = false;
   }
   requestAnimationFrame(frame);
 }

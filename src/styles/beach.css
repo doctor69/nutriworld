@@ -1,0 +1,90 @@
+/* The look every page shares: one beach behind everything, content on paper cards. */
+#beach { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; background: linear-gradient(#5CC3F0, #FFF0CF 43%, #2FB6D3 43%, #8FE3DF 60%, #FBE9BF 60%); }
+[hidden] { display: none !important; }
+
+/* Hero */
+.beach-hero { position: relative; min-height: calc(100vh - 112px); min-height: calc(100svh - 112px); padding: clamp(1.1rem, 4vh, 3rem) 0 4.75rem; color: var(--navy); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.beach-hero.tall { min-height: calc(100vh - 66px); min-height: calc(100svh - 66px); }
+.beach-hero.tall h1 { max-width: 9.5em; }
+.beach-hero h1 { font-size: clamp(2.1rem, 6vw, 4.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; text-wrap: balance; }
+.beach-hero h1 span { display: block; font-size: 0.56em; font-weight: 700; letter-spacing: -0.015em; margin-top: 0.3em; }
+.beach-hero p { color: var(--navy); font-size: 1.05rem; line-height: 1.45; max-width: 34ch; margin: 0.6rem 0 1rem; }
+.hero-card { background: var(--bg); border-radius: 28px; padding: clamp(1.25rem, 3vw, 2.25rem); max-width: 520px; }
+.hero-card h1 { font-size: clamp(1.9rem, 4.6vw, 3.2rem); }
+.hero-card p { max-width: 46ch; margin-bottom: 0; }
+.jump-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.hero-card .jump-links { margin-top: 1.1rem; }
+.jump-links a { background: var(--navy); color: #fff; font-weight: 600; font-size: 0.92rem; padding: 0.7rem 1rem; border-radius: 50px; line-height: 1; }
+.jump-links a:hover { background: #17506F; }
+.beach-bar { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); display: flex; align-items: center; gap: 0.75rem; width: max-content; max-width: calc(100% - 2rem); background: var(--navy); color: #fff; border-radius: 50px; padding: 0.35rem 0.35rem 0.35rem 1.1rem; font-size: 0.88rem; line-height: 1.3; }
+.beach-bar button { font: inherit; font-weight: 700; border: 0; border-radius: 50px; min-height: 40px; padding: 0 1rem; background: var(--sun); color: var(--navy); cursor: pointer; }
+
+/* Sections and cards */
+.section, .section-alt { padding: 4.5rem 0; }
+.section-header { background: var(--bg); border-radius: 28px; max-width: 760px; margin: 0 auto 2rem; padding: 1.75rem 1.5rem; }
+.section-header h2 { margin-bottom: 0.5rem; }
+.panel { background: var(--bg); border-radius: 28px; padding: clamp(1.5rem, 4vw, 2.5rem); }
+.panel.narrow { max-width: 640px; margin: 0 auto; }
+.panel h2 { margin-bottom: 0.75rem; }
+.panel .btn { margin-top: 1.25rem; }
+main [id] { scroll-margin-top: 80px; }
+.food-stage { display: block; width: 100%; height: 190px; }
+.text-link { color: var(--primary-dark); font-weight: 600; text-decoration: underline; }
+
+/* Filters, shared by the recipes and nutrients pages */
+.filters { background: var(--bg); border-radius: 28px; padding: 1.1rem 1.25rem; margin-bottom: 1.75rem; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filter-btn { font: inherit; font-size: 0.9rem; font-weight: 600; min-height: 42px; padding: 0 1rem; border-radius: 50px; border: 2px solid var(--border); background: #fff; color: var(--text); cursor: pointer; }
+.filter-btn:hover { border-color: var(--navy); }
+.filter-btn[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.filter-count { font-size: 0.9rem; color: var(--text-muted); margin-top: 0.75rem; }
+
+/* Changing pages: the content steps aside while the view flies across the beach */
+.leaving main, .leaving .site-footer { opacity: 0; transition: opacity 0.2s; }
+.arriving main, .arriving .site-footer { animation: arrive 0.45s 0.3s both; }
+@keyframes arrive { from { opacity: 0; } }
+
+/* Cooking view: the page steps aside and the camera moves to our umbrella */
+html.cooking { overflow: hidden; }
+.site-header, .site-footer, .beach-hero, .section, .section-alt { transition: opacity 0.35s, visibility 0.35s; }
+.cooking .site-header, .cooking .site-footer, .cooking .beach-hero, .cooking .section, .cooking .section-alt { opacity: 0; visibility: hidden; }
+#cook { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; height: 50vh; height: 50svh; max-height: none; margin: 0; border: 0; padding: 1.1rem 1.25rem max(1rem, env(safe-area-inset-bottom)); background: var(--bg); color: var(--text); border-radius: 28px 28px 0 0; }
+#cook[open] { display: flex; flex-direction: column; animation: sheet-up 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+#cook::backdrop { background: transparent; }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@keyframes sheet-in { from { transform: translateX(110%); } }
+.cook-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.cook-top h2 { font-size: 1.15rem; padding-top: 0.3rem; }
+.cook-place { font-size: 0.88rem; line-height: 1.35; margin-top: 0.2rem; }
+.cook-place:empty { display: none; }
+#cook button { font: inherit; font-weight: 700; border-radius: 50px; min-height: 48px; cursor: pointer; border: 2px solid var(--navy); background: transparent; color: var(--navy); padding: 0 1.1rem; }
+#cook .cook-close { min-height: 42px; font-size: 0.88rem; flex-shrink: 0; border-color: #CFD8DC; }
+.cook-dots { display: flex; gap: 5px; margin: 0.8rem 0; }
+.cook-dots i { flex: 1; height: 6px; border-radius: 3px; background: #DDE4E6; }
+.cook-dots i.on { background: #EF476F; }
+.cook-text { flex: 1; overflow-y: auto; overscroll-behavior: contain; }
+.cook-text h3 { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.35rem; }
+.cook-text p { color: var(--text); font-size: clamp(1.15rem, 4.9vw, 1.5rem); line-height: 1.4; font-weight: 500; }
+.cook-text p.small { font-size: 0.98rem; font-weight: 400; margin-top: 0.75rem; color: var(--text-muted); }
+.cook-text ul { list-style: disc; padding-left: 1.2rem; }
+.cook-text li { padding: 0.2rem 0; }
+.cook-nav { display: flex; gap: 0.6rem; padding-top: 0.8rem; }
+#cook #cook-next { flex: 1; background: var(--navy); color: #fff; }
+#cook #cook-prev:disabled { opacity: 0.35; cursor: default; }
+.beach-hero :focus-visible, .cook-btn:focus-visible, .filter-btn:focus-visible, .btn:focus-visible, #cook :focus-visible { outline: 3px solid #EF476F; outline-offset: 2px; }
+
+@media (min-width: 900px) {
+  #cook { inset: 1.5rem 1.5rem 1.5rem auto; width: 440px; height: auto; border-radius: 28px; padding: 1.5rem; }
+  #cook[open] { animation-name: sheet-in; }
+  .beach-hero p { font-size: 1.2rem; }
+}
+/* A phone on its side: the sheet goes beside the grill */
+@media (max-width: 899px) and (orientation: landscape) {
+  #cook { inset: 0 0 0 auto; width: 52%; height: auto; border-radius: 28px 0 0 28px; }
+  #cook[open] { animation-name: sheet-in; }
+}
+@media (max-width: 768px) { .section, .section-alt { padding: 3rem 0; } }
+@media (prefers-reduced-motion: reduce) {
+  #cook[open], .arriving main, .arriving .site-footer { animation: none; }
+  .site-header, .site-footer, .beach-hero, .section, .section-alt, .leaving main { transition: none; }
+}

@@ -91,6 +91,53 @@ export const items = {
   oil: bottle('#D9C84A', '#6B8E3A'),
   caramel: bottle('#C97A2B', '#7A4326'),
   pudding: dollop('#F6D79A', '#D9AE62'),
+  // World recipes
+  salmon: c => { shape(c, 'M-20 4C-18-10 4-14 20-6C20 6 6 12-14 11Z', '#FF8F6B'); shape(c, 'M-12 6C-8-2-4-6 2-9M-3 8C1 1 5-3 11-8M7 7C10 2 13-1 17-4', null, '#FFD0BC', 2); },
+  fish: c => { shape(c, 'M-18 6C-18-8 8-14 18-4C18 6 4 12-10 11Z', '#FFFDF6'); shape(c, 'M-10 5C-4 0 4-3 12-3M-6 9C0 5 6 4 12 3', null, '#DDE3E2', 1.8); },
+  prawn: c => { c.beginPath(); c.arc(0, 2, 11, 2.6, 6.6); c.strokeStyle = '#FF9A76'; c.lineWidth = 9; c.lineCap = 'round'; c.stroke(); shape(c, 'M10 5L18 14L8 13Z', '#E8663F'); shape(c, 'M-6-10L-3-3M2-13L2-5M9-8L4-3', null, '#FFE0D2', 1.8); },
+  beef: c => { shape(c, 'M-20 2C-16-10 14-12 20-2C18 8-12 12-20 2Z', '#A84E45'); shape(c, 'M-12 1C-4-4 6-6 14-3M-6 6C0 3 6 2 11 2', null, '#E8B7A8', 1.8); },
+  meat: (c, b = 0) => { shape(c, 'M-15 2C-17-10-4-14 6-12C17-11 19 3 13 10C4 15-13 13-15 2Z', mix('#C4685A', '#7A4128', b)); shape(c, 'M-8-5C-3-9 4-9 9-6', null, mix('#F0C0B0', '#B97A55', b), 3); },
+  nori: c => { shape(c, 'M-12 12L-8-14L12-11L9 14Z', '#22483A'); shape(c, 'M-7 6L-4-9M1 8L4-9', null, '#38705A', 1.6); },
+  tomato: c => { oval(c, 0, 0, 13, 12, '#E8402F'); oval(c, -4, -5, 4, 2.6, '#FF9C8A'); shape(c, 'M-6-10L0-7L6-10L2-12L0-16L-2-12Z', '#3F9E45'); },
+  cucumber: c => { oval(c, 0, 0, 13, 9, '#3F8F42'); oval(c, 0, -0.5, 10.5, 7, '#D9F0B4'); [[-4, 0], [3, -2], [2, 3]].forEach(([x, y]) => oval(c, x, y, 1.8, 1, '#A9CF7E')); },
+  zucchini: (c, b = 0) => { oval(c, 0, 0, 13, 9, '#4E8F3C'); oval(c, 0, -0.5, 11, 7.2, mix('#F1F3C4', '#D9B45C', b)); },
+  eggplant: c => { oval(c, 0, 0, 14, 10, '#5B2E6B'); oval(c, 0, -0.5, 11.5, 7.8, '#F3E6C6'); [[-4, 1], [4, -2], [1, 4]].forEach(([x, y]) => oval(c, x, y, 1.6, 1, '#C9AE7E')); },
+  olive: c => { oval(c, 0, 0, 9, 7.5, '#4B3458'); oval(c, -2.5, -2.5, 2.8, 1.8, '#8E739C'); },
+  greenOlive: c => { oval(c, 0, 0, 9, 7.5, '#97A83B'); oval(c, 4, 0, 2.6, 2.4, '#D9402F'); },
+  feta: c => { shape(c, 'M0-12L16-5L0 3L-16-5Z', '#FFFFFF'); shape(c, 'M-16-5L0 3V14L-16 7Z', '#E3E6E4'); shape(c, 'M16-5L0 3V14L16 7Z', '#F1F3F1'); oval(c, -7, 5, 1.8, 1.4, '#CFD4D1'); },
+  halloumi: (c, b = 0) => { box(c, -17, -10, 34, 20, 4, mix('#FFF6DC', '#E9B45A', b)); if (b > 0.3) [-9, 0, 9].forEach(x => line(c, [[x - 3, 7], [x + 3, -7]], 2.4, '#A8692C')); },
+  carrot: c => { shape(c, 'M-17 3C-10-6 8-7 17-3C10 6-8 8-17 3Z', '#FF8A34'); shape(c, 'M-9 0L-5 3M0-3L3 1', null, '#D96A1A', 1.6); },
+  sprouts: c => { shape(c, 'M-15 7C-6-6 4 8 15-5M-13-3C-3 6 5-9 14 5', null, '#F6F1DA', 3); [[15, -6], [-14, -4], [14, 6]].forEach(([x, y]) => oval(c, x, y, 3.6, 2.8, '#E9D36B')); },
+  kimchi: c => { shape(c, 'M-17 6C-20-6-8-13 2-10C13-12 20-3 16 6C6 13-8 12-17 6Z', '#E05A35'); shape(c, 'M-10 4C-5-4 2-6 10-4M-3 8C1 3 7 2 12 3', null, '#FFE1B8', 2.4); },
+  cabbage: c => { shape(c, 'M-17 5C-16-10 14-12 17 3C8 11-9 12-17 5Z', '#BFE39A'); shape(c, 'M-9 6C-4-3 2-6 9-6M0 8C3 2 7-1 12-1', null, '#F2FBE2', 2.4); },
+  redCabbage: c => { shape(c, 'M-17 5C-16-10 14-12 17 3C8 11-9 12-17 5Z', '#8E3A78'); shape(c, 'M-9 6C-4-3 2-6 9-6M0 8C3 2 7-1 12-1', null, '#E9C6E0', 2.4); },
+  beet: block('#B02A5B', '#7E1B40', '#961F4C'),
+  bean: c => { shape(c, 'M-10 1C-11-8 1-9 5-6C12-6 12 5 5 7C-2 9-9 8-10 1Z', '#2E2A33'); oval(c, -3, -3, 3, 1.6, '#77707F'); },
+  greenBean: c => { shape(c, 'M-19 5C-8-6 8-7 19-3', null, '#4E9E45', 6); shape(c, 'M-14 1C-5-5 5-6 13-4', null, '#8CCB74', 1.6); },
+  edamame: c => { oval(c, 0, 0, 8, 6.4, '#8CC656'); oval(c, -2, -2, 2.8, 1.6, '#C8E9A0'); },
+  lentils: c => { for (let i = 0; i < 9; i++) oval(c, ((i * 7) % 27) - 13, ((i * 11) % 13) - 6, 4, 2.8, i % 3 ? '#E8823A' : '#C9602A', i); },
+  brownLentils: c => { for (let i = 0; i < 9; i++) oval(c, ((i * 7) % 27) - 13, ((i * 11) % 13) - 6, 4, 2.8, i % 3 ? '#8A6238' : '#6B4826', i); },
+  chickpea: c => { oval(c, 0, 0, 8.5, 7.6, '#E9C27A'); shape(c, 'M-2-6C1-3 1 1-1 4', null, '#C3954B', 1.6); },
+  macaroni: c => { c.beginPath(); c.arc(0, 4, 9, 3.3, 6.1); c.strokeStyle = '#F5D27A'; c.lineWidth = 7; c.stroke(); },
+  corn: c => { for (let i = 0; i < 6; i++) oval(c, ((i * 9) % 24) - 11, ((i * 7) % 12) - 6, 4, 3.4, i % 2 ? '#FFD23C' : '#FFC01F', i); },
+  potato: block('#F7E3A1', '#D9B962', '#E8CC7C'),
+  romaine: c => { shape(c, 'M-16 9C-21-7-4-18 14-13C21-3 7 15-16 9Z', '#7CC04E'); shape(c, 'M-15 8C-5 3 3-4 11-11', null, '#EAF7D2', 3.4); },
+  radish: c => { oval(c, 0, 0, 11, 9, '#E0406F'); oval(c, 0, -0.5, 9, 7, '#FFF7FA'); },
+  chip: c => { shape(c, 'M-15 8L0-13L16 6C6 10-6 11-15 8Z', '#E0AE62'); [[-3, 1], [4, 3], [1, -5]].forEach(([x, y]) => oval(c, x, y, 2, 1.4, '#B77F36')); },
+  halfEgg: c => { oval(c, 0, 0, 15, 11, '#ffffff'); oval(c, 1, 0, 7.5, 6, '#FFB627'); },
+  centuryEgg: c => { oval(c, 0, 0, 15, 11, '#4A3A35'); oval(c, 1, 0, 8, 6.4, '#6E8B7C'); oval(c, -5, -5, 3.5, 1.8, '#8A7168'); },
+  toast: c => { box(c, -19, -15, 38, 30, 8, '#B9773A'); box(c, -16, -12, 32, 24, 6, '#F0C887'); },
+  natto: c => { [[-9, 2], [0, -4], [8, 3], [-2, 5], [5, -6], [-8, -5]].forEach(([x, y]) => oval(c, x, y, 5.4, 4.2, '#C68B3C')); shape(c, 'M-13-3C-4-11 6 4 14-7', null, '#FFF1CC', 1.4); },
+  coconut: c => { [[-8, 2, 0.4], [3, -5, -0.5], [8, 4, 0.9], [-3, 6, -0.2]].forEach(([x, y, r]) => at(c, x, y, () => box(c, -7, -2, 14, 4, 2, '#FFFDF4'), { r })); },
+  brazilNut: c => { shape(c, 'M-15 4C-10-10 10-12 16 0C8 9-8 11-15 4Z', '#C99A63'); shape(c, 'M-9 1C-3-5 5-6 11-2', null, '#F2DAB4', 3); },
+  star: c => { for (let i = 0; i < 8; i++) at(c, 0, 0, () => oval(c, 0, -8, 3, 7, '#8A4A26'), { r: (i * TAU) / 8 }); oval(c, 0, 0, 3, 3, '#C98443'); },
+  bone: c => { line(c, [[-10, 4], [10, -4]], 8, '#F6EDDC'); [[-13, 1], [-10, 8], [10, -8], [13, -1]].forEach(([x, y]) => oval(c, x, y, 5.5, 5, '#F6EDDC')); },
+  leafWrap: c => { shape(c, 'M-20 4C-10-14 12-14 20 0C10 12-10 13-20 4Z', '#4C9A4A'); shape(c, 'M-17 3C-6-1 6-3 17-1', null, '#A8D88F', 2); },
+  barberry: c => { [[-8, 1], [0, -4], [7, 3], [-2, 5]].forEach(([x, y]) => oval(c, x, y, 3.8, 3, '#C3243A')); },
+  broth: carton('#FFF3DC', '#C98A3B'),
+  soy: bottle('#4A2A1C', '#D9402F'),
+  coconutMilk: carton('#F4FAF6', '#7FBF9A'),
+  vinegar: bottle('#B5455A', '#5B2E3B'),
 };
 
 /** Eyes and a smile. Blinks now and then. */
@@ -266,3 +313,26 @@ export const dishes = {
     face(c, 24, -34, 0.9, T, 19);
   },
 };
+
+// World recipes have no drawing of their own: this builds one from a short
+// description (see src/data/worldLooks.js) out of the ingredients above.
+const bowlSpots = [[-36, -55], [36, -55], [0, -60], [-18, -61], [19, -61], [-26, -50], [26, -50], [0, -51], [-10, -71], [11, -71]];
+const plateSpots = [[-38, -17], [38, -17], [0, -24], [-19, -27], [20, -27], [-28, -12], [27, -12], [0, -12], [-9, -36], [11, -36]];
+export function addDish(id, look, seed = 1) {
+  const on = look.on ?? 'bowl';
+  const spots = on === 'plate' ? plateSpots : bowlSpots;
+  const laid = look.top.map((name, i) => [name, ...spots[i % spots.length], i]).sort((a, b) => a[2] - b[2]);
+  const topping = c => laid.forEach(([name, x, y, i]) => put(c, name, x, y, look.size ?? 0.95, ((i * 0.9) % 0.7) - 0.35, look.brown ?? 0));
+  dishes[id] = (c, T) => {
+    if (on === 'plate') {
+      plate(c, 80); topping(c);
+      // The plate carries the face, so nothing has to be drawn on the food
+      shape(c, 'M-34-4C-30 14 30 14 34-4Z', '#ffffff'); face(c, 0, 0, 0.7, T, seed);
+    } else if (on === 'glass') {
+      shape(c, 'M-40-78H40L36-4C36 2-36 2-36-4Z', '#DDF1F8'); shape(c, 'M-38-66H38L35-6C34 0-34 0-35-6Z', look.fill);
+      laid.forEach(([name, x, y, i]) => put(c, name, x * 0.62, y - 16, 0.85, (i % 3) * 0.3 - 0.3)); face(c, 0, -34, 1, T, seed);
+    } else {
+      bowl(c, look.color, look.fill, () => topping(c)); face(c, 0, -20, 1, T, seed);
+    }
+  };
+}
