@@ -23,7 +23,7 @@ const recipeById = Object.fromEntries(planRecipes.map(r => [r.id, r]));
     <div class="container">
       <div class="section-header">
         <h2>The Week</h2>
-        <p>Swap any two days. Open a meal to see what goes in it, then follow its recipe to cook it step by step.</p>
+        <p>Swap any two days, or use a day's alternate in place of the meal it names. Open a meal to see what goes in it, then follow its recipe to cook it step by step.</p>
         <dl class="plan-ranges">
           <div><dt>Protein a day</dt><dd>{protein.min}–{protein.max} g</dd></div>
           <div><dt>Net carbs a day</dt><dd>{carbs.min}–{carbs.max} g</dd></div>
@@ -51,6 +51,17 @@ const recipeById = Object.fromEntries(planRecipes.map(r => [r.id, r]));
                 <div class="meal-macros">{meal.nutrition.protein} g protein · {meal.nutrition.carbs} g net carbs · ~{meal.nutrition.kcal} kcal</div>
               </div>
             ))}
+            <div class="meal alternate">
+              <div class="meal-slot">Alternate · {day.alternate.slot}</div>
+              <details>
+                <summary>{day.alternate.name}</summary>
+                <p>Instead of: {day.alternate.replaces}.</p>
+                <ul class="check-list">{day.alternate.foods.map(food => <li>{food}</li>)}</ul>
+                <p>{day.alternate.how}</p>
+              </details>
+              <div class="meal-macros">{day.alternate.nutrition.protein} g protein · {day.alternate.nutrition.carbs} g net carbs · ~{day.alternate.nutrition.kcal} kcal</div>
+              <div class="meal-macros">Day with this swap: {day.alternate.dayNutrition.protein} g protein · {day.alternate.dayNutrition.carbs} g net carbs · ~{day.alternate.dayNutrition.kcal.toLocaleString('en-US')} kcal</div>
+            </div>
           </article>
         ))}
       </div>
@@ -64,7 +75,7 @@ const recipeById = Object.fromEntries(planRecipes.map(r => [r.id, r]));
     <div class="container">
       <div class="section-header">
         <h2>Shopping List</h2>
-        <p>The amounts are what the week uses. Your ticks are saved in this browser.</p>
+        <p>The amounts are what the week uses. Buy the last group only if you make the alternates. Your ticks are saved in this browser.</p>
       </div>
       <div class="shop-grid">
         {shoppingList.map(group => (
@@ -100,6 +111,8 @@ const recipeById = Object.fromEntries(planRecipes.map(r => [r.id, r]));
   .day-stage { width: calc(100% + 3rem); margin: 0 -1.5rem 1.1rem; }
   .day-card h3 { margin-bottom: 0.75rem; }
   .meal { border-top: 1px solid var(--border); padding-top: 0.75rem; margin-top: 0.9rem; }
+  .alternate { background: #FFF6E5; border: 1px dashed #E0A93B; border-radius: 12px; padding: 0.75rem 0.9rem; }
+  .alternate p { font-size: 0.9rem; margin: 0.4rem 0; }
   .meal-slot { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); }
   .meal summary { color: var(--text); font-size: 1rem; }
   .meal-macros { font-size: 0.82rem; color: var(--text-muted); }
