@@ -221,9 +221,9 @@ const recipeSource = [
     tip: 'Good with strawberries. Keeps for 3 days in the fridge. Regular caramel syrup adds about 20 calories and 4 g of carbs a serving.',
   },
   {
-    id: 'sugar-free-pudding', name: 'Sugar-Free Cream Cheese Pudding', emoji: '🍮', type: 'Sweet', time: '10 min, plus chilling', color: '#8D5B4C',
+    id: 'sugar-free-pudding', name: 'Sugar-Free Vanilla Cream Cheese Pudding', emoji: '🍮', type: 'Sweet', time: '10 min, plus chilling', color: '#8D5B4C',
     items: [['pudding', 1]], servingNote: 'per ⅓ cup · makes about 12',
-    ingredients: ['1 small box sugar-free instant pudding', '1½ cups cold unsweetened almond milk', '8 oz block cream cheese, softened', '1 cup heavy cream', 'Monk fruit sweetener, to taste'],
+    ingredients: ['1 small box sugar-free vanilla instant pudding', '1½ cups cold unsweetened almond milk', '8 oz block cream cheese, softened', '1 cup heavy cream', 'Monk fruit sweetener, to taste'],
     steps: [
       'Whisk the pudding mix into the almond milk.',
       'Beat the cream cheese smooth with half the sweetener, then beat in the pudding.',
@@ -339,7 +339,7 @@ export const shoppingList = [
       ['Nuts or pumpkin seeds', '4 oz. Portion them into small bags'],
       ['85% dark chocolate, 1 bar', 'Two days, plus a little for the mousse'],
       ['Unsweetened cocoa and monk fruit', 'For the sweets and yogurt'],
-      ['Sugar-free instant pudding', '1 small box'],
+      ['Sugar-free vanilla instant pudding', '1 small box'],
       ['Sugar-free caramel syrup', '2 tbsp, for the cannoli dip'],
       ['Olive or avocado oil', 'About 6 tbsp'],
       ['Spices', 'Cumin, coriander, turmeric, garam masala, chilli'],
