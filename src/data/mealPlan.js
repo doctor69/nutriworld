@@ -32,7 +32,7 @@ const foods = {
   tomato: { kcal: 40, protein: 1, carbs: 6, label: () => 'Tomato sauce, no sugar added, ½ cup' },
   mousse: { kcal: 165, protein: 2, carbs: 3, label: () => 'Chocolate mousse, 1 serving' },
   cannoliDip: { kcal: 140, protein: 4, carbs: 4, label: () => 'Cannoli dip, ¼ cup' },
-  pudding: { kcal: 145, protein: 2, carbs: 4, label: () => 'Sugar-free pudding, ⅓ cup' },
+  pudding: { kcal: 150, protein: 2, carbs: 4, label: () => 'Sugar-free pudding, ⅓ cup' },
   yogurtBark: { kcal: 162, protein: 9, carbs: 10, label: () => 'Frozen yogurt bark, 1 serving' },
   chocolate: { kcal: 80, protein: 1.5, carbs: 4, label: () => '85% dark chocolate, 2 small squares' },
 };
