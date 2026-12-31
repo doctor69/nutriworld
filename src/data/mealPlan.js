@@ -36,6 +36,11 @@ const foods = {
   pudding: { kcal: 150, protein: 2, carbs: 4, label: () => 'Sugar-free pudding, ⅓ cup' },
   yogurtBark: { kcal: 162, protein: 9, carbs: 10, label: () => 'Frozen yogurt bark, 1 serving' },
   chocolate: { kcal: 80, protein: 1.5, carbs: 4, label: () => '85% dark chocolate, 2 small squares' },
+  tortilla: { kcal: 60, protein: 5, carbs: 0, label: q => `Zero net carb tortillas, ${q}` },
+  angelHair: { kcal: 12, protein: 0, carbs: 2.5, label: () => 'Shirataki angel hair, 1 pack' },
+  edamame: { kcal: 140, protein: 13, carbs: 5, label: () => 'Dry-roasted edamame, ⅓ cup (30 g)' },
+  nutBar: { kcal: 130, protein: 5, carbs: 2, label: () => 'Low-sugar caramel nut bar, 1' },
+  clusters: { kcal: 80, protein: 1.5, carbs: 6, label: () => 'Coconut clusters, ¼ cup' },
 };
 
 const total = items =>
@@ -300,11 +305,65 @@ const daySource = [
   ['Sunday', [first('Yogurt bowl, 2 eggs and avocado', [...yogurtBowl, ['egg', 2], ['butter', 1], ['avocado', 1]], 'yogurt-cereal-bowl'), shakeAvocado, dinner('Tofu and crumble bhurji, cheese toast', [...bhurji, ['cheese', 1]], 'tofu-bhurji'), pudding]],
 ];
 
+// One optional swap a day. It replaces the meal in `slot`; the plan's own totals
+// and the main shopping list leave it out.
+const alternates = {
+  Monday: {
+    slot: 'Dinner', name: 'Veggie bacon mushroom Swiss wraps',
+    items: [['tortilla', 2], ['crumbles', 2], ['mushrooms', 1], ['veggieBacon', 1], ['cheese', 1], ['oil', 0.5], ['avocado', 1]],
+    how: 'Crisp the bacon. Brown the crumbles and mushrooms in the oil, then fill the tortillas with them, the bacon, cheese and avocado.',
+  },
+  Tuesday: {
+    slot: 'Dinner', name: 'Angel hair with crumble tomato sauce',
+    items: [['angelHair', 1], ['crumbles', 2], ['tomato', 1], ['ricotta', 2], ['cheese', 1], ['oil', 1]],
+    how: 'Rinse the angel hair and dry-fry it for 2 minutes. Brown the crumbles in the oil with garlic, add the tomato sauce, and top with the ricotta and cheese.',
+  },
+  Wednesday: {
+    slot: 'Snack', name: 'Chocolate protein shake and roasted edamame',
+    items: [['shake', 1], ['edamame', 1]],
+    how: 'Edamame takes the place of the avocado. Measure it into a bowl.',
+  },
+  Thursday: {
+    slot: 'Sweet', name: 'Caramel nut bar',
+    items: [['nutBar', 1]],
+    how: "This is the day's one sweet. A protein cookie of about 100 kcal works too. Check the label for gelatin or collagen, which are not vegetarian.",
+  },
+  Friday: {
+    slot: 'Dinner', name: 'Crumble tacos in zero net carb tortillas',
+    items: [...tacoBowl, ['tortilla', 2]],
+    how: 'Make the taco filling as usual and use the tortillas in place of the egg white wraps.',
+  },
+  Saturday: {
+    slot: 'Dinner', name: 'Angel hair with paneer and mushrooms',
+    items: [['angelHair', 1], ['paneer', 2], ['mushrooms', 1], ['spinach', 2], ['oil', 1], ['cheese', 1], ['avocado', 1]],
+    how: 'Rinse the angel hair and dry-fry it for 2 minutes. Fry the paneer and mushrooms in the oil with garlic and chilli, wilt the spinach, then toss it all together. Cheese on top, avocado on the side.',
+  },
+  Sunday: {
+    slot: 'First meal', name: 'Yogurt bowl with coconut clusters, 2 eggs and avocado',
+    items: [['yogurt', 1], ['cereal', 1], ['peanutButter', 1], ['clusters', 1], ['egg', 2], ['butter', 1], ['avocado', 1]],
+    how: 'Clusters take the place of the nuts in the bowl. Keep to ¼ cup, because the carbs add up quickly.',
+  },
+};
+
+const alternateFor = (day, meals) => {
+  const { items, ...alt } = alternates[day];
+  const replaced = meals.find(m => m.slot === alt.slot);
+  if (!replaced) throw new Error(`${day} has no ${alt.slot} for its alternate to replace`);
+  return {
+    ...alt,
+    replaces: replaced.name,
+    foods: labels(items),
+    nutrition: rounded(total(items)),
+    dayNutrition: rounded(total(meals.flatMap(m => (m === replaced ? items : m.items)))),
+  };
+};
+
 export const planDays = daySource.map(([name, meals]) => ({
   id: name.toLowerCase(),
   name,
   meals: meals.map(({ items, ...m }) => ({ ...m, foods: labels(items), nutrition: rounded(total(items)) })),
   nutrition: rounded(total(meals.flatMap(m => m.items))),
+  alternate: alternateFor(name, meals),
 }));
 
 const range = key => {
@@ -313,7 +372,8 @@ const range = key => {
 };
 export const planRanges = { kcal: range('kcal'), protein: range('protein'), carbs: range('carbs') };
 
-// Amounts cover the seven days above for one person.
+// Amounts cover the seven days above for one person. The last group is extra,
+// for anyone who makes the alternates.
 export const shoppingList = [
   {
     title: 'Protein', emoji: '💪',
@@ -372,6 +432,18 @@ export const shoppingList = [
       ['Olive or avocado oil', 'About 5½ tbsp'],
       ['Spices', 'Cumin, coriander, turmeric, garam masala, chilli'],
       ['Mustard, dill pickles, hot sauce', 'Lots of flavour for few calories'],
+    ],
+  },
+  {
+    title: 'Only for the Alternates', emoji: '🔁',
+    items: [
+      ['Zero net carb tortillas', '4, for Monday and Friday'],
+      ['Shirataki angel hair', '2 packs, for Tuesday and Saturday'],
+      ['More veggie crumbles', '4 half-cups, for Monday and Tuesday'],
+      ['Dry-roasted edamame', '⅓ cup, for Wednesday'],
+      ['Low-sugar caramel nut bar', '1, for Thursday'],
+      ['Coconut clusters', '¼ cup, for Sunday'],
+      ['More cheese and spinach', '1 oz of Gruyère or Swiss for Tuesday, 2 big handfuls of spinach for Saturday'],
     ],
   },
 ];
