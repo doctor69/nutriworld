@@ -89,4 +89,17 @@ async function news() {
   render(items, Date.now());
 }
 
-document.addEventListener('astro:page-load', () => { filters(); shopping(); menu(); oldLinks(); news(); });
+// Seven quick taps on the footer logo open the login page.
+function lantern() {
+  const logo = document.querySelector('.footer-logo');
+  if (!logo) return;
+  let n = 0, t = 0;
+  logo.addEventListener('click', () => {
+    const now = Date.now();
+    n = now - t < 900 ? n + 1 : 1;
+    t = now;
+    if (n >= 7) { n = 0; location.href = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/lantern/`; }
+  });
+}
+
+document.addEventListener('astro:page-load', () => { lantern(); filters(); shopping(); menu(); oldLinks(); news(); });
