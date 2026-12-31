@@ -1,5 +1,5 @@
 ---
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import '../styles/beach.css';
 import { beachViews } from '../data/beachViews.js';
@@ -25,7 +25,7 @@ const isHere = (path: string) => (path ? here === path : !pages.some(([, p]) => 
   <title>{title} | NutriWorld</title>
   <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
   <noscript><style is:inline>.food-stage { display: none !important; }</style></noscript>
-  <ViewTransitions />
+  <ClientRouter />
 </head>
 <body>
   <canvas id="beach" aria-hidden="true" transition:persist="beach" data-dishes={planRecipes.map(r => r.id).join(' ')} data-recipes={`${base}recipes`}></canvas>

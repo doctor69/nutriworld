@@ -3,6 +3,18 @@ import Layout from '../layouts/Layout.astro';
 import BeachHero from '../components/BeachHero.astro';
 import { nutrients } from '../data/nutrients.js';
 
+// Sources for the figures on this page, the home page and in data/facts.js.
+const sources = [
+  ['vitamin D', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10064807'],
+  ['anemia and iron', 'https://healthdata.org/node/10712'],
+  ['vitamin B12', 'https://www.nature.com/articles/ejcn201446'],
+  ['iodine, calcium, vitamin E and iron intake', 'https://hsph.harvard.edu/news/billions-worldwide-consume-inadequate-levels-of-micronutrients-critical-to-human-health/'],
+  ['cooked tomatoes', 'https://pubmed.ncbi.nlm.nih.gov/15927929/'],
+  ['avocado', 'https://pubmed.ncbi.nlm.nih.gov/15735074/'],
+  ['turmeric', 'https://www.nccih.nih.gov/health/turmeric'],
+  ['dementia in India', 'https://www.fic.nih.gov/News/GlobalHealthMatters/march-april-2023/Pages/new-estimate-dementia-prevalence-magnitude-india-challenge.aspx'],
+];
+
 const categoryLabels = {
   'fat-soluble': 'Fat-Soluble Vitamins',
   'b-vitamins': 'B Vitamins',
@@ -73,6 +85,8 @@ const categoryColors = {
       font-size: 0.8rem;
       font-weight: 600;
     }
+    .def-sources { margin: 1rem 0 0; font-size: 0.85rem; }
+    .def-sources a { text-decoration: underline; }
     .def-item .def-who {
       color: var(--text-muted);
       font-size: 0.75rem;
@@ -372,22 +386,22 @@ const categoryColors = {
         <div class="deficiency-grid">
           <div class="def-item">
             <span class="def-name">☀️ Vitamin D</span>
-            <span class="def-stat">&gt;40% of Americans</span>
+            <span class="def-stat">~48% worldwide are low</span>
             <span class="def-who">Especially indoor workers &amp; northern latitudes</span>
           </div>
           <div class="def-item">
             <span class="def-name">😴 Magnesium</span>
-            <span class="def-stat">~50–70% don't get enough</span>
+            <span class="def-stat">~50% don't get enough</span>
             <span class="def-who">Most common silent deficiency</span>
           </div>
           <div class="def-item">
             <span class="def-name">⚡ Vitamin B12</span>
-            <span class="def-stat">92% of vegans; 20% of elderly</span>
+            <span class="def-stat">Up to 86% of vegetarians and vegans in some studies</span>
             <span class="def-who">Vegans, vegetarians, metformin users</span>
           </div>
           <div class="def-item">
             <span class="def-name">🔴 Iron</span>
-            <span class="def-stat">#1 global deficiency</span>
+            <span class="def-stat">Leading cause of anemia (1.9 billion people)</span>
             <span class="def-who">Especially women of reproductive age</span>
           </div>
           <div class="def-item">
@@ -397,10 +411,13 @@ const categoryColors = {
           </div>
           <div class="def-item">
             <span class="def-name">🦋 Iodine</span>
-            <span class="def-stat">~2 billion at risk globally</span>
+            <span class="def-stat">~2 in 3 get too little from food alone</span>
             <span class="def-who">Those avoiding iodized salt &amp; dairy</span>
           </div>
         </div>
+        <p class="def-sources" id="sources">Where the numbers come from:
+          {sources.map(([what, url], i) => <>{i > 0 && ', '}<a href={url} target="_blank" rel="noopener">{what}</a></>)}.
+          "From food alone" leaves out fortified foods such as iodized salt.</p>
       </div>
 
       <div class="filters" id="all-nutrients">

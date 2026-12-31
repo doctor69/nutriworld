@@ -52,7 +52,7 @@ export const nutrients = [
       'Cardiovascular protection',
     ],
     deficiency:
-      'Over 1 billion people worldwide are deficient. Symptoms: fatigue, bone pain, muscle weakness, depression, frequent illness, hair loss. Silent for years before serious problems develop.',
+      'Nearly half of people studied worldwide have low levels (below 50 nmol/L), and about 1 in 6 are severely low. Symptoms: fatigue, bone pain, muscle weakness, depression, frequent illness, hair loss. Silent for years before serious problems develop.',
     toxicity:
       'Excess from supplements (not sunlight) can cause hypercalcemia — nausea, weakness, kidney damage. Rare but possible with very high doses (>10,000 IU/day long-term).',
     rda: '600–800 IU (15–20 mcg)/day (adults); many experts recommend 1,000–2,000 IU',
@@ -905,7 +905,7 @@ export const nutrients = [
       { food: 'Papaya', emoji: '🍈', amount: '2.6 mg per cup', note: 'Good' },
       { food: 'Dried tomatoes', emoji: '🍅', amount: '45 mg per 100g', note: 'Concentrated' },
     ],
-    tip: 'Cooking dramatically increases lycopene bioavailability — heat breaks down cell walls releasing more lycopene. Pair with olive oil (fat-soluble carotenoid) to boost absorption 2–3x.',
+    tip: 'Cooking dramatically increases lycopene bioavailability — heat breaks down cell walls releasing more lycopene. Cook them with olive oil: in a small study that raised lycopene in the blood by 82%, while tomatoes cooked without oil barely changed it.',
     funFact: 'Lycopene gives tomatoes, watermelon, and pink grapefruit their red/pink color. The body cannot convert lycopene to vitamin A (unlike beta-carotene) — it\'s a distinct antioxidant with its own mechanisms.',
   },
   {
@@ -1191,7 +1191,7 @@ export const nutrients = [
       'Strengthens tooth enamel — most acid-resistant mineral structure in the body',
       'Reduces cavity risk by 25-60%',
       'Contributes to bone density',
-      'Prevents remineralization of early cavities',
+      'Helps repair (remineralize) early cavities',
     ],
     deficiency: 'Increased dental cavities and tooth decay, particularly in children during tooth development. Weakened tooth enamel prone to erosion from acidic foods.',
     toxicity: 'Dental fluorosis (white spots on teeth) from excess during tooth development in children. Skeletal fluorosis (joint pain, bone changes) from very high chronic intake (>10mg/day). Water fluoridation at ~0.7ppm is safe.',
@@ -1216,17 +1216,17 @@ export const nutrients = [
     emoji: '🟡',
     color: '#F9C74F',
     tagline: 'Nature\'s most studied anti-inflammatory compound',
-    why: 'The bioactive compound in turmeric. Inhibits NF-κB (a master inflammatory switch), COX-2 enzymes (same target as ibuprofen), and multiple inflammatory cytokines. Also a potent antioxidant, studied for cancer prevention, Alzheimer\'s protection, depression, and arthritis.',
+    why: 'The bioactive compound in turmeric. Inhibits NF-κB (a master inflammatory switch), COX-2 enzymes (same target as ibuprofen), and multiple inflammatory cytokines. Also a potent antioxidant, studied for arthritis, depression, cancer and Alzheimer\'s, but there isn\'t enough good evidence yet to say it helps with any of them.',
     benefits: [
       'Inhibits NF-κB — reduces chronic systemic inflammation',
-      'Reduces joint pain in arthritis (comparable to ibuprofen in some studies)',
-      'Neuroprotective — crosses blood-brain barrier, may prevent Alzheimer\'s',
-      'Anti-cancer: inhibits tumor growth in multiple cancer types in research',
-      'Antidepressant effects — increases BDNF (brain-derived neurotrophic factor)',
-      'Improves insulin sensitivity and blood sugar control',
+      'May ease osteoarthritis pain: early results are positive, but better studies are needed',
+      'Being studied for brain health, with no proof yet that it prevents Alzheimer\'s',
+      'Being studied in cancer research, not a treatment',
+      'Being studied for mood and depression',
+      'Being studied for blood sugar control',
     ],
-    deficiency: 'Not an essential nutrient — no deficiency disease. But low intake misses profound anti-inflammatory benefits.',
-    toxicity: 'Very safe in food amounts. High-dose supplements (>8g/day) may cause nausea, diarrhea. May interact with blood thinners at high doses.',
+    deficiency: 'Not an essential nutrient — no deficiency disease. You don\'t need it to be healthy.',
+    toxicity: 'Safe in food amounts. Supplements can cause nausea or diarrhea, and high-absorption ones have been linked to liver damage. May interact with blood thinners at high doses.',
     rda: 'No RDA. Research uses 500-2000mg curcumin/day. Turmeric powder is only ~3% curcumin by weight.',
     sources: [
       { food: 'Turmeric powder', emoji: '🟡', amount: '~3g curcumin per 100g powder', note: 'Primary source' },
@@ -1235,7 +1235,7 @@ export const nutrients = [
       { food: 'Golden milk', emoji: '🥛', amount: 'Turmeric + black pepper + fat', note: 'Optimal absorption' },
     ],
     tip: 'Curcumin alone is poorly absorbed — bioavailability is <1%. Black pepper (piperine) increases absorption by 2000%. Fat also increases absorption. Always combine turmeric with black pepper and a fat source.',
-    funFact: 'India consumes ~80% of the world\'s turmeric and has the world\'s lowest rates of Alzheimer\'s disease (4x lower than Western countries). Researchers have linked daily turmeric consumption to this neuroprotective effect for decades.',
+    funFact: 'You may read that India has very little Alzheimer\'s because of turmeric. Newer research puts dementia there at 7.4% of people over 60, close to the US and UK.',
   },
 
   {

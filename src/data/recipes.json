@@ -382,7 +382,7 @@
       "calories": 410,
       "protein": "22g",
       "carbs": "62g",
-      "fat": "6g",
+      "fat": "12g",
       "fiber": "16g"
     },
     "keyMicronutrients": [
@@ -1317,7 +1317,7 @@
     "difficulty": "Easy",
     "time": "15 min (+ 48h cure)",
     "servings": 4,
-    "description": "Scandinavian cured salmon — raw salmon dry-cured in salt, sugar, and dill for 48 hours. Served thinly sliced with hovmästarsås (sweet mustard-dill sauce) and rye crispbread. One of the world's most omega-3-rich dishes.",
+    "description": "Scandinavian cured salmon — raw salmon dry-cured in salt, sugar, and dill for 48 hours. Served thinly sliced with hovmästarsås (sweet mustard-dill sauce) and cucumber. One of the world's most omega-3-rich dishes.",
     "keyBenefits": [
       "Highest Omega-3 per serving of any recipe",
       "Zero cooking preserves heat-sensitive B vitamins",
@@ -1882,7 +1882,7 @@
     "difficulty": "Easy",
     "time": "30 min",
     "servings": 3,
-    "description": "Jamaica's iconic national dish — callaloo (a leafy green similar to spinach, rich in iron) sautéed with desalted saltfish (cod), scotch bonnet, thyme, and tomatoes. The Caribbean's most nutrient-dense everyday meal.",
+    "description": "A classic Jamaican breakfast — callaloo (a leafy green similar to spinach, rich in iron) sautéed with desalted saltfish (cod), scotch bonnet, thyme, and tomatoes. The Caribbean's most nutrient-dense everyday meal.",
     "keyBenefits": [
       "Callaloo: more iron than spinach",
       "Saltfish: exceptional iodine & B12 source",
@@ -1964,7 +1964,7 @@
       }
     ],
     "tip": "Callaloo is the Caribbean name for several leafy greens (amaranth, taro leaves, or water spinach). All are exceptionally high in iron — when served with scotch bonnet (which is extremely high in Vitamin C), iron absorption is dramatically boosted.",
-    "funFact": "Jamaica's National Dish Act lists callaloo and saltfish as the official national breakfast. Scotch bonnet peppers rank among the hottest in the world and contain 10x more Vitamin C than an orange per gram."
+    "funFact": "Jamaica's national dish is a close cousin, ackee and saltfish, and callaloo is often served beside it. Scotch bonnet peppers rank among the hottest in the world and have more Vitamin C per gram than an orange."
   },
   {
     "id": "uzbek-plov",
