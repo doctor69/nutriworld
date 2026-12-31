@@ -23,6 +23,7 @@ const foods = {
   peppers: { kcal: 40, protein: 1, carbs: 7, label: () => 'Peppers and onions, 1 cup' },
   spinach: { kcal: 10, protein: 1, carbs: 0.5, label: q => (q === 2 ? 'Spinach, 2 big handfuls' : 'Spinach, 1 big handful') },
   mushrooms: { kcal: 20, protein: 2, carbs: 2, label: q => (q === 2 ? 'Mushrooms, 6 large' : 'Mushrooms, 1 cup') },
+  veggieBacon: { kcal: 50, protein: 2, carbs: 2, label: () => 'Veggie bacon (plant-based), 2 strips' },
   cauliflower: { kcal: 25, protein: 2, carbs: 3, label: () => 'Cauliflower rice, 1 cup' },
   paneer: { kcal: 150, protein: 9, carbs: 1.5, label: q => `Paneer, ${50 * q} g` },
   tofu: { kcal: 140, protein: 15, carbs: 2, label: () => 'Extra-firm tofu, ⅓ block (150 g)' },
@@ -32,7 +33,7 @@ const foods = {
   tomato: { kcal: 40, protein: 1, carbs: 6, label: () => 'Tomato sauce, no sugar added, ½ cup' },
   mousse: { kcal: 165, protein: 2, carbs: 3, label: () => 'Chocolate mousse, 1 serving' },
   cannoliDip: { kcal: 140, protein: 4, carbs: 4, label: () => 'Cannoli dip, ¼ cup' },
-  pudding: { kcal: 165, protein: 2, carbs: 7, label: () => 'Sugar-free pudding, 1 of 6 cups' },
+  pudding: { kcal: 150, protein: 2, carbs: 4, label: () => 'Sugar-free pudding, ⅓ cup' },
   yogurtBark: { kcal: 162, protein: 9, carbs: 10, label: () => 'Frozen yogurt bark, 1 serving' },
   chocolate: { kcal: 80, protein: 1.5, carbs: 4, label: () => '85% dark chocolate, 2 small squares' },
 };
@@ -58,6 +59,8 @@ const labels = items => items.map(([key, q]) => foods[key].label(q));
 const yogurtBowl = [['yogurt', 1], ['cereal', 1], ['peanutButter', 1], ['nuts', 1]];
 const omelette = [['egg', 3], ['spinach', 1], ['cheese', 1], ['butter', 1], ['avocado', 1]];
 const burger = [['patty', 1], ['cheese', 1], ['bun', 1], ['avocado', 1], ['peppers', 1], ['oil', 1]];
+const baconOmelette = [['egg', 3], ['mushrooms', 1], ['veggieBacon', 1], ['cheese', 1], ['butter', 1]];
+const baconBurger = [['patty', 1], ['mushrooms', 1], ['veggieBacon', 1], ['cheese', 1], ['bun', 1], ['oil', 0.5], ['avocado', 1]];
 const tacoBowl = [['crumbles', 2], ['peppers', 1], ['cauliflower', 1], ['oil', 1], ['avocado', 1], ['cheese', 1]];
 const meatballNoodles = [['meatballs', 6], ['noodles', 1], ['tomato', 1], ['ricotta', 1], ['oil', 0.5]];
 const palak = [['paneer', 3], ['spinach', 2], ['oil', 0.5], ['cauliflower', 1]];
@@ -103,6 +106,17 @@ const recipeSource = [
     ],
   },
   {
+    id: 'bacon-mushroom-omelette', name: 'Veggie Bacon Mushroom Omelette', emoji: '🥓', type: 'First meal', time: '20 min', color: '#F9844A',
+    items: baconOmelette, extras: ['Pepper'],
+    steps: [
+      'Cook the veggie bacon in a nonstick pan on medium-low for 8–10 minutes, turning, until crisp. Chop it.',
+      'Slice the mushrooms and fry them in the butter on medium-high for about 5 minutes, until browned and dry.',
+      'Beat the eggs with pepper, pour them in and let the edges set.',
+      'Add the cheese and bacon on one half, fold, and cook 30 seconds more, until the eggs are set.',
+    ],
+    tip: 'Go easy on salt, because the bacon and cheese have plenty. Veggie bacon can contain egg, milk, wheat and soy, so check the label.',
+  },
+  {
     id: 'smash-burger', name: 'Plant-Based Smash Burger', emoji: '🍔', type: 'Dinner', time: '10 min', color: '#EF476F',
     items: burger, extras: ['Mustard and dill pickles'],
     steps: [
@@ -111,6 +125,19 @@ const recipeSource = [
       'Flip, lay the cheese on top and cover for 90 seconds, or until cooked as the pack says.',
       'Serve on the toasted bun with avocado, mustard and pickles, and the peppers and onions on the side.',
     ],
+    tip: "Not part of the 7-day week. Swap it for Monday's burger.",
+  },
+  {
+    id: 'bacon-mushroom-burger', name: 'Veggie Bacon Mushroom Swiss Burger', emoji: '🍔', type: 'Dinner', time: '20 min', color: '#8D5B4C',
+    items: baconBurger, extras: ['Garlic', 'Mustard'],
+    steps: [
+      'Cook the veggie bacon in a nonstick pan on medium-low for 8–10 minutes, turning, until crisp. Set it aside.',
+      'Slice the mushrooms and brown them in the oil with garlic on medium-high for about 5 minutes. Set them aside.',
+      'Press the patty flat in the hot pan and leave it for 2 minutes.',
+      'Flip, top with the mushrooms and cheese, and cover for 90 seconds, or until cooked as the pack says.',
+      'Serve on the toasted bun with the bacon, avocado and mustard.',
+    ],
+    tip: 'Veggie bacon is here for the flavour: 2 strips have only about 2 g of protein.',
   },
   {
     id: 'crumble-taco-bowl', name: 'Crumble Taco Bowl', emoji: '🌮', type: 'Dinner', time: '12 min', color: '#F9844A',
@@ -221,16 +248,16 @@ const recipeSource = [
     tip: 'Good with strawberries. Keeps for 3 days in the fridge. Regular caramel syrup adds about 20 calories and 4 g of carbs a serving.',
   },
   {
-    id: 'sugar-free-pudding', name: 'Sugar-Free Cream Cheese Pudding', emoji: '🍮', type: 'Sweet', time: '10 min, plus chilling', color: '#8D5B4C',
-    items: [['pudding', 1]], servingNote: 'per serving · makes 6',
-    ingredients: ['1 small box sugar-free instant pudding', '1 cup cold unsweetened almond milk', '4 oz cream cheese, softened', '½ cup heavy cream', '2 tbsp monk fruit sweetener'],
+    id: 'sugar-free-pudding', name: 'Sugar-Free Vanilla Cream Cheese Pudding', emoji: '🍮', type: 'Sweet', time: '10 min, plus chilling', color: '#8D5B4C',
+    items: [['pudding', 1]], servingNote: 'per ⅓ cup · makes about 12',
+    ingredients: ['1 small box sugar-free vanilla instant pudding', '1½ cups cold unsweetened almond milk', '8 oz block cream cheese, softened', '1 cup heavy cream', 'Monk fruit sweetener, to taste'],
     steps: [
       'Whisk the pudding mix into the almond milk.',
-      'Beat the cream cheese with 1 tbsp of the sweetener, then beat in the pudding.',
-      'Whip the cream with the other 1 tbsp of sweetener to soft peaks. Fold it in or layer it on top.',
-      'Split into 6 small cups and chill for 1 hour.',
+      'Beat the cream cheese smooth with half the sweetener, then beat in the pudding.',
+      'Whip the cream with the rest of the sweetener to soft peaks. Fold it in or layer it on top.',
+      'Chill for 1 hour, then serve ⅓ cup at a time.',
     ],
-    tip: 'Use only 1 cup of milk, because instant pudding sets poorly in almond milk. Keeps for 3 days in the fridge.',
+    tip: 'Use less milk than the box says, because instant pudding sets poorly in almond milk. Keeps for 3 days in the fridge, so halve everything if you are making it for one.',
   },
   {
     id: 'yogurt-bark', name: 'Frozen Yogurt Bark', emoji: '🫐', type: 'Sweet', time: '5 min, plus freezing', color: '#9B5DE5',
@@ -264,10 +291,10 @@ const pudding = meal('Sweet', 'Sugar-free pudding', [['pudding', 1]], 'sugar-fre
 const darkChocolate = meal('Sweet', 'Dark chocolate', [['chocolate', 1]]);
 
 const daySource = [
-  ['Monday', [first('Yogurt bowl and 3 meatballs', [...yogurtBowl, ['meatballs', 3]], 'yogurt-cereal-bowl'), shakeAvocado, dinner('Plant-based smash burger', burger, 'smash-burger'), mousse]],
+  ['Monday', [first('Yogurt bowl and 3 meatballs', [...yogurtBowl, ['meatballs', 3]], 'yogurt-cereal-bowl'), shakeAvocado, dinner('Veggie bacon mushroom Swiss burger', baconBurger, 'bacon-mushroom-burger'), mousse]],
   ['Tuesday', [first('Omelette and peanut butter toast', [...omelette, ['bun', 1], ['peanutButter', 2]], 'power-omelette'), shakeAvocado, dinner('Meatballs and noodles, extra ricotta', meatballNoodles.map(([k, q]) => [k, k === 'ricotta' ? 2 : q]), 'meatballs-noodles'), darkChocolate]],
   ['Wednesday', [first('Yogurt bowl and 5 spicy nuggets', [...yogurtBowl, ['nuggets', 1]], 'yogurt-cereal-bowl'), shakeAvocado, dinner('Crumble taco bowl with a fried egg', [...tacoBowl, ['egg', 1]], 'crumble-taco-bowl'), mousse]],
-  ['Thursday', [first('Omelette on a keto bun', [...omelette, ['bun', 1]], 'power-omelette'), shakeNuts, dinner('Paneer palak with plain yogurt', [...palak, ['yogurt', 1]], 'paneer-palak'), cannoliDip]],
+  ['Thursday', [first('Veggie bacon mushroom omelette on a keto bun', [...baconOmelette, ['bun', 1]], 'bacon-mushroom-omelette'), shakeNuts, dinner('Paneer palak with plain yogurt', [...palak, ['yogurt', 1]], 'paneer-palak'), cannoliDip]],
   ['Friday', [first('Yogurt bowl and 3 meatballs', [...yogurtBowl, ['meatballs', 3]], 'yogurt-cereal-bowl'), shakeAvocado, dinner('Crumble tacos and cauliflower rice', [...tacoBowl, ['wrap', 2]], 'crumble-taco-bowl'), mousse]],
   ['Saturday', [first('Omelette on a keto bun', [...omelette, ['bun', 1]], 'power-omelette'), shakeNuts, dinner('Paneer mushroom tacos with cheese', [...paneerTacos, ['cheese', 1]], 'paneer-mushroom-tacos'), darkChocolate]],
   ['Sunday', [first('Yogurt bowl, 2 eggs and avocado', [...yogurtBowl, ['egg', 2], ['butter', 1], ['avocado', 1]], 'yogurt-cereal-bowl'), shakeAvocado, dinner('Tofu and crumble bhurji, cheese toast', [...bhurji, ['cheese', 1]], 'tofu-bhurji'), pudding]],
@@ -296,6 +323,7 @@ export const shoppingList = [
       ['Veggie crumbles', '5 half-cups'],
       ['Plant-based meatballs', '12'],
       ['Plant-based burger patties', '1. Freeze the rest'],
+      ['Veggie bacon', '4 strips'],
       ['Plant-based spicy nuggets', '5'],
       ['Extra-firm tofu', '⅓ block (150 g)'],
       ['Paneer', '250 g'],
@@ -310,20 +338,20 @@ export const shoppingList = [
       ['Gruyère or Swiss, 8 oz', '8 slices, 1 oz each. Strict vegetarians should check the label for rennet'],
       ['Ricotta, 15 oz tub', '1½ cups, including the cannoli dip'],
       ['Mascarpone, small tub', '¼ cup, for the cannoli dip'],
-      ['Cream cheese, 8 oz', '6 oz, for the pudding and cannoli dip'],
-      ['Heavy cream, 1 pint', 'Just over 1 cup, for the mousse and pudding'],
+      ['Cream cheese, 2 blocks (8 oz each)', '10 oz, for full batches of the pudding and cannoli dip'],
+      ['Heavy cream, 1 pint', 'Just over 1½ cups, for the mousse and pudding'],
       ['Butter', 'About 4 tsp'],
-      ['Unsweetened almond milk, 64 oz', '8 cups, including the pudding'],
+      ['Unsweetened almond milk', '8½ cups, including the pudding, so slightly more than a 64 oz carton'],
     ],
   },
   {
     title: 'Vegetables and Fruit', emoji: '🥑',
     items: [
-      ['Avocados, 7', '13 halves. Buy some unripe'],
-      ['Baby spinach, large bag', '5 big handfuls'],
-      ['Peppers and onions, fresh or frozen', '4 cups'],
+      ['Avocados, 6', 'All 12 halves are used. Buy some unripe'],
+      ['Baby spinach, large bag', '4 big handfuls'],
+      ['Peppers and onions, fresh or frozen', '3 cups'],
       ['Cauliflower rice, fresh or frozen', '3 cups'],
-      ['Mushrooms, 8 oz', '1 cup'],
+      ['Mushrooms, 16 oz', '3 cups sliced, for the burger, omelette and tacos'],
       ['Lemons, limes, garlic, ginger, green chilli', 'For the palak, bhurji and tacos'],
       ['Green onions and cilantro', 'Toppings'],
     ],
@@ -339,9 +367,9 @@ export const shoppingList = [
       ['Nuts or pumpkin seeds', '4 oz. Portion them into small bags'],
       ['85% dark chocolate, 1 bar', 'Two days, plus a little for the mousse'],
       ['Unsweetened cocoa and monk fruit', 'For the sweets and yogurt'],
-      ['Sugar-free instant pudding', '1 small box'],
+      ['Sugar-free vanilla instant pudding', '1 small box'],
       ['Sugar-free caramel syrup', '2 tbsp, for the cannoli dip'],
-      ['Olive or avocado oil', 'About 6 tbsp'],
+      ['Olive or avocado oil', 'About 5½ tbsp'],
       ['Spices', 'Cumin, coriander, turmeric, garam masala, chilli'],
       ['Mustard, dill pickles, hot sauce', 'Lots of flavour for few calories'],
     ],
