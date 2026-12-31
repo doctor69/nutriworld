@@ -58,6 +58,11 @@ export const items = {
   crumbles: (c, b = 0) => { for (let i = 0; i < 8; i++) oval(c, ((i * 9) % 29) - 14, ((i * 7) % 13) - 6, 4.6, 3.8, mix(i % 2 ? '#A8714A' : '#8D5836', '#5E3519', b), i); },
   meatball: c => { oval(c, 0, 0, 14, 13, '#8A4B2A'); oval(c, -4, -5, 5, 3.5, '#B77146'); [[5, 3], [-5, 5], [6, -5]].forEach(([x, y]) => oval(c, x, y, 2, 1.6, '#6A351B')); },
   patty: (c, b = 0) => { shape(c, 'M-34-3C-34-14 34-14 34-3V4C34 15-34 15-34 4Z', mix('#A8584A', '#6B3A22', b)); oval(c, 0, -3, 34, 9, mix('#C06C5B', '#8A4E2E', b)); if (b > 0.4) [-14, 0, 14].forEach(x => shape(c, `M${x - 7}-1L${x + 7}-6`, null, '#4A2513', 2.5)); },
+  bacon: (c, b = 0) => {
+    const wavy = 'M-24-5C-18-12-12-10-6-6C0-2 6-3 12-7C17-10 21-9 24-6V6C20 3 16 3 11 6C5 10-1 10-7 6C-13 2-18 2-24 7Z';
+    shape(c, wavy, mix('#D9604F', '#9C3524', b));
+    shape(c, 'M-24 1C-18-5-12-4-6 0C0 4 6 3 12-1C17-4 21-3 24 0', null, mix('#FFDCC8', '#E8A877', b), 4);
+  },
   bunTop: c => { shape(c, 'M-36 7C-38-28 38-28 36 7C30 11-30 11-36 7Z', '#E5A04B'); shape(c, 'M-26-6C-20-15-8-17 0-17', null, '#F6CA88', 4); [[-14, -10], [0, -13], [13, -9], [-4, -5], [21, -4]].forEach(([x, y]) => oval(c, x, y, 2.6, 1.6, '#FFF1CF', 0.5)); },
   bunBase: c => { shape(c, 'M-35-5H35C37 6 30 10 24 10H-24C-30 10-37 6-35-5Z', '#D9923F'); box(c, -35, -7, 70, 5, 2, '#FBE3B4'); },
   noodles: c => { for (let i = 0; i < 4; i++) { c.beginPath(); c.ellipse(0, i - 2, 19 - i * 4.5, 9 - i * 2, i * 0.5, 0, TAU); c.strokeStyle = i % 2 ? '#E9D9A8' : '#FFF4D2'; c.lineWidth = 3; c.stroke(); } },
@@ -196,6 +201,15 @@ export const dishes = {
     put(c, 'avocado', 56, -14, 0.9, 0.2);
     face(c, -4, -30, 1, T, 3);
   },
+  'bacon-mushroom-omelette': (c, T) => {
+    plate(c);
+    put(c, 'bacon', -48, -18, 0.95, -0.35, 0.8); put(c, 'mushroom', 50, -22, 0.9, 0.25, 0.7);
+    put(c, 'bacon', -10, -52, 1, -0.15, 0.8); put(c, 'mushroom', 22, -50, 0.8, 0.2, 0.7);
+    shape(c, 'M-54-14C-52-54 38-62 50-14C38-4-42-4-54-14Z', '#FFCF45');
+    shape(c, 'M-54-14C-42-6 38-6 50-14C42-22-42-22-54-14Z', '#F0AC2A');
+    put(c, 'mushroom', 30, -8, 0.6, -0.2, 0.7); put(c, 'bacon', -28, -9, 0.6, 0.1, 0.8);
+    face(c, -4, -30, 1, T, 5);
+  },
   'smash-burger': (c, T) => {
     plate(c);
     put(c, 'bunBase', 0, -16); put(c, 'pickle', -20, -25, 0.9); put(c, 'pickle', 18, -25, 0.9);
@@ -204,6 +218,16 @@ export const dishes = {
     shape(c, 'M-37-44C-28-52-18-42-8-47C4-53 16-42 37-47L34-41H-34Z', '#7DBB4A');
     put(c, 'bunTop', 0, -58, 1.08);
     face(c, 0, -60, 0.95, T, 4);
+  },
+  'bacon-mushroom-burger': (c, T) => {
+    plate(c);
+    put(c, 'bunBase', 0, -16);
+    put(c, 'patty', 0, -32, 1.05, 0, 1);
+    shape(c, 'M-38-41H38L26-30L14-38L0-27L-14-38L-27-30Z', '#FFF0B8');
+    [-24, 0, 24].forEach((x, i) => put(c, 'mushroom', x, -47, 0.72, (i - 1) * 0.3, 0.7));
+    put(c, 'bacon', -19, -57, 1, 0.06, 0.8); put(c, 'bacon', 21, -57, 1, -0.06, 0.8);
+    put(c, 'bunTop', 0, -71, 1.08);
+    face(c, 0, -73, 0.95, T, 6);
   },
   'crumble-taco-bowl': (c, T) => {
     bowl(c, '#F9844A', '#FBF6E6', () => {

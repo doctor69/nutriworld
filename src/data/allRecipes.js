@@ -1,4 +1,4 @@
-// Every recipe on the site in one shape: the 16 from the meal plan and the
+// Every recipe on the site in one shape: the ones from the meal plan and the
 // world recipes. Each id is the recipe's anchor on /recipes, so other pages
 // link to `recipes#<id>` instead of repeating the recipe.
 import { planRecipes } from './mealPlan.js';

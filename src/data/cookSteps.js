@@ -36,11 +36,24 @@ const source = {
     { v: 'pan', heat: 1, pool: [EGG, 0.95], add: ['cheese*2'], act: 'fold', tag: '30 sec' },
     { dish: 'power-omelette', add: ['avocado*2'] },
   ],
+  'bacon-mushroom-omelette': [
+    { v: 'pan', heat: 1, add: ['bacon*2'], act: 'flip', brown: [0, 1], tag: '8–10 min' },
+    { v: 'pan', heat: 1, pool: [OIL, 0.5], add: ['butter', 'mushroom*6'], act: 'toss', brown: [0, 1], tag: '5 min' },
+    { v: 'pan', heat: 1, has: ['mushroom*5'], pour: ['eggBowl', EGG], poolTo: [EGG, 0.95], dust: [PEPPER], brown: [1, 1] },
+    { v: 'pan', heat: 1, pool: [EGG, 0.95], add: ['cheese*2', 'bacon*2'], act: 'fold', brown: [1, 1], tag: '30 sec' },
+  ],
   'smash-burger': [
     { v: 'pan', heat: 1, pool: [OIL, 0.7], add: PEPPERS, act: 'toss' },
     { v: 'pan', heat: 1, add: ['patty'], act: 'press', brown: [0, 0.5], tag: '2 min' },
     { v: 'pan', heat: 1, has: ['patty'], add: ['cheese'], act: 'lid', brown: [0.9, 1], tag: '90 sec' },
     { dish: 'smash-burger', add: ['avocado', 'pickle*2', 'redPepper', 'onion'] },
+  ],
+  'bacon-mushroom-burger': [
+    { v: 'pan', heat: 1, add: ['bacon*2'], act: 'flip', brown: [0, 1], tag: '8–10 min' },
+    { v: 'pan', heat: 1, pool: [OIL, 0.6], add: ['garlic', 'mushroom*6'], act: 'toss', brown: [0, 1], tag: '5 min' },
+    { v: 'pan', heat: 1, add: ['patty'], act: 'press', brown: [0, 0.5], tag: '2 min' },
+    { v: 'pan', heat: 1, has: ['patty'], add: ['mushroom*2', 'cheese'], act: 'lid', brown: [0.9, 1], tag: '90 sec' },
+    { dish: 'bacon-mushroom-burger', add: ['bacon*2', 'avocado'] },
   ],
   'crumble-taco-bowl': [
     { v: 'pan', heat: 1, pool: [OIL, 0.7], add: PEPPERS, act: 'toss', tag: '4 min' },

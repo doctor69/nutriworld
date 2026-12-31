@@ -272,7 +272,7 @@ export function drawStep(c, step, p, T) {
 function serve(c, step, p, T) {
   const add = step.add ?? [];
   let bump = 0;
-  const top = step.dish === 'smash-burger' ? -86 : -76;
+  const top = step.dish.endsWith('burger') ? -86 : -76;
   const airborne = [];
   add.forEach((name, j) => {
     const start = 0.12 + j * (0.5 / add.length);

@@ -13,7 +13,8 @@ const TABLE_Y = 846;
 /** Where each dish stands on the two tables. */
 export function tableSpots(ids) {
   const half = Math.ceil(ids.length / 2);
-  return ids.map((id, i) => ({ id, x: i < half ? 440 + i * 68 : 1478 + (i - half) * 68, y: TABLE_Y, i }));
+  const gap = 476 / Math.max(1, half - 1); // each table holds its dishes on 476 units
+  return ids.map((id, i) => ({ id, x: i < half ? 440 + i * gap : 1478 + (i - half) * gap, y: TABLE_Y, i }));
 }
 
 const wave = (T, speed, phase = 0) => Math.sin(T * speed + phase);
