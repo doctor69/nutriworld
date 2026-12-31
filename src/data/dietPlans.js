@@ -54,7 +54,7 @@ export const dietPlans = [
     emoji: '🔥',
     tagline: 'Fight chronic inflammation with food',
     color: '#EF476F',
-    description: 'A therapeutic approach targeting chronic inflammation — the root cause of most modern diseases including heart disease, diabetes, Alzheimer\'s, and autoimmune conditions. Combines the best of Mediterranean and whole-food diets.',
+    description: 'A therapeutic approach targeting chronic inflammation — which is linked to many modern diseases including heart disease, diabetes, Alzheimer\'s, and autoimmune conditions. Combines the best of Mediterranean and whole-food diets.',
     keyFoods: ['Fatty fish', 'Colorful vegetables', 'Berries', 'Turmeric', 'Ginger', 'Dark leafy greens', 'Olive oil', 'Green tea', 'Dark chocolate', 'Fermented foods'],
     foodEmojis: ['🐟', '🫑', '🫐', '🟡', '🫚', '🥬', '🫒', '🍵', '🍫', '🥛'],
     benefits: [

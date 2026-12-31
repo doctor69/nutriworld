@@ -14,7 +14,7 @@ const KETO = 15, LOW_CARB = 25; // net carbs a serving, in grams
 const level = carbs => (carbs <= KETO ? 'keto' : carbs <= LOW_CARB ? 'low-carb' : 'higher-carb');
 export const levelNames = { keto: 'Keto', 'low-carb': 'Low carb', 'higher-carb': 'Higher carb' };
 const seafood = /salmon|prawn|shrimp|saltfish|\bcod\b|white fish|beef or fish|crayfish/i;
-const meat = /beef|pork|lamb|chicken|\bribs?\b|\bbones?\b/i;
+const meat = /beef|pork|lamb(?!['’]s quarters)|chicken|\bribs?\b|\bbones?\b/i;
 const colors = { bowl: '#F9844A', stew: '#EF476F', salad: '#43AA8B', soup: '#118AB2', breakfast: '#9B5DE5' };
 
 const fromPlan = planRecipes.map(r => ({
