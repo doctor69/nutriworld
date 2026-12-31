@@ -106,7 +106,7 @@ const isHere = (path: string) => (path ? here === path : !pages.some(([, p]) => 
     color: var(--text);
   }
   .site-footer { position: relative; background: var(--navy); color: #C9DAE4; padding: 3.5rem 0 2.5rem; }
-  .footer-logo { font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 0.75rem; }
+  .footer-logo { width: fit-content; user-select: none; -webkit-user-select: none; touch-action: manipulation; font-size: 1.3rem; font-weight: 800; color: #fff; margin: 0 auto 0.75rem; }
   .site-footer p { color: #C9DAE4; font-size: 0.9rem; max-width: 500px; margin: 0 auto 1.5rem; }
   .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: 1.5rem; }
   .footer-links a { font-size: 0.9rem; padding: 0.3rem 0; }
