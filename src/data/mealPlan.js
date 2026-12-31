@@ -23,7 +23,7 @@ const foods = {
   peppers: { kcal: 40, protein: 1, carbs: 7, label: () => 'Peppers and onions, 1 cup' },
   spinach: { kcal: 10, protein: 1, carbs: 0.5, label: q => (q === 2 ? 'Spinach, 2 big handfuls' : 'Spinach, 1 big handful') },
   mushrooms: { kcal: 20, protein: 2, carbs: 2, label: q => (q === 2 ? 'Mushrooms, 6 large' : 'Mushrooms, 1 cup') },
-  veggieBacon: { kcal: 60, protein: 2, carbs: 2, label: () => 'Veggie bacon (plant-based), 2 strips' },
+  veggieBacon: { kcal: 50, protein: 2, carbs: 2, label: () => 'Veggie bacon (plant-based), 2 strips' },
   cauliflower: { kcal: 25, protein: 2, carbs: 3, label: () => 'Cauliflower rice, 1 cup' },
   paneer: { kcal: 150, protein: 9, carbs: 1.5, label: q => `Paneer, ${50 * q} g` },
   tofu: { kcal: 140, protein: 15, carbs: 2, label: () => 'Extra-firm tofu, ⅓ block (150 g)' },
