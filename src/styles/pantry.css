@@ -26,6 +26,20 @@
 .p-body { padding: 8px 20px 48px; }
 .p-body section { margin-top: 28px; }
 .p-body h2 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 6px; color: #3B3F6E; }
+/* The shopping list, used one-handed in a shop: the whole row is the tick box. */
+.p-shop h2 span { float: right; font-size: 1rem; font-weight: 600; color: #4B5573; }
+.p-shop ul { margin-top: 8px !important; }
+.p-shop li { border-top: 1px solid #DDE2EE; }
+.p-shop label, .p-shop li > div { display: flex; gap: 14px; }
+.p-shop label { min-height: 56px; padding: 12px 0; align-items: flex-start; cursor: pointer; }
+.p-shop li > div { padding-top: 11px; }
+.p-shop li > small:last-child { padding-bottom: 11px; }
+.p-shop label > span, .p-shop li > div b { flex: 1; min-width: 0; }
+.p-shop b { font-size: 1.1rem; }
+.p-shop em { flex: none; max-width: 40%; font-style: normal; font-weight: 700; text-align: right; }
+.p-shop small { display: block; font-size: .95rem; color: #4B5573; }
+.p-shop input { flex: none; width: 28px; height: 28px; margin: 0; accent-color: #1F5E66; }
+.p-shop label:has(:checked) b, .p-shop label:has(:checked) em { text-decoration: line-through; color: #6A7391; }
 .p-note { color: #4B5573; font-size: .95rem; }
 .p-meals li { display: grid; grid-template-columns: 6em minmax(0, 1fr) auto; gap: 0 10px; padding: 8px 0; border-top: 1px solid #DDE2EE; }
 .p-meals { margin-top: 8px !important; }

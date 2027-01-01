@@ -5,6 +5,9 @@
 //   { v: 1,
 //     plans:  [{ from: '2027-01-04', week: {...} }],   the plan as it was from that day
 //     items:  { powder: { g: 31 } },                   sizes from labels, or private items
+//     shops:  { names: ['Shop'], of: { eggs: 'Shop' }, optional: { tofu: 'why' } },
+//                                                      where each thing is bought, the shop
+//                                                      with the ticked list first
 //     events: [{ date, type, ... }] }
 //
 //   count    { stock: { eggs: '9' }, eaten: ['Snack'] }  what is there now. `eaten` names
@@ -22,6 +25,7 @@ import { BATCHES, FOOD_USE, ITEMS } from '../../data/pantryItems.js';
 export const SLOTS = ['First meal', 'Snack', 'Dinner', 'Sweet'];
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const LOOK_AHEAD = 28;
+export const SHOP_DAYS = 7; // the shopping list covers today and this many days after it
 const OUNCE = 28.35;
 const tidy = (n) => Math.round(n * 1e4) / 1e4;
 
@@ -131,6 +135,42 @@ function dayUse(ledger, day, done = {}) {
   return sum;
 }
 
+// What to buy so the coming days are covered. Something on its way counts as here.
+// A dish that runs short asks for its ingredients instead of itself.
+function shoppingFor(ledger, { items, stock, ahead, coming }) {
+  const have = {};
+  for (const [id, { n }] of Object.entries(stock)) have[id] = n;
+  for (const e of coming) for (const [id, text] of Object.entries(e.stock)) have[id] = (have[id] ?? 0) + amount(text, items[id]).n;
+
+  const days = ahead.slice(0, SHOP_DAYS + 1).map(({ day, uses }) => ({ day, uses: { ...uses } }));
+  const dishes = {};
+  for (const [dish, { uses: parts, makes }] of Object.entries(BATCHES)) {
+    let left = have[dish] ?? 0;
+    for (const { uses } of days) {
+      left -= uses[dish] ?? 0;
+      delete uses[dish];
+      for (; left < -1e-6; left += makes) for (const [id, n] of Object.entries(parts)) {
+        uses[id] = (uses[id] ?? 0) + n;
+        (dishes[id] ??= new Set()).add(dish);
+      }
+    }
+  }
+
+  const { names = [], of = {}, optional = {} } = ledger.shops ?? {};
+  const rows = [...new Set(days.flatMap(({ uses }) => Object.keys(uses)))].flatMap((id) => {
+    let left = have[id] ?? 0, short = null;
+    for (const { day, uses } of days) { left -= uses[id] ?? 0; if (left < -1e-6) short ??= day; }
+    return short ? [{
+      id, item: items[id], need: tidy(-left), short, n: have[id] ?? 0, est: !!stock[id]?.est, counted: id in stock,
+      dishes: [...(dishes[id] ?? [])], direct: ahead.slice(0, SHOP_DAYS + 1).some(({ uses }) => uses[id]), shop: of[id] ?? null, optional: optional[id] ?? null,
+      // The newest entry that changed how much there is. A tick made before it is stale.
+      entry: ledger.events.reduce((a, e) => (['count', 'buy', 'add'].includes(e.type) && id in e.stock ? Math.max(a, e.id ?? 0) : a), 0),
+    }] : [];
+  });
+  rows.sort((a, b) => !!a.optional - !!b.optional || a.short.localeCompare(b.short) || a.item.name.localeCompare(b.item.name));
+  return [...names, null].map((name) => ({ name, rows: rows.filter((r) => (names.includes(r.shop) ? r.shop : null) === name) })).filter((s) => s.rows.length);
+}
+
 // Everything the page shows for one day.
 export function pantryOn(ledger, date) {
   const { items, stock, done } = replay(ledger, date);
@@ -148,20 +188,20 @@ export function pantryOn(ledger, date) {
     }
     const days = short ? daysBetween(date, short) : null;
     const state = !used ? 'idle' : days === null ? 'fine' : n === 0 ? 'out' : days <= 3 ? 'soon' : 'fine';
-    const batch = BATCHES[id];
-    const lacking = batch ? Object.entries(batch.uses).filter(([x, q]) => stock[x] && stock[x].n + 1e-6 < q).map(([x]) => items[x].name) : [];
     const makes = Object.entries(BATCHES).filter(([, b]) => b.uses[id]).map(([dish, b]) => ({ dish: items[dish].name, times: Math.floor(n / b.uses[id] + 1e-6) }));
-    return { id, item: items[id], n, est, used, short, days, state, week, lacking, makes };
+    return { id, item: items[id], n, est, used, short, days, state, week, makes };
   });
   const order = (r) => (r.days === null ? 999 : r.days);
   rows.sort((a, b) => order(a) - order(b) || a.item.name.localeCompare(b.item.name));
   const wanted = new Set(ahead.flatMap(({ uses }) => Object.keys(uses)));
+  const coming = ledger.events.filter((e) => e.type === 'buy' && e.bought <= date && (!e.date || e.date > date));
   return {
     date, rows,
+    shopping: shoppingFor(ledger, { items, stock, ahead, coming }),
     meals: mealsOn(ledger, date),
     todayUses: ahead[0].uses,
     uncounted: [...wanted].filter((id) => !stock[id]).map((id) => items[id].name).sort(),
-    coming: ledger.events.filter((e) => e.type === 'buy' && e.bought <= date && (!e.date || e.date > date)),
+    coming,
     recent: ledger.events.filter((e) => e.date && e.date <= date).map((e, i) => ({ e, i })).sort((a, b) => b.e.date.localeCompare(a.e.date) || b.i - a.i).map(({ e }) => e),
   };
 }

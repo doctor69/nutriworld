@@ -14,6 +14,10 @@
 //   swap "Dinner" --name "..." --foods paneer=2,oil=1       foods as in mealPlan.js
 //   size powder g=31                   a size read from a label (g or pack)
 //   (--counted yes|no: whether a same-day count already included what came in)
+//   stores <stores.json>               which shop each item comes from, for the shopping list:
+//                                      { labels: { key: name }, key: [items] or { item: ... }, optional: { item: why } }
+//                                      The first label is the shop whose list gets ticked off.
+//   shop                               prints the shopping list for that day, by shop
 //   undo                               drops the newest entry
 //   show                               prints the stock for that day
 //   lock <code>                        saves the code from the page's set-up as public/pantry-key.json
@@ -25,7 +29,7 @@ import { parseArgs } from 'node:util';
 import { planItems } from '../src/data/mealPlan.js';
 import { BATCHES } from '../src/data/pantryItems.js';
 import { SLOTS, addDays, alreadyBought, amount, isDate, itemsOf, pantryOn, planWeek, today, usesOf, weekday } from '../src/scripts/pantry/ledger.js';
-import { left, lasts } from '../src/scripts/pantry/words.js';
+import { left, lasts, shortDay, toBuy } from '../src/scripts/pantry/words.js';
 import { codeToLock, seal } from '../src/scripts/pantry/box.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -129,6 +133,24 @@ const commands = {
       ledger.items[id] = { ...ledger.items[id], [k]: Number(v), ...(k === 'g' && { guess: false }) };
     }
   },
+  stores() {
+    const s = JSON.parse(readFileSync(resolve(rest[0] ?? fail('Name the stores file.')), 'utf8'));
+    if (!s.labels || !Object.keys(s.labels).length) fail('The stores file needs labels, like { "corner": "Corner shop" }.');
+    const known = itemsOf(ledger), of = {};
+    const check = (id) => (known[id] ? id : fail(`No item is called "${id}".`));
+    for (const [key, name] of Object.entries(s.labels)) for (const id of Array.isArray(s[key]) ? s[key] : Object.keys(s[key] ?? {})) {
+      if (of[check(id)]) fail(`${id} is under both ${of[id]} and ${name}.`);
+      of[id] = name;
+    }
+    ledger.shops = { names: Object.values(s.labels), of, optional: Object.fromEntries(Object.entries(s.optional ?? {}).map(([id, why]) => [check(id), why])) };
+    console.log(`${Object.keys(of).length} items have a shop.`);
+  },
+  shop() {
+    for (const { name, rows } of pantryOn(ledger, date).shopping) {
+      console.log(`${name ?? 'No shop set'}:`);
+      for (const b of rows) console.log(`  ${b.item.name} (${b.id}): ${toBuy(b.need, b.item)}, short on ${shortDay(b.short)}${b.counted ? '' : ', not counted'}${b.optional ? ', optional' : ''}`);
+    }
+  },
   undo() {
     const newest = ledger.events.reduce((a, e) => (!a || e.id > a.id ? e : a), null) ?? fail('The ledger is empty.');
     ledger.events.splice(ledger.events.indexOf(newest), 1);
@@ -155,4 +177,4 @@ const nextId = Math.max(0, ...ledger.events.map((e) => e.id ?? 0)) + 1;
 await commands[command]();
 ledger.events.filter((e) => !e.id).forEach((e, i) => { e.id = nextId + i; });
 pantryOn(ledger, addDays(now, 1)); // a ledger that can't be replayed is never saved
-if (command !== 'show') { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, JSON.stringify(ledger, null, 1)); }
+if (!['show', 'shop'].includes(command)) { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, JSON.stringify(ledger, null, 1)); }

@@ -12,8 +12,16 @@ export function qty(n, item) {
   if (/^[¼⅓½¾]/.test(item.unit)) return `${number(n)} × ${item.unit}`;
   return `${number(n)} ${n > 0 && n <= 1 ? item.unit : item.units}`;
 }
+// How much to buy, rounded up. Shops don't sell half an avocado, and "1½ cups"
+// is easier to shop for than "6 × ¼ cup".
+export function toBuy(n, item) {
+  if (item.unit === 'g') return `${Math.ceil(n / 10) * 10} g`;
+  const cups = { '¼ cup': 0.25, 'half-cup': 0.5 }[item.unit];
+  const whole = Math.ceil(n - 1e-6);
+  return cups ? `${number(whole * cups)} ${whole * cups > 1 ? 'cups' : 'cup'}` : qty(whole, item);
+}
 // Dishes carry their serving size in the name, which would clutter a sentence.
-const brief = (name) => name.replace(/ \(.*\)$/, '').toLowerCase();
+export const brief = (name) => name.replace(/ \(.*\)$/, '').toLowerCase();
 export const left = (r) => (r.n === 0 ? 'None' : `${r.est ? 'about ' : ''}${qty(r.n, r.item)}`);
 
 const show = (date, opts) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', ...opts });
