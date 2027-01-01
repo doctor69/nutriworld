@@ -33,6 +33,9 @@
 .p-week i, .p-key i { display: inline-block; width: 22px; height: 20px; border-radius: 5px; background: #E9ECF4; color: #6A7391; font: 600 11px/20px system-ui, sans-serif; text-align: center; }
 .p-week i.on, .p-key i.on { background: #1F5E66; color: #fff; }
 .p-week i.no, .p-key i.no { background: #C8374F; color: #fff; }
+.p-body details { margin-top: 20px; border-top: 1px solid #DDE2EE; }
+.p-body summary { min-height: 48px; padding: 11px 0; cursor: pointer; font-size: 1.15rem; font-weight: 700; color: #3B3F6E; }
+.p-body summary span { color: #4B5573; font-weight: 400; }
 .p-key { margin-top: 20px !important; }
 .p-log li { padding: 8px 0; border-top: 1px solid #DDE2EE; }
 .p-log span { display: block; }

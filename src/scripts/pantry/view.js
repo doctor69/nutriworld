@@ -11,7 +11,9 @@ const strip = (r) => `<span class="p-week" aria-hidden="true">${r.week.map((d) =
 const line = (r) => `<div><b>${esc(r.item.name)}</b><span class="p-left">${esc(left(r))}</span></div>`;
 const batch = (r) => `Make a batch${r.lacking.length ? `, after buying ${esc(list(r.lacking).toLowerCase())}` : ''}`;
 const soonRow = (r) => `<li>${line(r)}<p>${esc(r.days === 0 ? 'Not enough for today' : `Short on ${shortDay(r.short)}`)}${r.item.dish ? `. ${batch(r)}` : ''}</p></li>`;
-const row = (r) => `<li class="${r.state}">${line(r)}<p>${esc(lasts(r).replace(/^./, (c) => c.toUpperCase()))}</p>${r.used ? strip(r) : ''}</li>`;
+// Something the plan never uses: only its amount matters.
+const extra = (r) => !r.used && !r.makes.length;
+const row = (r) => `<li class="${r.state}">${line(r)}${extra(r) ? '' : `<p>${esc(lasts(r).replace(/^./, (c) => c.toUpperCase()))}</p>`}${r.used ? strip(r) : ''}</li>`;
 
 export function pantryHtml(ledger, date) {
   const view = pantryOn(ledger, date);
@@ -35,7 +37,12 @@ export function pantryHtml(ledger, date) {
       <ul class="p-meals">${view.meals.map((m) => `<li><span>${esc(m.slot)}</span><b>${esc(m.skipped ? 'Skipped' : m.name)}</b>${m.swapped ? '<em>Swapped</em>' : ''}</li>`).join('')}</ul>
     </section>
     ${view.coming.length ? `<section><h2>On the way</h2><ul class="p-log">${view.coming.map((e) => `<li><span>${esc(e.store)}, ordered ${shortDay(e.bought)}</span>${esc(Object.keys(e.stock).map((id) => items[id].name).join(', '))}</li>`).join('')}</ul></section>` : ''}
-    ${groups.map((group) => { const rows = view.rows.filter((r) => r.item.group === group); return rows.length ? `<section><h2>${esc(group)}</h2><ul class="p-list">${rows.map(row).join('')}</ul></section>` : ''; }).join('')}
+    ${groups.map((group) => {
+    const rows = view.rows.filter((r) => r.item.group === group);
+    const body = `<ul class="p-list">${rows.map(row).join('')}</ul>`;
+    if (!rows.length) return '';
+    return rows.every(extra) ? `<details><summary>${esc(group)} <span>${rows.length}</span></summary>${body}</details>` : `<section><h2>${esc(group)}</h2>${body}</section>`;
+  }).join('')}
     ${view.rows.length ? `<p class="p-note p-key">The seven boxes are the next seven days: <i class="on">Mo</i> the plan uses it and you have enough, <i class="no">Mo</i> you run short.${est ? ' “About” marks an estimate.' : ''}</p>` : ''}
     ${view.uncounted.length ? `<section><h2>Not counted yet</h2><p class="p-note">${esc(list(view.uncounted))}.</p></section>` : ''}
     ${view.recent.length ? `<section><h2>Latest updates</h2><ul class="p-log">${view.recent.slice(0, 8).map((e) => `<li><span>${shortDay(e.date)}</span>${esc(eventWords(e, items))}</li>`).join('')}</ul></section>` : ''}
