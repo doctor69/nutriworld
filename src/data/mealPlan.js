@@ -247,7 +247,7 @@ const recipeSource = [
   {
     id: 'cannoli-dip', name: 'Cannoli Dip', emoji: '🍓', type: 'Sweet', time: '10 min, plus chilling', color: '#EF476F',
     items: [['cannoliDip', 1]], servingNote: 'per ¼ cup · makes 6',
-    ingredients: ['1 cup ricotta', '¼ cup (2 oz) mascarpone', '2 oz cream cheese, softened', '2 tbsp monk fruit sweetener', '2 tbsp sugar-free caramel syrup'],
+    ingredients: ['1 cup ricotta', '¼ cup (2 oz) mascarpone', '2 oz cream cheese, softened', '2 tbsp monk fruit sweetener', '2 tbsp sugar-free caramel syrup (such as DaVinci)'],
     steps: [
       'Drain the ricotta in a cloth or fine strainer for 30 minutes, so the dip is thick.',
       "Grind the sweetener to a powder so it isn't gritty.",
@@ -511,7 +511,7 @@ export const shoppingList = [
       ['85% dark chocolate, 1 bar', 'Two days, plus a little for the mousse'],
       ['Unsweetened cocoa and monk fruit', 'For the sweets and yogurt'],
       ['Sugar-free vanilla instant pudding', '1 small box'],
-      ['Sugar-free caramel syrup', '2 tbsp, for the cannoli dip'],
+      ['Sugar-free caramel syrup', '2 tbsp, for the cannoli dip. DaVinci, for example, lists 0 calories for 2 tbsp'],
       ['Olive or avocado oil', 'About 5½ tbsp'],
       ['Spices', 'Cumin, coriander, turmeric, garam masala, chilli'],
       ['Mustard, dill pickles, hot sauce', 'Lots of flavour for few calories'],
