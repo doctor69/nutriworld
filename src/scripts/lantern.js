@@ -4,6 +4,7 @@ import { cleanPasscode } from './passcode.js';
 import { lockToCode, newLock, openLock, unseal } from './pantry/box.js';
 import { today } from './pantry/ledger.js';
 import { pantryHtml } from './pantry/view.js';
+import { wireTicks } from './pantry/ticks.js';
 
 const IDLE = 2 * 60 * 60 * 1000;
 const $ = (id) => document.getElementById(id);
@@ -63,7 +64,7 @@ async function openPantry(key) {
   if (!box) { tell('<p>Nothing has been counted yet.</p>'); return; }
   try { ledger = await unseal(mine, box); } catch { tell('<p>Your stock is being sealed again. Try again in a few minutes.</p>'); return; }
   let shown;
-  const draw = () => { if (shown !== today()) { shown = today(); shelf.innerHTML = pantryHtml(ledger, shown); } };
+  const draw = () => { if (shown !== today()) { shown = today(); shelf.innerHTML = pantryHtml(ledger, shown); wireTicks(shelf, shown); } };
   draw();
   setInterval(draw, 60000); // the day can change while the page is open
   document.addEventListener('visibilitychange', draw);

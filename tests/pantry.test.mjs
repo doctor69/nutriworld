@@ -11,6 +11,7 @@ import { FOOD_USE, ITEMS, BATCHES } from '../src/data/pantryItems.js';
 import { SLOTS, addDays, alreadyBought, amount, pantryOn, planWeek, today, usesOf, weekday } from '../src/scripts/pantry/ledger.js';
 import { codeToLock, lockToCode, newLock, openLock, seal, unseal } from '../src/scripts/pantry/box.js';
 import { pantryHtml } from '../src/scripts/pantry/view.js';
+import { keepTicks } from '../src/scripts/pantry/ticks.js';
 
 const week = planWeek(planItems);
 const book = (...events) => ({ v: 1, plans: [{ from: '2027-01-01', week }], items: {}, events });
@@ -142,6 +143,39 @@ test('only the page key opens the sealed stock, and the seal needs no secret', a
   assert.equal(big.data.length, box.data.length, 'the size gives nothing away');
 });
 
+const shopList = (ledger, date) => Object.fromEntries(pantryOn(ledger, date).shopping.map((s) => [s.name, s.rows]));
+const shops = { names: ['Corner', 'Market'], of: { eggs: 'Corner', tofu: 'Corner', milk: 'Corner', powder: 'Market' }, optional: { tofu: 'or not' } };
+
+test('the shopping list: 7 days ahead, by shop, with the least that covers it', () => {
+  const l = { ...book({ id: 1, date: MON, type: 'count', stock: { eggs: '6', powder: '2', tofu: '0', milk: '0', yogurt: '9', cheese: '40' }, eaten: [] }), shops };
+  const list = shopList(l, MON);
+  assert.deepEqual(list.Corner.map((r) => [r.id, r.need, r.short]), [['eggs', 6, addDays(MON, 3)], ['tofu', 150, addDays(MON, 6)]], 'optional comes last');
+  assert.deepEqual(list.Market.map((r) => [r.id, r.need]), [['powder', 6]]);
+  assert.ok(!Object.values(list).flat().some((r) => r.id === 'cheese' || r.id === 'milk'));
+  assert.ok(list.null.some((r) => r.id === 'almondMilk' && !r.counted), 'never counted, and no shop set');
+  assert.equal(shopList(l, addDays(MON, 1)).Corner[0].need, 9, 'it follows the days by itself');
+  const html = pantryHtml(l, MON);
+  assert.ok(html.indexOf('Corner list') < html.indexOf('>Market<') && html.includes('data-tick="eggs" data-entry="1"') && html.includes('Optional: or not'));
+});
+
+test('a dish running short asks for its ingredients, and what is on its way is not asked for', () => {
+  const count = { id: 1, date: MON, type: 'count', stock: { yogurt: '2', milk: '3', powder: '0' }, eaten: [] };
+  const l = { ...book(count, { id: 2, type: 'buy', store: 'Market', bought: MON, stock: { powder: '20' } }), shops };
+  const list = shopList(l, MON);
+  const milk = list.Corner.find((r) => r.id === 'milk');
+  assert.deepEqual([milk.need, milk.dishes, milk.direct], [5, ['yogurt'], false]);
+  assert.ok(!Object.values(list).flat().some((r) => r.id === 'yogurt' || r.id === 'powder'));
+  count.stock.yogurt = '9';
+  assert.ok(!shopList(l, MON).Corner.some((r) => r.id === 'milk'));
+});
+
+test('a tick goes once the item is restocked or recounted, or after a week', () => {
+  const saved = { eggs: { entry: 4, on: MON }, milk: { entry: 2, on: MON } };
+  assert.deepEqual(Object.keys(keepTicks(saved, [{ id: 'eggs', entry: 4 }, { id: 'milk', entry: 5 }, { id: 'oil', entry: 1 }], addDays(MON, 7))), ['eggs']);
+  assert.deepEqual(keepTicks(saved, [{ id: 'eggs', entry: 4 }], addDays(MON, 8)), {});
+  assert.deepEqual(keepTicks(null, [{ id: 'eggs', entry: 4 }], MON), {});
+});
+
 test('the page escapes what the ledger says', () => {
   const l = book({ date: MON, type: 'add', stock: { odd: '2' }, note: '<img src=x>' });
   l.items.odd = { name: '<b>Odd</b>', group: '<i>' };
@@ -168,4 +202,11 @@ test('the command tool: count, buy twice, arrive, undo', () => {
   assert.match(run('show', '--date', day), /Eggs: 21 eggs/);
   run('undo');
   assert.equal(events().length, 1);
+  const shopsFile = join(dir, 'shops.json');
+  writeFileSync(shopsFile, JSON.stringify({ labels: { a: 'Corner', b: 'Market' }, a: ['eggs'], b: { powder: { id: '1' } }, optional: { eggs: 'why' } }));
+  run('stores', shopsFile);
+  assert.deepEqual(JSON.parse(readFileSync(file, 'utf8')).shops, { names: ['Corner', 'Market'], of: { eggs: 'Corner', powder: 'Market' }, optional: { eggs: 'why' } });
+  assert.match(run('shop', '--date', day), /Corner:\n {2}Eggs/);
+  writeFileSync(shopsFile, JSON.stringify({ labels: { a: 'Corner', b: 'Market' }, a: ['eggs'], b: ['eggs'] }));
+  assert.throws(() => run('stores', shopsFile), /under both/);
 });
