@@ -40,6 +40,11 @@ const foods = {
   angelHair: { kcal: 12, protein: 0, carbs: 2.5, label: () => 'Shirataki angel hair, 1 pack' },
   edamame: { kcal: 140, protein: 13, carbs: 5, label: () => 'Dry-roasted edamame, ⅓ cup (30 g)' },
   nutBar: { kcal: 130, protein: 5, carbs: 2, label: () => 'Low-sugar caramel nut bar, 1' },
+  proteinChips: { kcal: 140, protein: 19, carbs: 5, label: () => 'Protein tortilla chips, 1 small bag (1.1 oz)' },
+  deliSlices: { kcal: 100, protein: 13, carbs: 3, label: () => 'Plant-based deli slices, 5' },
+  cucumber: { kcal: 10, protein: 0, carbs: 2, label: () => 'Cucumber or dill pickles, a handful' },
+  proteinCookie: { kcal: 100, protein: 5, carbs: 1, label: () => 'Strawberry protein cookie, 1' },
+  miniWafels: { kcal: 68, protein: 1, carbs: 6, label: () => 'Low-sugar mini caramel wafels, 2' },
   clusters: { kcal: 80, protein: 1.5, carbs: 6, label: () => 'Coconut clusters, ¼ cup' },
 };
 
@@ -305,65 +310,143 @@ const daySource = [
   ['Sunday', [first('Yogurt bowl, 2 eggs and avocado', [...yogurtBowl, ['egg', 2], ['butter', 1], ['avocado', 1]], 'yogurt-cereal-bowl'), shakeAvocado, dinner('Tofu and crumble bhurji, cheese toast', [...bhurji, ['cheese', 1]], 'tofu-bhurji'), pudding]],
 ];
 
-// One optional swap a day. It replaces the meal in `slot`; the plan's own totals
-// and the main shopping list leave it out.
+// Optional swaps: every day has one for the snack and one for the sweet, and most
+// have one more. Each replaces the meal in `slot`; the plan's own totals and the
+// main shopping list leave them out. `recipe` links to a recipe card.
 const alternates = {
-  Monday: {
-    slot: 'Dinner', name: 'Veggie bacon mushroom Swiss wraps',
-    items: [['tortilla', 2], ['crumbles', 2], ['mushrooms', 1], ['veggieBacon', 1], ['cheese', 1], ['oil', 0.5], ['avocado', 1]],
-    how: 'Crisp the bacon. Brown the crumbles and mushrooms in the oil, then fill the tortillas with them, the bacon, cheese and avocado.',
-  },
-  Tuesday: {
-    slot: 'Dinner', name: 'Angel hair with crumble tomato sauce',
-    items: [['angelHair', 1], ['crumbles', 2], ['tomato', 1], ['ricotta', 2], ['cheese', 1], ['oil', 1]],
-    how: 'Rinse the angel hair and dry-fry it for 2 minutes. Brown the crumbles in the oil with garlic, add the tomato sauce, and top with the ricotta and cheese.',
-  },
-  Wednesday: {
-    slot: 'Snack', name: 'Chocolate protein shake and roasted edamame',
-    items: [['shake', 1], ['edamame', 1]],
-    how: 'Edamame takes the place of the avocado. Measure it into a bowl.',
-  },
-  Thursday: {
-    slot: 'Sweet', name: 'Caramel nut bar',
-    items: [['nutBar', 1]],
-    how: "This is the day's one sweet. A protein cookie of about 100 kcal works too. Check the label for gelatin or collagen, which are not vegetarian.",
-  },
-  Friday: {
-    slot: 'Dinner', name: 'Crumble tacos in zero net carb tortillas',
-    items: [...tacoBowl, ['tortilla', 2]],
-    how: 'Make the taco filling as usual and use the tortillas in place of the egg white wraps.',
-  },
-  Saturday: {
-    slot: 'Dinner', name: 'Angel hair with paneer and mushrooms',
-    items: [['angelHair', 1], ['paneer', 2], ['mushrooms', 1], ['spinach', 2], ['oil', 1], ['cheese', 1], ['avocado', 1]],
-    how: 'Rinse the angel hair and dry-fry it for 2 minutes. Fry the paneer and mushrooms in the oil with garlic and chilli, wilt the spinach, then toss it all together. Cheese on top, avocado on the side.',
-  },
-  Sunday: {
-    slot: 'First meal', name: 'Yogurt bowl with coconut clusters, 2 eggs and avocado',
-    items: [['yogurt', 1], ['cereal', 1], ['peanutButter', 1], ['clusters', 1], ['egg', 2], ['butter', 1], ['avocado', 1]],
-    how: 'Clusters take the place of the nuts in the bowl. Keep to ¼ cup, because the carbs add up quickly.',
-  },
+  Monday: [
+    {
+      slot: 'Dinner', name: 'Veggie bacon mushroom Swiss wraps',
+      items: [['tortilla', 2], ['crumbles', 2], ['mushrooms', 1], ['veggieBacon', 1], ['cheese', 1], ['oil', 0.5], ['avocado', 1]],
+      how: 'Crisp the bacon. Brown the crumbles and mushrooms in the oil, then fill the tortillas with them, the bacon, cheese and avocado.',
+    },
+    {
+      slot: 'Snack', name: 'Chocolate protein shake and protein chips',
+      items: [['shake', 1], ['proteinChips', 1]],
+      how: "A crunchy, salty snack in place of the avocado. Stop at one small bag.",
+    },
+    {
+      slot: 'Sweet', name: 'Sugar-free pudding', recipe: 'sugar-free-pudding',
+      items: [['pudding', 1]],
+      how: "Spoon it into ⅓ cup portions when you make it, because it is hard to judge from the bowl.",
+    },
+  ],
+  Tuesday: [
+    {
+      slot: 'Dinner', name: 'Angel hair with crumble tomato sauce',
+      items: [['angelHair', 1], ['crumbles', 2], ['tomato', 1], ['ricotta', 2], ['cheese', 1], ['oil', 1]],
+      how: 'Rinse the angel hair and dry-fry it for 2 minutes. Brown the crumbles in the oil with garlic, add the tomato sauce, and top with the ricotta and cheese.',
+    },
+    {
+      slot: 'Snack', name: 'Chocolate protein shake and 2 boiled eggs',
+      items: [['shake', 1], ['egg', 2]],
+      how: "Eggs in place of the avocado. Boil them ahead and add salt, pepper or hot sauce.",
+    },
+    {
+      slot: 'Sweet', name: '2 mini caramel wafels',
+      items: [['miniWafels', 1]],
+      how: "Take out two and put the pack away.",
+    },
+  ],
+  Wednesday: [
+    {
+      slot: 'Snack', name: 'Chocolate protein shake and roasted edamame',
+      items: [['shake', 1], ['edamame', 1]],
+      how: 'Edamame takes the place of the avocado. Measure it into a bowl.',
+    },
+    {
+      slot: 'Sweet', name: 'Caramel nut bar',
+      items: [['nutBar', 1]],
+      how: "Check the label for gelatin or collagen, which are not vegetarian.",
+    },
+  ],
+  Thursday: [
+    {
+      slot: 'Sweet', name: 'Caramel nut bar',
+      items: [['nutBar', 1]],
+      how: "This is the day's one sweet. A protein cookie of about 100 kcal works too. Check the label for gelatin or collagen, which are not vegetarian.",
+    },
+    {
+      slot: 'Snack', name: 'Chocolate protein shake and deli snack plate',
+      items: [['shake', 1], ['deliSlices', 1], ['cheese', 1], ['cucumber', 1]],
+      how: "The plate takes the place of the nuts. For a lighter one, skip the cheese and dip the slices in mustard.",
+    },
+  ],
+  Friday: [
+    {
+      slot: 'Dinner', name: 'Crumble tacos in zero net carb tortillas',
+      items: [...tacoBowl, ['tortilla', 2]],
+      how: 'Make the taco filling as usual and use the tortillas in place of the egg white wraps.',
+    },
+    {
+      slot: 'Snack', name: 'Chocolate protein shake and roasted edamame',
+      items: [['shake', 1], ['edamame', 1]],
+      how: "Edamame takes the place of the avocado. Measure it into a bowl.",
+    },
+    {
+      slot: 'Sweet', name: 'Frozen yogurt bark', recipe: 'yogurt-bark',
+      items: [['yogurtBark', 1]],
+      how: "It has more protein than the mousse, but more carbs too. Freeze it 2 hours ahead.",
+    },
+  ],
+  Saturday: [
+    {
+      slot: 'Dinner', name: 'Angel hair with paneer and mushrooms',
+      items: [['angelHair', 1], ['paneer', 2], ['mushrooms', 1], ['spinach', 2], ['oil', 1], ['cheese', 1], ['avocado', 1]],
+      how: 'Rinse the angel hair and dry-fry it for 2 minutes. Fry the paneer and mushrooms in the oil with garlic and chilli, wilt the spinach, then toss it all together. Cheese on top, avocado on the side.',
+    },
+    {
+      slot: 'Snack', name: 'Chocolate protein shake and deli snack plate',
+      items: [['shake', 1], ['deliSlices', 1], ['cheese', 1], ['cucumber', 1]],
+      how: "The plate takes the place of the nuts. Dill pickles make it saltier, cucumber keeps it fresh.",
+    },
+    {
+      slot: 'Sweet', name: 'Strawberry protein cookie',
+      items: [['proteinCookie', 1]],
+      how: "One cookie is the sweet for the day. Check the label for gelatin or collagen.",
+    },
+  ],
+  Sunday: [
+    {
+      slot: 'First meal', name: 'Yogurt bowl with coconut clusters, 2 eggs and avocado',
+      items: [['yogurt', 1], ['cereal', 1], ['peanutButter', 1], ['clusters', 1], ['egg', 2], ['butter', 1], ['avocado', 1]],
+      how: 'Clusters take the place of the nuts in the bowl. Keep to ¼ cup, because the carbs add up quickly.',
+    },
+    {
+      slot: 'Snack', name: 'Chocolate protein shake and protein chips',
+      items: [['shake', 1], ['proteinChips', 1]],
+      how: "Chips in place of the avocado, for a day you want something salty.",
+    },
+    {
+      slot: 'Sweet', name: 'Cannoli dip', recipe: 'cannoli-dip',
+      items: [['cannoliDip', 1]],
+      how: "Measure ¼ cup into a small bowl.",
+    },
+  ],
 };
 
-const alternateFor = (day, meals) => {
-  const { items, ...alt } = alternates[day];
-  const replaced = meals.find(m => m.slot === alt.slot);
-  if (!replaced) throw new Error(`${day} has no ${alt.slot} for its alternate to replace`);
-  return {
-    ...alt,
-    replaces: replaced.name,
-    foods: labels(items),
-    nutrition: rounded(total(items)),
-    dayNutrition: rounded(total(meals.flatMap(m => (m === replaced ? items : m.items)))),
-  };
-};
+const alternatesFor = (day, meals) =>
+  alternates[day]
+    .map(({ items, ...alt }) => {
+      const at = meals.findIndex(m => m.slot === alt.slot);
+      if (at < 0) throw new Error(`${day} has no ${alt.slot} for its alternate to replace`);
+      return {
+        ...alt,
+        at,
+        replaces: meals[at].name,
+        foods: labels(items),
+        nutrition: rounded(total(items)),
+        dayNutrition: rounded(total(meals.flatMap((m, i) => (i === at ? items : m.items)))),
+      };
+    })
+    .sort((a, b) => a.at - b.at);
 
 export const planDays = daySource.map(([name, meals]) => ({
   id: name.toLowerCase(),
   name,
   meals: meals.map(({ items, ...m }) => ({ ...m, foods: labels(items), nutrition: rounded(total(items)) })),
   nutrition: rounded(total(meals.flatMap(m => m.items))),
-  alternate: alternateFor(name, meals),
+  alternates: alternatesFor(name, meals),
 }));
 
 const range = key => {
@@ -440,10 +523,18 @@ export const shoppingList = [
       ['Zero net carb tortillas', '4, for Monday and Friday'],
       ['Shirataki angel hair', '2 packs, for Tuesday and Saturday'],
       ['More veggie crumbles', '4 half-cups, for Monday and Tuesday'],
-      ['Dry-roasted edamame', '⅓ cup, for Wednesday'],
-      ['Low-sugar caramel nut bar', '1, for Thursday'],
+      ['Protein tortilla chips', '2 small bags, for Monday and Sunday'],
+      ['Dry-roasted edamame', '⅔ cup, for Wednesday and Friday'],
+      ['Plant-based deli slices', '10, for Thursday and Saturday'],
+      ['Cucumber', 'For the snack plates, or use the dill pickles'],
+      ['More eggs', '2, for Tuesday'],
+      ['More cheese', '3 oz of Gruyère or Swiss, for Tuesday, Thursday and Saturday'],
+      ['More spinach', '2 big handfuls, for Saturday'],
+      ['Berries', '¼ cup, for the yogurt bark on Friday. It also takes ½ cup of yogurt and a few pumpkin seeds'],
+      ['Low-sugar mini caramel wafels', '2, for Tuesday'],
+      ['Low-sugar caramel nut bars', '2, for Wednesday and Thursday'],
+      ['Strawberry protein cookie', '1, for Saturday'],
       ['Coconut clusters', '¼ cup, for Sunday'],
-      ['More cheese and spinach', '1 oz of Gruyère or Swiss for Tuesday, 2 big handfuls of spinach for Saturday'],
     ],
   },
 ];
