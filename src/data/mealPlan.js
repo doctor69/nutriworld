@@ -46,6 +46,9 @@ const foods = {
   proteinCookie: { kcal: 100, protein: 5, carbs: 1, label: () => 'Strawberry protein cookie, 1' },
   miniWafels: { kcal: 68, protein: 1, carbs: 6, label: () => 'Low-sugar mini caramel wafels, 2' },
   clusters: { kcal: 80, protein: 2, carbs: 2.5, label: () => 'Coconut clusters, ¼ cup' },
+  spirit: { kcal: 97, protein: 0, carbs: 0, label: () => 'Whiskey or another plain 80-proof spirit, 1.5 oz, with soda water' },
+  dryWine: { kcal: 123, protein: 0, carbs: 4, label: () => 'Dry red or white wine, 5 oz' },
+  stout: { kcal: 126, protein: 1, carbs: 10, label: () => 'Light stout (such as Guinness Draught), 12 oz' },
 };
 
 const total = items =>
@@ -313,6 +316,9 @@ const daySource = [
 // Optional swaps: every day has one for the snack and one for the sweet, and most
 // have one more. Each replaces the meal in `slot`; the plan's own totals and the
 // main shopping list leave them out. `recipe` links to a recipe card.
+// Saturday's sweet can also be one drink. Keep the cookie ahead of the drinks:
+// the pantry's swap command takes the first alternate for a slot.
+const oneDrink = 'Choose one drink, have it with dinner and not on an empty stomach, and keep to one or two a week, because alcohol slows fat loss and muscle recovery. Skip it if you are under 21, pregnant, driving later or taking medicine that does not mix with alcohol.';
 const alternates = {
   Monday: [
     {
@@ -404,6 +410,21 @@ const alternates = {
       slot: 'Sweet', name: 'Strawberry protein cookie',
       items: [['proteinCookie', 1]],
       how: "One cookie is the sweet for the day. Check the label for gelatin or collagen.",
+    },
+    {
+      slot: 'Sweet', name: 'Optional drink: whiskey and soda water',
+      items: [['spirit', 1]],
+      how: `The lowest in carbs, as long as the mixer is soda water and not juice, tonic or regular soda. ${oneDrink}`,
+    },
+    {
+      slot: 'Sweet', name: 'Optional drink: a glass of dry wine',
+      items: [['dryWine', 1]],
+      how: `Measure the 5 oz once, because most glasses hold more. Strict vegetarians should check the maker, since some wines are cleared with gelatin or fish products. ${oneDrink}`,
+    },
+    {
+      slot: 'Sweet', name: 'Optional drink: a light stout',
+      items: [['stout', 1]],
+      how: `Stronger stouts can have about double the calories and carbs. ${oneDrink}`,
     },
   ],
   Sunday: [
@@ -541,6 +562,7 @@ export const shoppingList = [
       ['Low-sugar mini caramel wafels', '2, for Tuesday'],
       ['Low-sugar caramel nut bars', '2, for Wednesday and Thursday'],
       ['Strawberry protein cookie', '1, for Saturday'],
+      ['One drink, if you want it', '1.5 oz plain spirit with soda water, 5 oz dry wine or a 12 oz light stout, for Saturday'],
       ['Coconut clusters', '¼ cup, for Sunday'],
     ],
   },
