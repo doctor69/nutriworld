@@ -76,6 +76,7 @@ export const FOOD_USE = {
   yogurtBark: { yogurt: 2 / 3, berries: 1, nuts: 7 }, chocolate: { darkChocolate: 14 }, tortilla: { tortillas: 1 },
   angelHair: { angelHair: 1 }, edamame: { edamame: 30 }, nutBar: { nutBar: 1 }, proteinChips: { chips: 1 },
   deliSlices: { deli: 5 }, cucumber: null, proteinCookie: { cookies: 1 }, miniWafels: { wafels: 2 }, clusters: { clusters: 14 },
+  spirit: null, dryWine: null, stout: null,
 };
 
 // Making a batch takes `uses` off the shelf and adds `makes` servings.
