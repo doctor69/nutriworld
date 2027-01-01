@@ -1,0 +1,38 @@
+/* The pantry, inside the login page. Same dusk colours as its sign-in screen. */
+.pantry { flex: 1; overflow-y: auto; background: #FBFCFE; color: #26304D; font: 17px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.pantry ul { list-style: none; margin: 0; padding: 0; }
+.pantry p { margin: 0; }
+.p-empty { max-width: 34em; margin: 0 auto !important; padding: 48px 20px; }
+
+.p-top { background: linear-gradient(180deg, #3B3F6E, #6A5B90); color: #FFF7F4; padding: 24px 20px 28px; }
+.p-top > div, .p-body { max-width: 760px; margin: 0 auto; }
+.p-top h1 { font: italic 400 clamp(2.1rem, 8vw, 3rem)/1.08 'Bodoni Moda', Didot, Georgia, serif; margin: 4px 0 0; }
+.p-soon { margin-top: 18px !important; }
+.p-soon li, .p-list li { padding: 11px 0; }
+.p-soon div, .p-list div { display: flex; gap: 14px; align-items: baseline; }
+.p-soon b, .p-list b { flex: 1; }
+.p-soon li { border-top: 1px solid rgba(255, 247, 244, .28); }
+.p-soon b { font-size: 1.1rem; }
+.p-left { flex: none; max-width: 60%; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.p-soon p, .p-list p { font-size: .95rem; }
+.p-soon p { color: #FFE3A3; }
+
+.p-body { padding: 8px 20px 48px; }
+.p-body section { margin-top: 28px; }
+.p-body h2 { font-size: 1.25rem; line-height: 1.2; margin: 0 0 6px; color: #3B3F6E; }
+.p-note { color: #4B5573; font-size: .95rem; }
+.p-meals li { display: grid; grid-template-columns: 6em minmax(0, 1fr) auto; gap: 0 10px; padding: 8px 0; border-top: 1px solid #DDE2EE; }
+.p-meals { margin-top: 8px !important; }
+.p-meals span, .p-log span { color: #4B5573; font-size: .95rem; }
+.p-meals b { font-weight: 600; }
+.p-meals em { font-style: normal; font-size: .9rem; color: #1F5E66; font-weight: 700; }
+.p-list li { border-top: 1px solid #DDE2EE; }
+.p-list p { color: #4B5573; }
+.p-list .out .p-left, .p-list .soon .p-left, .p-list .out p, .p-list .soon p { color: #B02A42; }
+.p-week { display: flex; gap: 3px; margin-top: 5px; }
+.p-week i, .p-key i { display: inline-block; width: 22px; height: 20px; border-radius: 5px; background: #E9ECF4; color: #6A7391; font: 600 11px/20px system-ui, sans-serif; text-align: center; }
+.p-week i.on, .p-key i.on { background: #1F5E66; color: #fff; }
+.p-week i.no, .p-key i.no { background: #C8374F; color: #fff; }
+.p-key { margin-top: 20px !important; }
+.p-log li { padding: 8px 0; border-top: 1px solid #DDE2EE; }
+.p-log span { display: block; }
