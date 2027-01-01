@@ -449,6 +449,13 @@ export const planDays = daySource.map(([name, meals]) => ({
   alternates: alternatesFor(name, meals),
 }));
 
+// The same meals as [food key, quantity] pairs, for counting down the pantry.
+export const planItems = daySource.map(([name, meals]) => ({
+  name,
+  meals: meals.map(({ slot, name, items }) => ({ slot, name, items })),
+  alternates: alternates[name].map(({ slot, name, items }) => ({ slot, name, items })),
+}));
+
 const range = key => {
   const values = planDays.map(d => d.nutrition[key]);
   return { min: Math.min(...values), max: Math.max(...values) };

@@ -4,17 +4,24 @@
 //
 //   Set or change the passcode:  LANTERN_PASSCODE='...' node scripts/lock.mjs passcode <key file>
 //   Encrypt a new page version:  node scripts/lock.mjs page <html file> <key file>
+//   Make the pantry's lock once: node scripts/lock.mjs pantry <key file>
 //
 // The page is encrypted with a random key. The passcode only unlocks that key, so
 // new page versions do not need the passcode. "passcode" also makes a new random
 // key, so run "page" right after it. Old versions stay readable in git history to
 // anyone who has the old passcode.
+//
+// The pantry lock (public/pantry-key.json) is a public key, which lets
+// scripts/pantry.mjs seal the stock without this key file, and its private half,
+// locked with the page's key. After a passcode change, make it again and then
+// seal the pantry again.
 import { webcrypto as wc, randomBytes } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { relative, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { cleanPasscode } from '../src/scripts/passcode.js';
+import { newLock, openLock } from '../src/scripts/pantry/box.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const out = resolve(root, 'public/lantern.json');
@@ -49,7 +56,17 @@ if (mode === 'passcode' && a) {
   const pageKey = await wc.subtle.importKey('raw', Buffer.from(raw, 'base64'), 'AES-GCM', false, ['encrypt']);
   writeFileSync(out, JSON.stringify({ key, page: await seal(pageKey, gzipSync(html)) }));
   console.log(`Encrypted ${html.length} bytes into public/lantern.json`);
+} else if (mode === 'pantry' && a) {
+  const { raw } = JSON.parse(readFileSync(outside(a), 'utf8'));
+  const pageKey = await wc.subtle.importKey('raw', Buffer.from(raw, 'base64'), 'AES-GCM', false, ['encrypt', 'decrypt']);
+  const lockFile = resolve(root, 'public/pantry-key.json');
+  const works = existsSync(lockFile) && await openLock(JSON.parse(readFileSync(lockFile, 'utf8')), pageKey).then(() => true, () => false);
+  if (works) console.log('public/pantry-key.json already works with this key. Nothing changed.');
+  else {
+    writeFileSync(lockFile, JSON.stringify(await newLock(pageKey)));
+    console.log('New lock in public/pantry-key.json. Seal the pantry again with it.');
+  }
 } else {
-  console.error('Usage: lock.mjs passcode <key file> | lock.mjs page <html file> <key file>');
+  console.error('Usage: lock.mjs passcode <key file> | lock.mjs page <html file> <key file> | lock.mjs pantry <key file>');
   process.exit(1);
 }
