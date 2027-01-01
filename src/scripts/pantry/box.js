@@ -25,6 +25,15 @@ export async function newLock(pageKey) {
   return { v: 1, pub: toB64(await subtle.exportKey('raw', pair.publicKey)), iv: toB64(iv), data: toB64(data) };
 }
 
+// A lock as one line of text, for copying out of the login page. Safe to share.
+export const lockToCode = (lock) => ['pantry1', lock.pub, lock.iv, lock.data].join('.');
+export function codeToLock(code) {
+  const [kind, pub, iv, data, ...more] = code.replace(/\s+/g, '').split('.');
+  const size = (s) => { try { return fromB64(s ?? '').length; } catch { return 0; } };
+  if (kind !== 'pantry1' || more.length || size(pub) !== 65 || size(iv) !== 12 || size(data) < 100) throw new Error('That is not a whole pantry code. Copy it again.');
+  return { v: 1, pub, iv, data };
+}
+
 // The private key out of a lock. Throws if `pageKey` is not the one that made it.
 export async function openLock(lock, pageKey) {
   const pkcs8 = await subtle.decrypt({ name: 'AES-GCM', iv: fromB64(lock.iv) }, pageKey, fromB64(lock.data));

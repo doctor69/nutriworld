@@ -16,6 +16,7 @@
 //   (--counted yes|no: whether a same-day count already included what came in)
 //   undo                               drops the newest entry
 //   show                               prints the stock for that day
+//   lock <code>                        saves the code from the page's set-up as public/pantry-key.json
 //   seal                               writes public/pantry.json
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
@@ -25,7 +26,7 @@ import { planItems } from '../src/data/mealPlan.js';
 import { BATCHES } from '../src/data/pantryItems.js';
 import { SLOTS, addDays, alreadyBought, amount, isDate, itemsOf, pantryOn, planWeek, today, usesOf, weekday } from '../src/scripts/pantry/ledger.js';
 import { left, lasts } from '../src/scripts/pantry/words.js';
-import { seal } from '../src/scripts/pantry/box.js';
+import { codeToLock, seal } from '../src/scripts/pantry/box.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const { values: opt, positionals: [file, command, ...rest] } = parseArgs({
@@ -66,6 +67,7 @@ if (JSON.stringify(ledger.plans.at(-1)?.week) !== JSON.stringify(week)) {
   ledger.plans = [...ledger.plans.filter((p) => p.from !== from), { from, week }];
 }
 
+const lockFile = resolve(root, 'public/pantry-key.json');
 const commands = {
   count() {
     past();
@@ -138,10 +140,13 @@ const commands = {
     if (view.coming.length) console.log('On the way:', view.coming.map((e) => `${e.store} ${e.bought}`).join('; '));
     if (view.uncounted.length) console.log('Not counted yet:', view.uncounted.join(', '));
   },
+  lock() {
+    writeFileSync(lockFile, JSON.stringify(codeToLock(rest.join(''))));
+    console.log('Saved public/pantry-key.json. Now seal.');
+  },
   async seal() {
-    const lock = resolve(root, 'public/pantry-key.json');
-    if (!existsSync(lock)) fail('public/pantry-key.json is missing. Make it once with: node scripts/lock.mjs pantry <key file>');
-    writeFileSync(resolve(root, 'public/pantry.json'), JSON.stringify(await seal(JSON.parse(readFileSync(lock, 'utf8')).pub, ledger)));
+    if (!existsSync(lockFile)) fail('public/pantry-key.json is missing. Make it on the login page (Pantry, Make the code) and save it with the lock command.');
+    writeFileSync(resolve(root, 'public/pantry.json'), JSON.stringify(await seal(JSON.parse(readFileSync(lockFile, 'utf8')).pub, ledger)));
     console.log('Sealed into public/pantry.json. It goes live with the next publish.');
   },
 };

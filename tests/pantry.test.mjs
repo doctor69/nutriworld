@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { planItems } from '../src/data/mealPlan.js';
 import { FOOD_USE, ITEMS, BATCHES } from '../src/data/pantryItems.js';
 import { SLOTS, addDays, alreadyBought, amount, pantryOn, planWeek, today, usesOf, weekday } from '../src/scripts/pantry/ledger.js';
-import { newLock, openLock, seal, unseal } from '../src/scripts/pantry/box.js';
+import { codeToLock, lockToCode, newLock, openLock, seal, unseal } from '../src/scripts/pantry/box.js';
 import { pantryHtml } from '../src/scripts/pantry/view.js';
 
 const week = planWeek(planItems);
@@ -135,6 +135,9 @@ test('only the page key opens the sealed stock, and the seal needs no secret', a
   assert.deepEqual(await unseal(await openLock(lock, key), box), { eggs: 'forty-one' });
   await assert.rejects(openLock(lock, await make()));
   assert.ok(!Buffer.from(box.data, 'base64').includes('forty'));
+  const code = lockToCode(lock);
+  assert.deepEqual(codeToLock(` ${code.slice(0, 90)}\n${code.slice(90)} `), lock, 'survives being wrapped when pasted');
+  assert.throws(() => codeToLock(code.slice(0, 120)));
   const big = await seal(lock.pub, { eggs: 'x'.repeat(900) });
   assert.equal(big.data.length, box.data.length, 'the size gives nothing away');
 });

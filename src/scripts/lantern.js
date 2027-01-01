@@ -1,7 +1,7 @@
 // The login page. Everything happens in the browser: the passcode unlocks the
 // encrypted file and is never sent or stored. Reloading or signing out locks it.
 import { cleanPasscode } from './passcode.js';
-import { openLock, unseal } from './pantry/box.js';
+import { lockToCode, newLock, openLock, unseal } from './pantry/box.js';
 import { today } from './pantry/ledger.js';
 import { pantryHtml } from './pantry/view.js';
 
@@ -17,7 +17,7 @@ async function unlock(passcode, file) {
     base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
   let raw;
   try { raw = await open(wrap, file.key); } catch { return null; } // wrong passcode
-  const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
   const zipped = new Blob([await open(key, file.page)]).stream();
   return { key, html: await new Response(zipped.pipeThrough(new DecompressionStream('gzip'))).text() };
 }
@@ -30,16 +30,38 @@ async function getJson(url) {
   if (!res.ok) throw new Error(res.status);
   return res.json();
 }
+const tell = (html) => { shelf.innerHTML = `<div class="p-empty">${html}</div>`; };
+
+// Makes the pantry's lock here, in the browser. The code it shows holds the public
+// key and a locked private key, so it is safe to send. The page's key stays here.
+function offerSetUp(key, why) {
+  tell(`<h1>Set up your pantry</h1><p>${why}</p><p>Tap the button, then copy the code and send it to Claude. The code is safe to share, and it doesn't hold your passcode.</p>
+    <button id="p-make" type="button">Make the code</button>
+    <div id="p-made" hidden><label for="p-code">Your code</label><textarea id="p-code" rows="6" readonly></textarea><button id="p-copy" type="button">Copy the code</button><p id="p-say" role="status"></p></div>`);
+  $('p-make').addEventListener('click', async () => {
+    $('p-make').disabled = true;
+    $('p-code').value = lockToCode(await newLock(key));
+    $('p-make').hidden = true;
+    $('p-made').hidden = false;
+  });
+  $('p-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('p-code').value); $('p-say').textContent = 'Copied. Now paste it to Claude.'; } catch {
+      $('p-code').select();
+      $('p-say').textContent = 'Press and hold the code to copy it.';
+    }
+  });
+}
+
 async function openPantry(key) {
-  let ledger;
-  try {
-    const [lockFile, box] = await Promise.all([getJson(shelf.dataset.key), getJson(shelf.dataset.file)]);
-    if (!lockFile || !box) { shelf.innerHTML = '<p class="p-empty">Nothing has been counted yet. Send a photo or a weight and it will show up here.</p>'; return; }
-    ledger = await unseal(await openLock(lockFile, key), box);
-  } catch {
-    shelf.innerHTML = '<p class="p-empty">The pantry could not be opened. Sign out and try again. If you changed your passcode, the pantry has to be sealed again.</p>';
+  let lockFile, box, mine, ledger;
+  try { [lockFile, box] = await Promise.all([getJson(shelf.dataset.key), getJson(shelf.dataset.file)]); } catch {
+    tell('<p>The pantry could not be loaded. Check your connection, sign out and try again.</p>');
     return;
   }
+  if (!lockFile) { offerSetUp(key, 'This is done once.'); return; }
+  try { mine = await openLock(lockFile, key); } catch { offerSetUp(key, 'Your passcode has changed, so the pantry needs a new code.'); return; }
+  if (!box) { tell('<p>Nothing has been counted yet.</p>'); return; }
+  try { ledger = await unseal(mine, box); } catch { tell('<p>Your stock is being sealed again. Try again in a few minutes.</p>'); return; }
   let shown;
   const draw = () => { if (shown !== today()) { shown = today(); shelf.innerHTML = pantryHtml(ledger, shown); } };
   draw();
