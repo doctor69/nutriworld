@@ -45,7 +45,7 @@ const foods = {
   cucumber: { kcal: 10, protein: 0, carbs: 2, label: () => 'Cucumber or dill pickles, a handful' },
   proteinCookie: { kcal: 100, protein: 5, carbs: 1, label: () => 'Strawberry protein cookie, 1' },
   miniWafels: { kcal: 68, protein: 1, carbs: 6, label: () => 'Low-sugar mini caramel wafels, 2' },
-  clusters: { kcal: 80, protein: 1.5, carbs: 6, label: () => 'Coconut clusters, ¼ cup' },
+  clusters: { kcal: 80, protein: 2, carbs: 2.5, label: () => 'Coconut clusters, ¼ cup' },
 };
 
 const total = items =>
@@ -410,7 +410,7 @@ const alternates = {
     {
       slot: 'First meal', name: 'Yogurt bowl with coconut clusters, 2 eggs and avocado',
       items: [['yogurt', 1], ['cereal', 1], ['peanutButter', 1], ['clusters', 1], ['egg', 2], ['butter', 1], ['avocado', 1]],
-      how: 'Clusters take the place of the nuts in the bowl. Keep to ¼ cup, because the carbs add up quickly.',
+      how: 'Clusters take the place of the nuts in the bowl. Keep to ¼ cup, because ½ cup is already about 160 kcal.',
     },
     {
       slot: 'Snack', name: 'Chocolate protein shake and protein chips',
