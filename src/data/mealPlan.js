@@ -8,7 +8,7 @@ const foods = {
   cereal: { kcal: 140, protein: 13, carbs: 5, label: () => 'High-protein cocoa cereal (such as Magic Spoon), 1 cup' },
   peanutButter: { kcal: 95, protein: 4, carbs: 2, label: q => `Peanut butter, ${q} level tbsp` },
   nuts: { kcal: 85, protein: 3, carbs: 2, label: q => (q === 2 ? 'Nuts or pumpkin seeds, 1 oz (small handful)' : 'Nuts or pumpkin seeds, ½ oz (small palmful)') },
-  shake: { kcal: 150, protein: 25, carbs: 3, label: () => 'Chocolate protein powder, 1 scoop, in 1 cup unsweetened almond milk' },
+  shake: { kcal: 180, protein: 30, carbs: 3, label: () => 'Chocolate protein powder, 1 scoop (40 g), in 1 cup unsweetened almond milk' },
   avocado: { kcal: 120, protein: 1.5, carbs: 2, label: () => 'Avocado, half' },
   meatballs: { kcal: 70, protein: 4, carbs: 2, label: q => `Plant-based meatballs (such as Impossible), ${q}` },
   patty: { kcal: 240, protein: 19, carbs: 6, label: () => 'Plant-based burger patty (such as Impossible), 1' },
@@ -489,7 +489,7 @@ export const shoppingList = [
   {
     title: 'Protein', emoji: '💪',
     items: [
-      ['Chocolate protein powder', '7 scoops. Look for 20–25 g protein and under 3 g carbs a scoop'],
+      ['Chocolate protein powder', '7 scoops. Look for 25–30 g protein and no more than 3 g carbs a scoop'],
       ['Eggs, 1 dozen', 'All 12 are used'],
       ['Veggie crumbles', '5 half-cups'],
       ['Plant-based meatballs', '12'],
