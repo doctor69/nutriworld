@@ -35,9 +35,16 @@ export function codeToLock(code) {
 }
 
 // The private key out of a lock. Throws if `pageKey` is not the one that made it.
-export async function openLock(lock, pageKey) {
-  const pkcs8 = await subtle.decrypt({ name: 'AES-GCM', iv: fromB64(lock.iv) }, pageKey, fromB64(lock.data));
-  return subtle.importKey('pkcs8', pkcs8, CURVE, false, ['deriveBits']);
+const openPrivate = async (lock, pageKey, algorithm, use) => subtle.importKey('pkcs8',
+  await subtle.decrypt({ name: 'AES-GCM', iv: fromB64(lock.iv) }, pageKey, fromB64(lock.data)), algorithm, false, [use]);
+export const openLock = (lock, pageKey) => openPrivate(lock, pageKey, CURVE, 'deriveBits');
+
+// Signs with that same key. The pantry's server knows the public half, so a signature
+// shows that the page is unlocked, and nothing secret is sent.
+const SIGN = { name: 'ECDSA', namedCurve: 'P-256', hash: 'SHA-256' };
+export async function openSigner(lock, pageKey) {
+  const key = await openPrivate(lock, pageKey, SIGN, 'sign');
+  return async (text) => toB64(await subtle.sign(SIGN, key, new TextEncoder().encode(text)));
 }
 
 export async function seal(pub, value) {

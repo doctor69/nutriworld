@@ -1,30 +1,36 @@
-// The login page. Everything happens in the browser: the passcode unlocks the
-// encrypted file and is never sent or stored. Reloading or signing out locks it.
+// The login page. Everything happens in the browser: the passcode or a passkey unlocks
+// the encrypted file, and neither is sent or stored. Reloading or signing out locks it.
 import { cleanPasscode } from './passcode.js';
 import { lockToCode, newLock, openLock, unseal } from './pantry/box.js';
 import { today } from './pantry/ledger.js';
 import { getJson, readLive, readStock } from './pantry/live.js';
 import { pantryHtml } from './pantry/view.js';
 import { wireTicks } from './pantry/ticks.js';
+import { ask, canUse, loadKeys, unlockWith } from './passkeys.js';
+import { openKeys } from './passkeys-view.js';
 
 const IDLE = 2 * 60 * 60 * 1000;
 const $ = (id) => document.getElementById(id);
 const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const open = (key, box) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(box.iv) }, key, bytes(box.data));
 
+// The page's key, as bytes, out of the copy that the passcode locks. Null for a wrong passcode.
 async function unlock(passcode, file) {
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(cleanPasscode(passcode)), 'PBKDF2', false, ['deriveKey']);
   const wrap = await crypto.subtle.deriveKey(
     { name: 'PBKDF2', hash: 'SHA-256', salt: bytes(file.key.salt), iterations: file.key.rounds },
     base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-  let raw;
-  try { raw = await open(wrap, file.key); } catch { return null; } // wrong passcode
+  try { return new Uint8Array(await open(wrap, file.key)); } catch { return null; }
+}
+
+async function openPage(raw, file) {
   const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
   const zipped = new Blob([await open(key, file.page)]).stream();
-  return { key, html: await new Response(zipped.pipeThrough(new DecompressionStream('gzip'))).text() };
+  return { key, raw, html: await new Response(zipped.pipeThrough(new DecompressionStream('gzip'))).text() };
 }
 
 const shelf = $('pantry');
+const keysPanel = $('keys');
 const tell = (html) => { shelf.innerHTML = `<div class="p-empty">${html}</div>`; };
 
 // Makes the pantry's lock here, in the browser. The code it shows holds the public
@@ -47,10 +53,10 @@ function offerSetUp(key, why) {
   });
 }
 
-async function openPantry(key) {
+async function openPantry(key, lockLoad) {
   let lockFile, mine, stock;
   const noLoad = () => tell('<p>The pantry could not be loaded. Check your connection, sign out and try again.</p>');
-  try { lockFile = await getJson(shelf.dataset.key); } catch { noLoad(); return; }
+  try { lockFile = await lockLoad; } catch { noLoad(); return; }
   if (!lockFile) { offerSetUp(key, 'This is done once.'); return; }
   try { mine = await openLock(lockFile, key); } catch { offerSetUp(key, 'Your passcode has changed, so the pantry needs a new code.'); return; }
   const open = (box) => unseal(mine, box);
@@ -85,7 +91,8 @@ const tabs = [...document.querySelectorAll('.tabs button')];
 tabs.forEach((tab) => tab.addEventListener('click', () => {
   tabs.forEach((t) => t.setAttribute('aria-pressed', t === tab));
   shelf.hidden = tab.id !== 'tab-pantry';
-  document.querySelector('#room iframe').hidden = !shelf.hidden;
+  keysPanel.hidden = tab.id !== 'tab-keys';
+  document.querySelector('#room iframe').hidden = tab.id !== 'tab-page';
 }));
 
 let last = 0;
@@ -93,7 +100,7 @@ const active = () => { last = Date.now(); };
 const lock = () => location.reload();
 const checkIdle = () => { if (last && Date.now() - last > IDLE) lock(); };
 
-function show({ html, key }) {
+function show({ html, key, raw }) {
   const frame = document.createElement('iframe');
   frame.title = 'Your page';
   frame.addEventListener('load', () => {
@@ -107,7 +114,9 @@ function show({ html, key }) {
   $('room').hidden = false;
   document.body.classList.add('in');
   ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach((e) => document.addEventListener(e, active, { passive: true }));
-  openPantry(key);
+  const lockFile = getJson(shelf.dataset.key);
+  openPantry(key, lockFile);
+  openKeys(keysPanel, { raw, key, lockFile });
   active();
   setInterval(checkIdle, 60000);
   document.addEventListener('visibilitychange', checkIdle);
@@ -115,24 +124,45 @@ function show({ html, key }) {
 
 const say = (text, err = false) => { $('msg').textContent = text; $('msg').classList.toggle('err', err); };
 
-$('form').addEventListener('submit', async (e) => {
+// Signs in with what `getRaw` finds: the page's key, or null when it is not the right one.
+async function signIn(getRaw, wrong) {
+  const buttons = [$('enter'), $('passkey')];
+  buttons.forEach((b) => { b.disabled = true; });
+  say('Lighting the lantern…');
+  try {
+    const load = async () => {
+      const res = await fetch(document.body.dataset.file, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(res.status);
+      return res.json();
+    };
+    const { raw, file } = await getRaw(load);
+    const opened = raw && await openPage(raw, file).catch(() => null);
+    if (opened) { $('passcode').value = ''; show(opened); return; }
+    wrong();
+  } catch (e) {
+    say(e.name === 'NotAllowedError' ? 'Passkey cancelled. Try again, or use your passcode.' : 'Could not open it. Check your connection and try again.', e.name !== 'NotAllowedError');
+  }
+  buttons.forEach((b) => { b.disabled = false; });
+}
+
+$('form').addEventListener('submit', (e) => {
   e.preventDefault();
   const input = $('passcode');
   if (!input.value.trim()) { say('Type your passcode first.', true); input.focus(); return; }
-  $('enter').disabled = true;
-  say('Lighting the lantern…');
-  try {
-    const res = await fetch(document.body.dataset.file, { cache: 'no-cache' });
-    if (!res.ok) throw new Error(res.status);
-    const opened = await unlock(input.value, await res.json());
-    if (opened) { input.value = ''; show(opened); return; }
-    say('That passcode is not right. Try again.', true);
-    input.select();
-  } catch {
-    say('Could not open it. Check your connection and try again.', true);
-  }
-  $('enter').disabled = false;
+  return signIn(async (load) => { const file = await load(); return { file, raw: await unlock(input.value, file) }; },
+    () => { say('That passcode is not right. Try again.', true); input.select(); });
 });
+
+// The button shows only when a passkey was added and this browser can use one.
+if (canUse()) loadKeys().then(({ keys }) => {
+  if (!keys.length) return;
+  $('by-passkey').hidden = false;
+  // The phone asks first, straight from the tap, because some browsers insist on that.
+  $('passkey').addEventListener('click', () => signIn(async (load) => {
+    const raw = await unlockWith(keys, await ask(keys.map((k) => k.id)));
+    return { raw, file: raw && await load() };
+  }, () => say('That passkey could not open the page. Use your passcode, then add the passkey again.', true)));
+}).catch(() => {}); // the passcode still works
 
 $('show').addEventListener('click', () => {
   const hidden = $('passcode').type === 'password';
