@@ -3,7 +3,7 @@ import { GROUPS, ITEMS } from '../../data/pantryItems.js';
 import { SHOP_DAYS, addDays, itemsOf, pantryOn } from './ledger.js';
 import { brief, dayLetter, eventWords, lasts, left, longDay, qty, shortDay, toBuy } from './words.js';
 
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const list = (names) => names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
 
 const strip = (r) => `<span class="p-week" aria-hidden="true">${r.week.map((d) => `<i class="${d.want ? (d.ok ? 'on' : 'no') : ''}">${dayLetter(d.day)}</i>`).join('')}</span>`;

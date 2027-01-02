@@ -2,7 +2,7 @@
 // Login page, reached by tapping the footer logo seven times. Not linked anywhere.
 // Its content is public/lantern.json, encrypted by scripts/lock.mjs, and the sealed
 // food stock from the pantry's server (worker/pantry.js), with public/pantry.json as
-// the backup.
+// the backup. Passkeys are described in src/scripts/passkeys.js.
 import '../styles/pantry.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -20,7 +20,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <main id="gate">
     <div class="lamp" aria-hidden="true"><span></span></div>
     <h1>Lantern</h1>
-    <p class="sub">Private. Sign in with your passcode.</p>
+    <p class="sub">Private. Sign in to open it.</p>
+    <div id="by-passkey" hidden><button id="passkey" type="button">Sign in with a passkey</button><p>or use your passcode</p></div>
     <form id="form" class="panel" method="post">
       <input class="user" type="text" name="username" autocomplete="username" value="Lantern" tabindex="-1" aria-hidden="true" readonly />
       <label for="passcode">Passcode</label>
@@ -35,9 +36,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </main>
   <div id="room" hidden>
     <div class="bar"><span><i aria-hidden="true"></i>Lantern</span>
-      <div class="tabs"><button id="tab-page" type="button" aria-pressed="true">Plan</button><button id="tab-pantry" type="button" aria-pressed="false">Pantry</button></div>
+      <div class="tabs"><button id="tab-page" type="button" aria-pressed="true">Plan</button><button id="tab-pantry" type="button" aria-pressed="false">Pantry</button><button id="tab-keys" type="button" aria-pressed="false">Passkeys</button></div>
       <button id="out" type="button">Sign out</button></div>
     <main id="pantry" class="pantry" data-key={`${base}/pantry-key.json`} data-file={`${base}/pantry.json`} hidden></main>
+    <main id="keys" class="pantry" hidden></main>
   </div>
   <script>import '../scripts/lantern.js';</script>
 </body>
@@ -67,6 +69,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .field { position: relative; margin-bottom: 14px; }
   #passcode { width: 100%; font: inherit; color: inherit; background: #fff; border: 1px solid #8A96AC; border-radius: 10px; padding: .7em 4.4em .7em .8em; }
   #show { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); min-height: 44px; padding: 0 .8em; border: 0; background: none; color: #1F5E66; font-size: .95rem; }
+  #by-passkey { width: min(420px, 100%); }
+  #by-passkey p { margin: 12px 0; }
+  #passkey { width: 100%; min-height: 56px; border: 0; border-radius: 999px; background: #F6C873; color: #26304D; }
+  #passkey:disabled { opacity: .6; cursor: wait; }
   #enter { width: 100%; padding: .95em 1.2em; border: 0; border-radius: 999px; background: #26304D; color: #fff; }
   #enter:disabled { opacity: .6; cursor: wait; }
   #msg { min-height: 1.5em; margin: 16px 0 0; font-weight: 700; }
@@ -79,6 +85,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .bar .tabs { display: flex; gap: 4px; }
   .bar .tabs button { padding: 0 .8em; border-bottom: 3px solid transparent; }
   .bar .tabs button[aria-pressed='true'] { border-color: #F6C873; }
-  @media (max-width: 420px) { .bar { padding: 4px 10px; } .bar span { font-size: 0; } }
+  @media (max-width: 460px) { .bar { padding: 4px 8px; } .bar span { font-size: 0; } .bar .tabs button { padding: 0 .5em; } .bar i { margin-right: 4px; } }
   .bar button { min-height: 44px; padding: 0 .4em; border: 0; background: none; color: inherit; font-size: .95rem; }
 </style>

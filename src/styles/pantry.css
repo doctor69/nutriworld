@@ -8,6 +8,14 @@
 .p-empty button { min-height: 48px; padding: 0 1.4em; border: 0; border-radius: 999px; background: #26304D; color: #fff; }
 .p-empty label { display: block; font-weight: 600; margin-bottom: 6px; }
 .p-empty textarea { display: block; width: 100%; margin-bottom: 14px; padding: 10px; border: 1px solid #8A96AC; border-radius: 10px; background: #fff; color: inherit; font: 16px/1.4 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+.p-empty button:disabled { opacity: .6; cursor: wait; }
+.p-empty input { display: block; width: 100%; margin-bottom: 14px; padding: .7em .8em; border: 1px solid #8A96AC; border-radius: 10px; background: #fff; color: inherit; font: inherit; }
+.k-list { margin: 0 0 24px !important; border-bottom: 1px solid #DDE2EE; }
+.k-list li { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-top: 1px solid #DDE2EE; }
+.k-list span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.k-list small { display: block; font-size: .95rem; color: #4B5573; }
+.k-list button { background: none; color: #B02A42; padding: 0 .4em; }
+#k-say { min-height: 1.5em; margin-top: 12px; font-weight: 700; }
 #p-say { min-height: 1.5em; margin-top: 12px; font-weight: 700; }
 
 .p-top { background: linear-gradient(180deg, #3B3F6E, #6A5B90); color: #FFF7F4; padding: 24px 20px 28px; }
