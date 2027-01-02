@@ -40,6 +40,7 @@
 .p-shop small { display: block; font-size: .95rem; color: #4B5573; }
 .p-shop input { flex: none; width: 28px; height: 28px; margin: 0; accent-color: #1F5E66; }
 .p-shop label:has(:checked) b, .p-shop label:has(:checked) em { text-decoration: line-through; color: #6A7391; }
+.p-old { margin-top: 20px !important; padding: 12px 14px; border-radius: 10px; background: #FFF0CC; font-weight: 600; }
 .p-note { color: #4B5573; font-size: .95rem; }
 .p-meals li { display: grid; grid-template-columns: 6em minmax(0, 1fr) auto; gap: 0 10px; padding: 8px 0; border-top: 1px solid #DDE2EE; }
 .p-meals { margin-top: 8px !important; }

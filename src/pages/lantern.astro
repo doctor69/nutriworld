@@ -1,7 +1,8 @@
 ---
 // Login page, reached by tapping the footer logo seven times. Not linked anywhere.
-// Its content is public/lantern.json, encrypted by scripts/lock.mjs, and the food
-// stock in public/pantry.json, sealed by scripts/pantry.mjs.
+// Its content is public/lantern.json, encrypted by scripts/lock.mjs, and the sealed
+// food stock from the pantry's server (worker/pantry.js), with public/pantry.json as
+// the backup.
 import '../styles/pantry.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
