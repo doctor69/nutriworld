@@ -1,5 +1,7 @@
 // Keeps the pantry ledger. This repo is public: the ledger is plain text, so it
 // stays outside the repo, and only the sealed copy (public/pantry.json) goes in.
+// The page reads its stock from the pantry's server (see scripts/pantry-cloud.mjs).
+// public/pantry.json is the backup for when that can't be reached.
 //
 //   node scripts/pantry.mjs <ledger> <command> [--date YYYY-MM-DD]
 //

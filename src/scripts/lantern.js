@@ -3,6 +3,7 @@
 import { cleanPasscode } from './passcode.js';
 import { lockToCode, newLock, openLock, unseal } from './pantry/box.js';
 import { today } from './pantry/ledger.js';
+import { getJson, readLive, readStock } from './pantry/live.js';
 import { pantryHtml } from './pantry/view.js';
 import { wireTicks } from './pantry/ticks.js';
 
@@ -24,13 +25,6 @@ async function unlock(passcode, file) {
 }
 
 const shelf = $('pantry');
-// A missing file means the pantry has not been set up yet, which is not an error.
-async function getJson(url) {
-  const res = await fetch(url, { cache: 'no-cache' });
-  if (res.status === 404) return null;
-  if (!res.ok) throw new Error(res.status);
-  return res.json();
-}
 const tell = (html) => { shelf.innerHTML = `<div class="p-empty">${html}</div>`; };
 
 // Makes the pantry's lock here, in the browser. The code it shows holds the public
@@ -54,20 +48,37 @@ function offerSetUp(key, why) {
 }
 
 async function openPantry(key) {
-  let lockFile, box, mine, ledger;
-  try { [lockFile, box] = await Promise.all([getJson(shelf.dataset.key), getJson(shelf.dataset.file)]); } catch {
-    tell('<p>The pantry could not be loaded. Check your connection, sign out and try again.</p>');
-    return;
-  }
+  let lockFile, mine, stock;
+  const noLoad = () => tell('<p>The pantry could not be loaded. Check your connection, sign out and try again.</p>');
+  try { lockFile = await getJson(shelf.dataset.key); } catch { noLoad(); return; }
   if (!lockFile) { offerSetUp(key, 'This is done once.'); return; }
   try { mine = await openLock(lockFile, key); } catch { offerSetUp(key, 'Your passcode has changed, so the pantry needs a new code.'); return; }
-  if (!box) { tell('<p>Nothing has been counted yet.</p>'); return; }
-  try { ledger = await unseal(mine, box); } catch { tell('<p>Your stock is being sealed again. Try again in a few minutes.</p>'); return; }
+  const open = (box) => unseal(mine, box);
+  try { stock = await readStock(open, shelf.dataset.file); } catch (e) {
+    if (e.cause === 'load') noLoad(); else tell('<p>Your stock is being sealed again. Try again in a few minutes.</p>');
+    return;
+  }
+  if (!stock) { tell('<p>Nothing has been counted yet.</p>'); return; }
   let shown;
-  const draw = () => { if (shown !== today()) { shown = today(); shelf.innerHTML = pantryHtml(ledger, shown); wireTicks(shelf, shown); } };
+  const draw = () => {
+    const date = today(), mark = `${date} ${stock.live} ${stock.seal}`;
+    if (shown === mark) return;
+    const top = shelf.scrollTop;
+    shown = mark;
+    shelf.innerHTML = pantryHtml(stock.ledger, date, { old: !stock.live });
+    wireTicks(shelf, date);
+    shelf.scrollTop = top;
+  };
+  // The day can change and the stock can be updated while the page is open.
+  const look = async () => {
+    draw();
+    if (document.hidden) return;
+    stock = await readLive(open) ?? stock;
+    draw();
+  };
   draw();
-  setInterval(draw, 60000); // the day can change while the page is open
-  document.addEventListener('visibilitychange', draw);
+  setInterval(look, 60000);
+  document.addEventListener('visibilitychange', look);
 }
 
 const tabs = [...document.querySelectorAll('.tabs button')];

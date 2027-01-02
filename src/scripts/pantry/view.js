@@ -35,7 +35,8 @@ function shopHtml([first, ...rest], date) {
 const extra = (r) => !r.used && !r.makes.length;
 const row = (r) => `<li class="${r.state}">${line(r)}${extra(r) ? '' : `<p>${esc(lasts(r).replace(/^./, (c) => c.toUpperCase()))}</p>`}${r.used ? strip(r) : ''}</li>`;
 
-export function pantryHtml(ledger, date) {
+// `old` says this is the backup copy, which can be behind.
+export function pantryHtml(ledger, date, { old } = {}) {
   const view = pantryOn(ledger, date);
   const items = itemsOf(ledger);
   const buys = view.shopping.flatMap((s) => s.rows);
@@ -52,6 +53,7 @@ export function pantryHtml(ledger, date) {
     ${make.length ? `<ul class="p-soon">${make.map((r) => makeRow(r, buys)).join('')}</ul>` : ''}
   </div></header>
   <div class="p-body">
+    ${old ? '<p class="p-old" role="status">The newest stock could not be reached, so this is an older copy. Later changes are missing here.</p>' : ''}
     ${shopHtml(view.shopping, date)}
     <section><h2>Today's meals</h2>
       <p class="p-note">They come off the stock at midnight. Tell Claude about a swap or a skip.</p>
